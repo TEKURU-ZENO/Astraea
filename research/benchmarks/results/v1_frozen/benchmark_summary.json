@@ -1,0 +1,663 @@
+{
+  "programme": "ASTRAEA",
+  "version": "0.1.0",
+  "exported_at_utc": "2026-12-25T18:28:24.840693+00:00",
+  "total_runs": 17,
+  "real_dataset_runs": 13,
+  "synthetic_dataset_runs": 4,
+  "all_leakage_checks_passed": true,
+  "audit_events_count": 30,
+  "audit_chain_intact": true,
+  "runs_by_engine": {
+    "engine_01_fraud": 2,
+    "engine_02_crime_network": 3,
+    "engine_03_credit_risk": 1,
+    "engine_04_econometrics": 1,
+    "engine_05_causal": 1,
+    "engine_06_adversarial": 1,
+    "engine_07_bayesian": 1,
+    "engine_08_systemic_risk": 1,
+    "engine_09_decision": 2,
+    "engine_10_governance": 1,
+    "engine_11_affm": 1,
+    "engine_12_simulation": 2
+  },
+  "runs": [
+    {
+      "run_id": "run_95bc8e0017ca",
+      "recorded_at_utc": "2026-12-25T07:50:58.815133+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "engine_01_ensemble",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "astraea_synth_v1",
+      "dataset_version": "v1.0",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 1.0,
+        "ci_95": [
+          0.9999999999999998,
+          1.0000000000000002
+        ]
+      },
+      "calibration": {
+        "ece": 0.00054696153247955,
+        "brier": 1.3062195281956214e-05
+      },
+      "p_value_vs_baseline": 1.0,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot",
+        "embargo_delta": 3600.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cost_savings_ratio": 0.999914149483743,
+        "pr_auc": 1.0,
+        "precision_at_50": 0.8,
+        "recall_at_50": 1.0,
+        "roc_auc": 1.0
+      },
+      "notes": ""
+    },
+    {
+      "run_id": "run_3b1e18f56a93",
+      "recorded_at_utc": "2026-12-25T07:51:07.315137+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "engine_02_crime_network_ensemble",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "astraea_synth_v1",
+      "dataset_version": "v1.0",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 1.0,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": 2.5157069670401955e-05,
+        "brier": 5.721562334044994e-09
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot_inductive_nodes",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "circular_flows_detected": 30.0,
+        "mean_detection_lead_time_hours": 476.32,
+        "node_pr_auc": 1.0,
+        "node_roc_auc": 1.0,
+        "ring_discovery_recall": 1.0
+      },
+      "notes": ""
+    },
+    {
+      "run_id": "run_9a329d1f3419",
+      "recorded_at_utc": "2026-12-25T08:13:21.827949+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "engine_01_ecc_real_ensemble",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "openml_1597",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.7605055490008449,
+        "ci_95": [
+          0.6695285827564315,
+          0.8503962069538065
+        ]
+      },
+      "calibration": {
+        "ece": 0.013345328185983907,
+        "brier": 0.0009815812274778294
+      },
+      "p_value_vs_baseline": 0.7574750830564784,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cost_savings_ratio": 0.5707763625649133,
+        "pr_auc": 0.7605055490008449,
+        "precision_at_100": 0.67,
+        "recall_at_100": 0.7528089887640449,
+        "roc_auc": 0.9715928042534621
+      },
+      "notes": "Real ULB European Credit Card Fraud OOT benchmark (284,807 txns)."
+    },
+    {
+      "run_id": "run_7d27ccdb6792",
+      "recorded_at_utc": "2026-12-25T08:24:19.212418+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "engine_02_elliptic_hybrid_tgn",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "pyg_official",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.758788673264578,
+        "ci_95": [
+          0.7344827150319619,
+          0.7844151282042262
+        ]
+      },
+      "calibration": {
+        "ece": 0.04561272329646834,
+        "brier": 0.036180885889284004
+      },
+      "p_value_vs_baseline": 0.840531561461794,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot_timesteps_1_34_vs_35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "node_pr_auc_oot": 0.758788673264578,
+        "node_roc_auc_oot": 0.9149257901958097,
+        "pr_auc_post_shift": 0.04637511412315718,
+        "pr_auc_pre_shift": 0.8863545741960698,
+        "recall_at_500": 0.44783010156971376
+      },
+      "notes": "Real Elliptic Bitcoin Graph OOT benchmark (203,769 nodes, 234,355 edges, includes t=43 dark-market shift)."
+    },
+    {
+      "run_id": "run_06f4d22b5ae1",
+      "recorded_at_utc": "2026-12-25T08:26:09.700783+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "engine_02_elliptic_hybrid_tgn",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "pyg_official",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.7643369041221861,
+        "ci_95": [
+          0.743132077282429,
+          0.7884171982366558
+        ]
+      },
+      "calibration": {
+        "ece": 0.028732380572757604,
+        "brier": 0.028738993772312246
+      },
+      "p_value_vs_baseline": 0.2724252491694352,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot_timesteps_1_34_vs_35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "node_pr_auc_oot": 0.7643369041221861,
+        "node_roc_auc_oot": 0.9213611788264257,
+        "pr_auc_post_shift": 0.040931272003608646,
+        "pr_auc_pre_shift": 0.8916217071301514,
+        "recall_at_500": 0.4469067405355494
+      },
+      "notes": "Real Elliptic Bitcoin Graph OOT benchmark (203,769 nodes, 234,355 edges, includes t=43 dark-market shift)."
+    },
+    {
+      "run_id": "run_4ca1bb2cc88a",
+      "recorded_at_utc": "2026-12-25T08:57:31.782681+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "bvar_minnesota_fred_real",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_quarterly_1991_present",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "oot_rmse_drcc",
+        "value": 1.459585194538275,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": null,
+        "brier": 0.9180453167224534
+      },
+      "p_value_vs_baseline": 2.4499949402567722e-08,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot_quarterly",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "bvar_crps": 0.9180453167224534,
+        "dm_pvalue_bvar_vs_var": 2.4499949402567722e-08,
+        "ecl_stress_uplift_ratio": 2.3668,
+        "rmse_bvar": 1.459585194538275,
+        "rmse_random_walk": 0.5210896036191857,
+        "rmse_var": 1.7527185608251825
+      },
+      "notes": "Real Federal Reserve FRED quarterly macro + bank credit card delinquency OOT forecast."
+    },
+    {
+      "run_id": "run_0d67416ef4b0",
+      "recorded_at_utc": "2026-12-25T08:57:32.021014+00:00",
+      "engine_id": "engine_05_causal",
+      "model_name": "dml_credit_deterioration_real",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_plus_taiwan_real",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "scm_ate_abs_error",
+        "value": 0.008257856135479025,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": null,
+        "brier": 0.008257856135479025
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "cross_fitted_5fold_dml_plus_scm_ground_truth",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fred_unrate_robustness_rv": 0.0811863156764177,
+        "fred_unrate_to_drcc_dml": 0.03492126327189281,
+        "scm_ate_abs_error": 0.008257856135479025,
+        "scm_dml_est_leverage": 0.47425785613547905,
+        "scm_true_ate_leverage": 0.466,
+        "taiwan_delinq_share": 0.8164,
+        "taiwan_util_share": 0.1836
+      },
+      "notes": "Engine 05 Causal DML + SCM recovery + Real FRED & Taiwan Credit causal attribution."
+    },
+    {
+      "run_id": "run_6c8cac831ec8",
+      "recorded_at_utc": "2026-12-25T08:59:03.105768+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "engine_03_taiwan_credit_ensemble",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "openml_42477",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7793873905223401,
+        "ci_95": [
+          0.766318905301774,
+          0.7921379110537939
+        ]
+      },
+      "calibration": {
+        "ece": 0.012353245328842912,
+        "brier": 0.1353578244381977
+      },
+      "p_value_vs_baseline": 0.0033222591362126247,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "entity_disjoint_borrower_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9693337652521326,
+        "cox_td_brier_m5": 0.05441399963240193,
+        "deepsurv_c_index": 0.9749847028758594,
+        "deepsurv_td_brier_m5": 0.0185354903362804,
+        "gini": 0.5587747810446801,
+        "ks_stat": 0.4188719573830065,
+        "mean_competing_cif_6m": 0.42865302701649693,
+        "roc_auc": 0.7793873905223401
+      },
+      "notes": "Real UCI/OpenML Taiwan Credit Default (30k borrowers): PD, NAM, Survival, Migration & IFRS 9 ECL."
+    },
+    {
+      "run_id": "run_ab048ecba88f",
+      "recorded_at_utc": "2026-12-25T09:06:38.401744+00:00",
+      "engine_id": "engine_07_bayesian",
+      "model_name": "bayesian_ensemble_bnn_conformal_real",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "openml_42477",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "ece",
+        "value": 0.013998475431380414,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": 0.013998475431380414,
+        "brier": 0.13506852122400964
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "entity_disjoint_plus_chronological_aci",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "brier": 0.13506852122400964,
+        "conformal_coverage": 0.896,
+        "conformal_coverage_gap": 0.0040000000000000036,
+        "ece": 0.013998475431380414,
+        "elliptic_aci_coverage": 0.8997600479904019,
+        "elliptic_aci_gap": 0.00023995200959814333,
+        "risk_reduction_at_80pct_cov": 0.2618255728011826,
+        "roc_auc": 0.7767168110442085,
+        "selective_aurc": 0.09848869269009194
+      },
+      "notes": "Real Taiwan Credit (30k) Bayesian/Conformal/Selective + Elliptic ACI under t=43 shift."
+    },
+    {
+      "run_id": "run_ce91ed6e45ae",
+      "recorded_at_utc": "2026-12-25T09:06:38.602983+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "cvar_group_dro_elliptic_real",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "pyg_official",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "adversarial_pr_auc",
+        "value": 0.0564,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": 0.04657459680552637,
+        "brier": 0.04539825113258306
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot_timesteps_1_34_vs_35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "adv_oot_pr_auc_dro": 0.0564,
+        "adv_oot_pr_auc_erm": 0.0438,
+        "clean_oot_pr_auc_dro": 0.6761,
+        "elliptic_max_psi_t43": 8.2438,
+        "mahalanobis_shift_auroc": 0.5433757801002844,
+        "poisoning_detection_recall": 0.28888888888888886,
+        "post_shift_pr_auc_dro": 0.0646971696139053,
+        "post_shift_pr_auc_erm": 0.05576470658803468
+      },
+      "notes": "Real Elliptic t=43 shift (CVaR-DRO, PSI/Page-Hinkley, Mahalanobis OOD, Evasion) + Taiwan poisoning scan."
+    },
+    {
+      "run_id": "run_4c5b3c8f7b2d",
+      "recorded_at_utc": "2026-12-25T13:28:59.151023+00:00",
+      "engine_id": "engine_11_affm",
+      "model_name": "affm_prototype_v1_multimodal_pcgrad",
+      "experiment_arm": "MODEL_B",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "openml_42477_plus_elliptic",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "credit_default_auc_joint",
+        "value": 0.7732066220587996,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": 0.05956683236509561,
+        "brier": 0.14099976685977617
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "entity_disjoint_plus_chronological_oot",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "elliptic_graph_ssl_oot_pr_auc": 0.38005112130204605,
+        "elliptic_graph_ssl_oot_roc_auc": 0.8840912660069437,
+        "elliptic_graph_ssl_post_shift_pr_auc": 0.04725799184452723,
+        "negative_transfer_credit_delta": 0.00031,
+        "negative_transfer_util_delta": -0.01325,
+        "taiwan_100pct_joint_auc": 0.7732066220587996,
+        "taiwan_15pct_ssl_gain": -0.0067,
+        "taiwan_5pct_ssl_gain": 0.0138,
+        "taiwan_joint_util_mae": 0.06875442710430928
+      },
+      "notes": "AFFM Prototype v1: Multimodal SSL pretraining, PCGrad multi-task & Elliptic Graph SSL."
+    },
+    {
+      "run_id": "run_d20767843a43",
+      "recorded_at_utc": "2026-12-25T13:34:40.421270+00:00",
+      "engine_id": "engine_08_systemic_risk",
+      "model_name": "t_copula_evt_contagion_engine_v1",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "openml_42477_plus_fred_corccacbs",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "expected_loss_rel_error",
+        "value": 0.0076970296549703845,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": null,
+        "brier": 0.0076970296549703845
+      },
+      "p_value_vs_baseline": 0.3606,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "entity_disjoint_portfolio_plus_rolling_oos_fred_backtest",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "el_relative_calibration_error": 0.0076970296549703845,
+        "fred_fhs_es_ratio": 1.007,
+        "fred_fhs_kupiec_p": 0.3606,
+        "gaussian_es_99": 153690633.81,
+        "realized_holdout_loss": 54356634.800000004,
+        "t_copula_es_99": 172198926.64,
+        "t_copula_expected_loss": 54775019.43,
+        "t_vs_gaussian_es999_ratio": 1.168593153745731,
+        "top_debtrank_score": 0.81707
+      },
+      "notes": "Real Taiwan 7.5k portfolio copula/EVT/reverse-stress + FRED CORCCACBS 119Q tail backtest + contagion."
+    },
+    {
+      "run_id": "run_efac987ae190",
+      "recorded_at_utc": "2026-12-25T13:43:03.912681+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "milp_expected_utility_ecc_real",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "openml_1597",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility_b2500",
+        "value": 1445.0,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": 0.013,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "active_learning_mean_epistemic": 0.7122333863505572,
+        "linucb_net_utility": -753.34,
+        "milp_net_utility_b2500": 1445.0,
+        "milp_yield_per_dollar": 2.07,
+        "primal_dual_rl_net_utility": 456.22,
+        "score_only_net_utility_b2500": 1611.14,
+        "utility_gain_vs_score_only": -166.14
+      },
+      "notes": "Real ULB ECC Fraud OOT (68,236 txns) budget-constrained MILP vs Score-Only & online RL/Bandit."
+    },
+    {
+      "run_id": "run_fb753f5a3d49",
+      "recorded_at_utc": "2026-12-25T13:43:04.045713+00:00",
+      "engine_id": "engine_12_simulation",
+      "model_name": "financial_digital_twin_v1",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "astraea_synth_v1",
+      "dataset_version": "digital_twin_v1",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "replay_determinism",
+        "value": 1.0,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": null,
+        "brier": 0.0
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "seed_paired_counterfactual_twin",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "causal_ate_credit_loss": 216083.79,
+        "causal_ate_default_rate": 0.0167,
+        "milp_vs_score_utility_gain": 556916.19,
+        "replay_determinism": 1.0
+      },
+      "notes": "Controlled Financial Digital Twin (is_synthetic=True) ground-truth counterfactual validation."
+    },
+    {
+      "run_id": "run_3eee63476db5",
+      "recorded_at_utc": "2026-12-25T13:43:35.195720+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "milp_expected_utility_ecc_real",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "openml_1597",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility_b2500",
+        "value": 3935.67,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": 0.013,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "chronological_oot",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "active_learning_mean_epistemic": 0.7122333863505572,
+        "linucb_net_utility": -737.65,
+        "milp_net_utility_b2500": 3935.67,
+        "milp_yield_per_dollar": 7.584,
+        "primal_dual_rl_net_utility": 3059.38,
+        "score_only_net_utility_b2500": 2472.97,
+        "utility_gain_vs_score_only": 1462.7
+      },
+      "notes": "Real ULB ECC Fraud OOT (68,236 txns) budget-constrained MILP vs Score-Only & online RL/Bandit."
+    },
+    {
+      "run_id": "run_0775a2432713",
+      "recorded_at_utc": "2026-12-25T13:43:35.329555+00:00",
+      "engine_id": "engine_12_simulation",
+      "model_name": "financial_digital_twin_v1",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "astraea_synth_v1",
+      "dataset_version": "digital_twin_v1",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "replay_determinism",
+        "value": 1.0,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": null,
+        "brier": 0.0
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "seed_paired_counterfactual_twin",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "causal_ate_credit_loss": 216083.79,
+        "causal_ate_default_rate": 0.0167,
+        "milp_vs_score_utility_gain": 556916.19,
+        "replay_determinism": 1.0
+      },
+      "notes": "Controlled Financial Digital Twin (is_synthetic=True) ground-truth counterfactual validation."
+    },
+    {
+      "run_id": "run_917ab1351e9c",
+      "recorded_at_utc": "2026-12-25T13:50:09.458769+00:00",
+      "engine_id": "engine_10_governance",
+      "model_name": "astraea_release_v1_abcd_synthesis",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "phase11_multi_dataset_real",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "model_d_vs_a_credit_auc_delta",
+        "value": 0.039150456764702524,
+        "ci_95": null
+      },
+      "calibration": {
+        "ece": 0.010193067780029158,
+        "brier": 0.13464246845638325
+      },
+      "p_value_vs_baseline": 0.00664,
+      "leakage_check_passed": true,
+      "split_protocol": {
+        "split_type": "entity_disjoint_plus_chronological_oot",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fairness_gender_disparate_impact": 0.9832,
+        "fairness_gender_equalized_odds_diff": 0.0331,
+        "model_a_credit_auc": 0.7421854449316367,
+        "model_a_ecc_net_utility_b2500": 2472.9735,
+        "model_c_credit_auc": 0.7813359016963393,
+        "model_d_ecc_net_utility_b2500": 3895.6704999999984,
+        "selective_risk_reduction_80pct": 0.2618255728011826,
+        "shapley_efficiency_gap": 0.00672
+      },
+      "notes": "Phase 11 Flagship Model A/B/C/D ablation + Holm-Bonferroni + XAI + Fairness audit."
+    }
+  ]
+}
