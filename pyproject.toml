@@ -1,0 +1,119 @@
+[build-system]
+requires = ["setuptools>=69.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "astraea"
+version = "0.1.0"
+description = "ASTRAEA: Adaptive System for Temporal Risk, Anomaly, Economic Analysis & Assurance"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - Research Programme" }
+authors = [
+  { name = "ASTRAEA Quantitative AI Research Programme" }
+]
+keywords = [
+  "quantitative-finance",
+  "financial-intelligence",
+  "temporal-graph-learning",
+  "credit-risk",
+  "causal-inference",
+  "bayesian-ml",
+  "systemic-risk",
+]
+dependencies = [
+  "pydantic>=2.7",
+  "numpy>=1.26",
+  "scipy>=1.12",
+  "pyyaml>=6.0",
+]
+
+[project.optional-dependencies]
+data = [
+  "polars>=1.0",
+  "pandas>=2.2",
+  "duckdb>=1.1",
+]
+ml = [
+  "scikit-learn>=1.5",
+  "torch>=2.3",
+  "networkx>=3.3",
+]
+fraud = [
+  "xgboost>=2.1",
+  "lightgbm>=4.5",
+  "catboost>=1.2",
+]
+graph = [
+  "networkx>=3.3",
+  "torch-geometric>=2.5",
+]
+credit = [
+  "statsmodels>=0.14",
+  "lifelines>=0.29",
+]
+causal = [
+  "dowhy>=0.11",
+  "econml>=0.15",
+]
+bayesian = [
+  "pymc>=5.16",
+  "mapie>=0.9",
+]
+optimization = [
+  "cvxpy>=1.5",
+  "ortools>=9.10",
+]
+simulation = [
+  "simpy>=4.1",
+]
+tracking = [
+  "mlflow>=2.15",
+  "dvc>=3.50",
+]
+api = [
+  "fastapi>=0.115",
+  "uvicorn>=0.30",
+]
+dev = [
+  "pytest>=8.2",
+  "hypothesis>=6.100",
+  "ruff>=0.6",
+  "mypy>=1.11",
+]
+
+[project.scripts]
+astraea = "astraea.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = [
+  "astraea*",
+  "backend*",
+  "data*",
+  "knowledge*",
+  "models*",
+  "simulation*",
+  "research*",
+  "infrastructure*",
+  "governance*",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra -q"
+markers = [
+  "unit: fast deterministic unit tests",
+  "scientific: scientific control, leakage, calibration, and statistical validation tests",
+  "integration: cross-plane integration tests",
+  "robustness: adversarial, drift, and OOD robustness tests",
+  "performance: throughput and latency benchmarks",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]

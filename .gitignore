@@ -1,0 +1,70 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.venv/
+venv/
+ENV/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local runtime state & experiment artifacts
+.astraea/
+mlruns/
+mlartifacts/
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+*.duckdb
+*.duckdb.wal
+
+# Raw datasets & large data files (tracked via DVC or external registry, never raw in git)
+data/raw/
+data/external/
+data/processed/
+*.parquet
+*.feather
+*.csv
+*.tsv
+*.zip
+*.tar.gz
+*.h5
+*.pt
+*.pth
+*.ckpt
+*.onnx
+
+# Keep small checked-in fixtures / schemas
+!tests/**/fixtures/*.csv
+!research/**/schemas/*.json
+
+# Secrets & environment
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Frontend / Node
+node_modules/
+.next/
+out/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
