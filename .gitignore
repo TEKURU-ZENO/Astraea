@@ -48,6 +48,9 @@ data/processed/
 !tests/**/fixtures/*.csv
 !research/**/schemas/*.json
 
+# Local unpublished research paper drafts
+research/publications/*.md
+
 # Secrets & environment
 .env
 .env.local

@@ -1,0 +1,16 @@
+services:
+  astraea-api:
+    build:
+      context: ../..
+      dockerfile: infrastructure/deployment/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - ASTRAEA_ENV=production
+      - ASTRAEA_RUNTIME_DIR=/data/astraea_runtime
+    volumes:
+      - astraea_runtime:/data/astraea_runtime
+    restart: unless-stopped
+
+volumes:
+  astraea_runtime:

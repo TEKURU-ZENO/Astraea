@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASTRAEA — Financial Intelligence Command Centre</title>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7/dist/d3.min.js"></script>
+  <style>
+    :root {
+      --bg: #070c16;
+      --panel: #0e1626;
+      --panel-2: #121e33;
+      --border: #1e2f4d;
+      --text: #e6edf8;
+      --muted: #8ea3c2;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --red: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      display: flex;
+      min-height: 100vh;
+    }
+    aside {
+      width: 260px;
+      background: var(--panel);
+      border-right: 1px solid var(--border);
+      padding: 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .brand {
+      padding: 6px 10px 18px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .brand h1 { font-size: 20px; letter-spacing: 2px; color: var(--accent); }
+    .brand p { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--muted);
+      text-align: left;
+      padding: 10px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: 500;
+      transition: all 0.15s;
+    }
+    .nav-btn:hover { background: var(--panel-2); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(56, 189, 248, 0.12);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: var(--accent);
+    }
+    .badge-ok {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--green);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+    }
+    .badge-warn {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      background: rgba(251, 191, 36, 0.14);
+      color: var(--amber);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+    }
+    main {
+      flex: 1;
+      padding: 26px 32px;
+      overflow-y: auto;
+    }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .header-bar h2 { font-size: 20px; font-weight: 600; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 18px; }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 18px;
+    }
+    .card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); margin-bottom: 10px; }
+    .kpi { font-size: 26px; font-weight: 700; color: var(--text); }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; }
+    label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
+    input, select {
+      width: 100%;
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+    }
+    .btn {
+      margin-top: 14px;
+      background: var(--accent);
+      color: #04101f;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .btn:hover { opacity: 0.9; }
+    .btn-sec {
+      background: var(--panel-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    pre {
+      background: #050a12;
+      border: 1px solid var(--border);
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      color: #93c5fd;
+      overflow-x: auto;
+      max-height: 360px;
+    }
+    .workspace { display: none; }
+    .workspace.active { display: block; }
+    #network-svg {
+      width: 100%;
+      height: 460px;
+      background: #050a12;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+    }
+    .footer-note {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <div class="brand">
+      <h1>ASTRAEA</h1>
+      <p>Unified Temporal Financial Intelligence under Uncertainty</p>
+    </div>
+    <button class="nav-btn active" onclick="showTab('overview', this)">1. Global Risk Overview</button>
+    <button class="nav-btn" onclick="showTab('investigate', this)">2. Entity & Credit Investigation</button>
+    <button class="nav-btn" onclick="showTab('network', this)">3. Financial Network Explorer</button>
+    <button class="nav-btn" onclick="showTab('decision', this)">4. MILP Investigation Queue</button>
+    <button class="nav-btn" onclick="showTab('macro', this)">5. Macro & Reverse Stress Lab</button>
+    <button class="nav-btn" onclick="showTab('contagion', this)">6. Systemic Contagion & Twin</button>
+    <button class="nav-btn" onclick="showTab('research', this)">7. Research & Benchmark Lab</button>
+    <button class="nav-btn" onclick="showTab('governance', this)">8. Governance & Audit Centre</button>
+    <div class="footer-note">
+      <div>Human-in-the-loop governance enforced.</div>
+      <div id="audit-pill" style="margin-top:6px;"><span class="badge-ok">Audit Chain Checking...</span></div>
+    </div>
+  </aside>
+
+  <main>
+    <div class="header-bar">
+      <h2 id="page-title">Global Risk Overview</h2>
+      <div style="font-size:12px; color:var(--muted);">7 Planes · 12 Intelligence Engines · Local-First Research Platform</div>
+    </div>
+
+    <!-- 1. Overview -->
+    <section id="tab-overview" class="workspace active">
+      <div class="grid-4">
+        <div class="card"><h3>Active Engines</h3><div class="kpi" id="kpi-engines">12</div><div class="kpi-sub">Micro · Meso · Macro</div></div>
+        <div class="card"><h3>Real-World Benchmarks</h3><div class="kpi" id="kpi-real-runs">--</div><div class="kpi-sub" id="kpi-total-runs">Total logged: --</div></div>
+        <div class="card"><h3>Models Registered</h3><div class="kpi" id="kpi-models">--</div><div class="kpi-sub">Policy-gated lifecycle</div></div>
+        <div class="card"><h3>Audit Chain Events</h3><div class="kpi" id="kpi-audit">--</div><div class="kpi-sub" id="kpi-audit-status">SHA-256 verified</div></div>
+      </div>
+      <div class="card">
+        <h3>Latest Engine Benchmark Snapshot</h3>
+        <table>
+          <thead><tr><th>Engine</th><th>Model</th><th>Dataset</th><th>Primary Metric</th><th>Value</th><th>ECE</th><th>Type</th></tr></thead>
+          <tbody id="overview-engine-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 2. Entity Investigation -->
+    <section id="tab-investigate" class="workspace">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Multi-Scale Entity Investigation (Section 9 Workflow)</h3>
+          <label>Entity ID</label><input id="inv-entity" value="corp_apex_001" />
+          <label>Baseline TTC PD (0.01–0.90)</label><input id="inv-pd" type="number" step="0.01" value="0.08" />
+          <label>Exposure at Default (EAD $)</label><input id="inv-ead" type="number" value="150000" />
+          <label>Days Past Due</label><input id="inv-dpd" type="number" value="35" />
+          <label>Fraud Indicator Score (0–1)</label><input id="inv-fraud" type="number" step="0.05" value="0.68" />
+          <label>Macro Stress Factor z (-3.5 crisis to +1.5 boom)</label><input id="inv-z" type="number" step="0.25" value="-1.5" />
+          <button class="btn" onclick="runInvestigation()">Run Multi-Scale Synthesis</button>
+        </div>
+        <div class="card">
+          <h3>Orchestrated Multi-Scale Brief (No Blind Score Collapse)</h3>
+          <pre id="inv-output">Click "Run Multi-Scale Synthesis" to execute Micro -> Meso -> Macro -> Governance reasoning...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Network Explorer -->
+    <section id="tab-network" class="workspace">
+      <div class="card" style="margin-bottom:14px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>Interactive Temporal Financial Network Explorer (D3.js)</h3>
+          <button class="btn" style="margin-top:0;" onclick="loadNetworkGraph()">Refresh Temporal Snapshot</button>
+        </div>
+        <div id="network-stats" style="font-size:12px; color:var(--muted); margin:8px 0 12px;">Click Refresh to render suspicious rings & money-flow indicators.</div>
+        <svg id="network-svg"></svg>
+      </div>
+    </section>
+
+    <!-- 4. MILP Decision Queue -->
+    <section id="tab-decision" class="workspace">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Engine 09 — HiGHS MILP Investigation Budget Optimizer</h3>
+          <label>Investigator Budget ($)</label><input id="dec-budget" type="number" value="250" />
+          <button class="btn" onclick="runDecisionOpt()">Optimize Queue vs. Score-Only Baseline</button>
+        </div>
+        <div class="card">
+          <h3>Expected Utility Allocation Result</h3>
+          <pre id="dec-output">Run MILP optimization to compare expected utility & yield against greedy score-only Top-K...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Macro & Reverse Stress Lab -->
+    <section id="tab-macro" class="workspace">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Engine 04 + 08 — Macroeconomic & Reverse Stress Testing</h3>
+          <label>Policy Rate Shock (bps)</label><input id="mac-rate" type="number" value="200" />
+          <label>Unemployment Shock (%)</label><input id="mac-unemp" type="number" step="0.5" value="2.5" />
+          <label>Tier-1 Capital Ratio</label><input id="mac-cap" type="number" step="0.02" value="0.22" />
+          <button class="btn" onclick="runMacroStress()">Simulate Student-t Copula & Reverse Stress</button>
+        </div>
+        <div class="card">
+          <h3>Tail Risk & Capital Breach Output</h3>
+          <pre id="mac-output">Run simulation to inspect VaR 99%, ES 99%, EVT-GPD ES 99.9%, and exact capital breach shock z*...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Systemic Contagion & Digital Twin -->
+    <section id="tab-contagion" class="workspace">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Engine 08 — Eisenberg-Noe Clearing & DebtRank Contagion</h3>
+          <label>Shocked MegaCorp Liquid Asset Ratio (0.05–1.0)</label><input id="cnt-liq" type="number" step="0.05" value="0.20" />
+          <button class="btn" onclick="runContagion()">Run Clearing Cascade & DebtRank</button>
+          <pre id="cnt-output" style="margin-top:12px;">Click to simulate interbank & supplier default cascades...</pre>
+        </div>
+        <div class="card">
+          <h3>Engine 12 — Financial Digital Twin Counterfactual Replay</h3>
+          <label>Recession Rate Hike (%)</label><input id="tw-rate" type="number" step="0.5" value="3.0" />
+          <label>Unemployment Jump (%)</label><input id="tw-unemp" type="number" step="0.5" value="3.5" />
+          <button class="btn" onclick="runTwin()">Run Seed-Paired Counterfactual Worlds</button>
+          <pre id="tw-output" style="margin-top:12px;">Click to execute paired Baseline vs. Stress Digital Twin replays...</pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Research Lab -->
+    <section id="tab-research" class="workspace">
+      <div class="card" style="margin-bottom:16px;">
+        <h3>Flagship Research Hypotheses (RQ1–RQ5) & Central Experiment Arms (Models A–D)</h3>
+        <pre id="res-catalog">Loading research catalog...</pre>
+      </div>
+      <div class="card">
+        <h3>Append-Only Scientific Benchmark Ledger</h3>
+        <table>
+          <thead><tr><th>Run ID</th><th>Engine</th><th>Arm</th><th>Dataset</th><th>Metric</th><th>Value</th><th>Real?</th></tr></thead>
+          <tbody id="ledger-table"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 8. Governance & Audit Centre -->
+    <section id="tab-governance" class="workspace">
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex; justify-content:space-between; align-items:center;">
+          <h3>Cryptographic Audit Ledger & Human-in-the-Loop Cases</h3>
+          <button class="btn" style="margin-top:0;" onclick="verifyAuditAndCases()">Verify SHA-256 Hash Chain</button>
+        </div>
+        <pre id="gov-audit-out" style="margin-top:10px;">Click to verify tamper-evident audit ledger...</pre>
+      </div>
+      <div class="card">
+        <h3>Open Investigation Cases (Human Review Required)</h3>
+        <table>
+          <thead><tr><th>Case ID</th><th>Entity</th><th>Priority</th><th>Status</th><th>Summary</th><th>Action</th></tr></thead>
+          <tbody id="cases-table"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const TITLES = {
+      overview: 'Global Risk Overview',
+      investigate: 'Entity & Credit Investigation Workspace',
+      network: 'Financial Network Explorer (Temporal Crime Graph)',
+      decision: 'MILP Investigation Queue Optimization',
+      macro: 'Macroeconomic & Reverse Stress Laboratory',
+      contagion: 'Systemic Contagion & Digital Twin Lab',
+      research: 'Research & Scientific Benchmark Ledger',
+      governance: 'Governance, Policy & Audit Centre',
+    };
+
+    function showTab(id, btn) {
+      document.querySelectorAll('.workspace').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + id).classList.add('active');
+      if (btn) btn.classList.add('active');
+      document.getElementById('page-title').textContent = TITLES[id] || id;
+      if (id === 'network') loadNetworkGraph();
+      if (id === 'research') loadResearch();
+      if (id === 'governance') verifyAuditAndCases();
+    }
+
+    async function loadOverview() {
+      const r = await fetch('/api/v1/overview');
+      const d = await r.json();
+      document.getElementById('kpi-engines').textContent = d.engines_active;
+      document.getElementById('kpi-real-runs').textContent = d.real_world_benchmark_runs;
+      document.getElementById('kpi-total-runs').textContent = 'Total logged: ' + d.benchmark_runs_total;
+      document.getElementById('kpi-models').textContent = d.models_registered;
+      document.getElementById('kpi-audit').textContent = d.audit_events;
+      document.getElementById('kpi-audit-status').textContent = d.audit_chain_intact ? 'SHA-256 Chain Intact' : 'TAMPER DETECTED';
+      document.getElementById('audit-pill').innerHTML = d.audit_chain_intact
+        ? '<span class="badge-ok">Audit Chain Verified (' + d.audit_events + ')</span>'
+        : '<span class="badge-warn">Audit Alert!</span>';
+
+      const tbody = document.getElementById('overview-engine-table');
+      tbody.innerHTML = '';
+      for (const [eng, info] of Object.entries(d.latest_engine_benchmarks || {})) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${eng}</td><td>${info.model_name}</td><td>${info.dataset_id}</td><td>${info.primary_metric}</td><td><b>${info.value}</b></td><td>${info.ece ?? '-'}</td><td><span class="${info.is_synthetic ? 'badge-warn' : 'badge-ok'}">${info.is_synthetic ? 'Synthetic Lab' : 'Real Data'}</span></td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function runInvestigation() {
+      const body = {
+        entity_id: document.getElementById('inv-entity').value,
+        baseline_pd_ttc: parseFloat(document.getElementById('inv-pd').value),
+        exposure_ead: parseFloat(document.getElementById('inv-ead').value),
+        days_past_due: parseInt(document.getElementById('inv-dpd').value, 10),
+        fraud_score: parseFloat(document.getElementById('inv-fraud').value),
+        macro_z: parseFloat(document.getElementById('inv-z').value),
+        open_case: true,
+      };
+      const r = await fetch('/api/v1/investigate/entity', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      document.getElementById('inv-output').textContent = JSON.stringify(await r.json(), null, 2);
+      loadOverview();
+    }
+
+    async function loadNetworkGraph() {
+      const r = await fetch('/api/v1/network/graph');
+      const data = await r.json();
+      document.getElementById('network-stats').textContent =
+        `Nodes: ${data.d3_graph.nodes.length} | Links: ${data.d3_graph.links.length} | Circular Flows: ${data.circular_flows_detected} | Layering Accounts: ${data.layering_accounts} | Structuring Bursts: ${data.structuring_bursts}`;
+      const svg = d3.select('#network-svg');
+      svg.selectAll('*').remove();
+      const width = svg.node().clientWidth || 860;
+      const height = 460;
+      const sim = d3.forceSimulation(data.d3_graph.nodes)
+        .force('link', d3.forceLink(data.d3_graph.links).id(d => d.id).distance(42))
+        .force('charge', d3.forceManyBody().strength(-75))
+        .force('center', d3.forceCenter(width / 2, height / 2));
+
+      const link = svg.append('g').selectAll('line').data(data.d3_graph.links).enter().append('line')
+        .attr('stroke', d => d.edge_type === 'uses_device' ? '#fbbf24' : '#334155')
+        .attr('stroke-opacity', 0.65).attr('stroke-width', 1.2);
+
+      const node = svg.append('g').selectAll('circle').data(data.d3_graph.nodes).enter().append('circle')
+        .attr('r', d => d.highlighted ? 7 : 4.5)
+        .attr('fill', d => d.highlighted ? '#f87171' : (d.node_type === 'device' ? '#fbbf24' : '#38bdf8'));
+      node.append('title').text(d => `${d.id} (${d.node_type})`);
+
+      sim.on('tick', () => {
+        link.attr('x1', d => d.source.x).attr('y1', d => d.source.y).attr('x2', d => d.target.x).attr('y2', d => d.target.y);
+        node.attr('cx', d => Math.max(10, Math.min(width - 10, d.x))).attr('cy', d => Math.max(10, Math.min(height - 10, d.y)));
+      });
+    }
+
+    async function runDecisionOpt() {
+      const budget = parseFloat(document.getElementById('dec-budget').value);
+      const r = await fetch('/api/v1/decision/optimize', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ budget }) });
+      document.getElementById('dec-output').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+
+    async function runMacroStress() {
+      const body = {
+        rate_shock_bps: parseFloat(document.getElementById('mac-rate').value),
+        unemployment_shock_pct: parseFloat(document.getElementById('mac-unemp').value),
+        capital_ratio: parseFloat(document.getElementById('mac-cap').value),
+      };
+      const r = await fetch('/api/v1/scenarios/macro-stress', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      document.getElementById('mac-output').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+
+    async function runContagion() {
+      const ratio = parseFloat(document.getElementById('cnt-liq').value);
+      const r = await fetch('/api/v1/scenarios/contagion', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({ shocked_liquid_assets_ratio: ratio }) });
+      document.getElementById('cnt-output').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+
+    async function runTwin() {
+      const body = {
+        rate_hike_pct: parseFloat(document.getElementById('tw-rate').value),
+        unemployment_jump_pct: parseFloat(document.getElementById('tw-unemp').value),
+      };
+      const r = await fetch('/api/v1/scenarios/digital-twin', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+      document.getElementById('tw-output').textContent = JSON.stringify(await r.json(), null, 2);
+    }
+
+    async function loadResearch() {
+      const [catR, benchR] = await Promise.all([fetch('/api/v1/research/catalog'), fetch('/api/v1/benchmarks')]);
+      const cat = await catR.json();
+      const bench = await benchR.json();
+      document.getElementById('res-catalog').textContent = JSON.stringify({ hypotheses: cat.hypotheses, arms: cat.experiment_arms }, null, 2);
+      const tbody = document.getElementById('ledger-table');
+      tbody.innerHTML = '';
+      for (const run of bench.runs.slice().reverse()) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${run.run_id}</td><td>${run.engine_id}</td><td>${run.experiment_arm}</td><td>${run.dataset_id}</td><td>${run.primary_metric_name}</td><td><b>${run.primary_metric_value.toFixed(4)}</b></td><td>${run.is_synthetic ? 'Synthetic' : 'Real'}</td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function verifyAuditAndCases() {
+      const [audR, casesR] = await Promise.all([fetch('/api/v1/audit/verify'), fetch('/api/v1/cases')]);
+      document.getElementById('gov-audit-out').textContent = JSON.stringify(await audR.json(), null, 2);
+      const cdata = await casesR.json();
+      const tbody = document.getElementById('cases-table');
+      tbody.innerHTML = '';
+      for (const c of cdata.cases) {
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${c.case_id}</td><td>${c.entity_id}</td><td>${c.priority_score}</td><td><span class="badge-warn">${c.status}</span></td><td>${c.risk_summary}</td><td><button class="btn-sec" onclick="closeCase('${c.case_id}')">Confirm Review</button></td>`;
+        tbody.appendChild(tr);
+      }
+    }
+
+    async function closeCase(caseId) {
+      await fetch('/api/v1/cases/' + caseId + '/disposition', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({ status: 'closed_confirmed', notes: 'Reviewed via Command Centre' }),
+      });
+      verifyAuditAndCases();
+      loadOverview();
+    }
+
+    loadOverview();
+  </script>
+</body>
+</html>

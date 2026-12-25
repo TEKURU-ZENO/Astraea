@@ -21,9 +21,9 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 | **Phase 6** | Engines 06 & 07 — Adversarial AI (CVaR/Group-DRO, PSI/Page-Hinkley, Mahalanobis OOD, Poisoning, Evasion, Multi-Agent Sim) & Bayesian AI (BNN, Deep Ensembles, MC Dropout, GP, Split Conformal, ACI, Selective Intelligence) | Months 13–17 | **Completed (v1)** |
 | **Phase 7** | Engine 11 — ASTRAEA Financial Foundation Model (AFFM: Temporal Transformer + PyG Graph + Tabular + Document Encoders, Cross-Modal Fusion, Probabilistic Bottleneck, SSL Pretraining, PCGrad Negative-Transfer Audit) | Months 15–21 | **Completed (v1)** |
 | **Phase 8** | Engine 08 — Portfolio & Systemic Risk Intelligence (Gaussian & Student-t Copulas, Merton DD, CIR Intensity, EVT-GPD, Kupiec/Christoffersen Backtesting, Reverse Stress, Eisenberg-Noe Clearing & DebtRank Contagion) | Months 18–22 | **Completed (v1)** |
-| **Phase 9** | Engines 09 & 12 — Decision Optimization & Financial Simulation Lab | Months 20–24 | Next |
-| **Phase 10** | Production Integration, API Gateway & Command Centre | Months 23–27 | Planned |
-| **Phase 11** | Scientific Validation, Ablations & Publication | Months 27–30 | Planned |
+| **Phase 9** | Engines 09 & 12 — Decision Optimization (HiGHS MILP, Pareto Frontier, LinUCB Bandit, Primal-Dual Constrained RL, Active Learning) & Financial Digital Twin (Multi-Agent Counterfactual Lab) | Months 20–24 | **Completed (v1)** |
+| **Phase 10** | Production Integration, Multi-Scale Orchestrator, Engine 10 XAI/Fairness/RBAC/Privacy, FastAPI Gateway, Prometheus Metrics, Docker & Command Centre UI | Months 23–27 | **Completed (v1)** |
+| **Phase 11** | Scientific Validation, Central Model A/B/C/D Flagship Ablations, Holm-Bonferroni Significance & Publication Release (`ASTRAEA Research Release v1`) | Months 27–30 | **Completed (v1)** |
 
 ---
 
@@ -39,6 +39,7 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 - **Phase 6 Real-World Benchmark Report:** [phase6_benchmark_report.md](docs/research/phase6_benchmark_report.md)
 - **Phase 7 AFFM Real-World Benchmark Report:** [phase7_affm_benchmark_report.md](docs/research/phase7_affm_benchmark_report.md)
 - **Phase 8 Systemic Risk Real-World Benchmark Report:** [phase8_systemic_benchmark_report.md](docs/research/phase8_systemic_benchmark_report.md)
+- **Phase 9 Decision Optimization & Digital Twin Report:** [phase9_decision_sim_benchmark_report.md](docs/research/phase9_decision_sim_benchmark_report.md)
 
 ---
 
@@ -71,7 +72,7 @@ python -m pytest -v
 python -m astraea status
 python -m astraea audit-verify
 
-# Real-world Phase 2–8 benchmarks (auto-caches into git-ignored data/raw/)
+# Real-world Phase 2–11 benchmarks & flagship Model A–D ablation (auto-caches into git-ignored data/raw/)
 python -m research.experiments.real_world_phase2_ecc
 python -m research.experiments.real_world_phase3_elliptic
 python -m research.experiments.real_world_phase4_credit
@@ -79,6 +80,11 @@ python -m research.experiments.real_world_phase5_macro_causal
 python -m research.experiments.real_world_phase6_bayesian_adversarial
 python -m research.experiments.real_world_phase7_affm
 python -m research.experiments.real_world_phase8_systemic
+python -m research.experiments.real_world_phase9_decision_sim
+python -m research.ablations.central_model_abcd_experiment
+
+# Launch the Enterprise FastAPI Gateway & ASTRAEA Command Centre UI (http://localhost:8000)
+uvicorn backend.api.app:app --reload
 ```
 
 ---
