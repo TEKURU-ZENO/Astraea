@@ -92,6 +92,22 @@ DATASET_CATALOG: dict[str, DatasetSpec] = {
             "Relative week index (WEEK_NUM) rather than calendar dates",
         ],
     ),
+    "taiwan_credit_default": DatasetSpec(
+        dataset_id="taiwan_credit_default",
+        name="Default of Credit Card Clients (Taiwan UCI / OpenML 42477)",
+        primary_engines=["engine_03_credit_risk", "engine_05_causal", "engine_07_bayesian"],
+        modality="temporal_tabular",
+        is_synthetic=False,
+        is_anonymized=True,
+        license_summary="CC BY 4.0 (UCI ML Repository / Yeh & Lien 2009)",
+        redistribution_allowed=True,
+        supports_entity_disjoint_split=True,
+        supports_chronological_split=False,
+        benchmark_protocol_group="credit_retail_panel_6m",
+        known_limitations=[
+            "Single-bank Taiwan portfolio (2005); 6-month billing/repayment panel without external macro dates",
+        ],
+    ),
     "dgraph_fin": DatasetSpec(
         dataset_id="dgraph_fin",
         name="DGraph-Fin Dynamic Financial Graph",

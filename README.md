@@ -16,10 +16,10 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 | **Phase 1** | Financial Data Plane (Canonical Schemas, Validation, Entity Resolution, Real Dataset Adapters, PIT Feature Store) | Months 2–4 | **Completed (v1)** |
 | **Phase 2** | Engine 01 — Financial Fraud Intelligence (XGBoost, HistGBDT, TCN, VAE/IsoForest Zero-Day, Real ECC OOT Benchmark) | Months 4–6 | **Completed (v1)** |
 | **Phase 3** | Engine 02 — Financial Crime Network Intelligence (Temporal Graph, Money Flow, Louvain, PyG GraphSAGE/GATv2/TGN, Real Elliptic OOT Benchmark) | Months 6–9 | **Completed (v1)** |
-| **Phase 4** | Engine 03 — Quantitative Credit Risk Intelligence (PD/LGD/EAD/ECL/Survival) | Months 8–11 | Next |
-| **Phase 5** | Engines 04 & 05 — Macroeconomic Econometrics & Causal Intelligence | Months 10–14 | Planned |
-| **Phase 6** | Engines 06 & 07 — Adversarial & Bayesian Uncertainty Intelligence | Months 13–17 | Planned |
-| **Phase 7** | Engine 11 — ASTRAEA Financial Foundation Model (AFFM) | Months 15–21 | Planned |
+| **Phase 4** | Engine 03 — Quantitative Credit Risk Intelligence (Logistic/Probit/XGBoost/NAM PD, PIT/TTC, CoxPH/DeepSurv/Competing Risks, Migration, IFRS 9 ECL vs Basel IRB) | Months 8–11 | **Completed (v1)** |
+| **Phase 5** | Engines 04 & 05 — Macroeconomic Econometrics (VAR/BVAR/GARCH/Markov/DFM/Local Projections) & Causal AI (SCM/DML/2SLS/DiD/PC Discovery) | Months 10–14 | **Completed (v1)** |
+| **Phase 6** | Engines 06 & 07 — Adversarial AI (CVaR/Group-DRO, PSI/Page-Hinkley, Mahalanobis OOD, Poisoning, Evasion, Multi-Agent Sim) & Bayesian AI (BNN, Deep Ensembles, MC Dropout, GP, Split Conformal, ACI, Selective Intelligence) | Months 13–17 | **Completed (v1)** |
+| **Phase 7** | Engine 11 — ASTRAEA Financial Foundation Model (AFFM) | Months 15–21 | Next |
 | **Phase 8** | Engine 08 — Portfolio & Systemic Risk Contagion | Months 18–22 | Planned |
 | **Phase 9** | Engines 09 & 12 — Decision Optimization & Financial Simulation Lab | Months 20–24 | Planned |
 | **Phase 10** | Production Integration, API Gateway & Command Centre | Months 23–27 | Planned |
@@ -35,6 +35,8 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 - **Benchmark & Scientific Control Protocol:** [benchmark_protocol.md](docs/research/benchmark_protocol.md)
 - **System Architecture (7 Planes & Local-First Swap Interfaces):** [system_architecture.md](docs/architecture/system_architecture.md)
 - **Phase 1–3 Real-World Benchmark Report:** [phase1_to_3_benchmark_report.md](docs/research/phase1_to_3_benchmark_report.md)
+- **Phase 4–5 Real-World Benchmark Report:** [phase4_to_5_benchmark_report.md](docs/research/phase4_to_5_benchmark_report.md)
+- **Phase 6 Real-World Benchmark Report:** [phase6_benchmark_report.md](docs/research/phase6_benchmark_report.md)
 
 ---
 
@@ -67,9 +69,12 @@ python -m pytest -v
 python -m astraea status
 python -m astraea audit-verify
 
-# Real-world Phase 2 & Phase 3 chronological OOT benchmarks (auto-caches into git-ignored data/raw/)
+# Real-world Phase 2–6 benchmarks (auto-caches into git-ignored data/raw/)
 python -m research.experiments.real_world_phase2_ecc
 python -m research.experiments.real_world_phase3_elliptic
+python -m research.experiments.real_world_phase4_credit
+python -m research.experiments.real_world_phase5_macro_causal
+python -m research.experiments.real_world_phase6_bayesian_adversarial
 ```
 
 ---
