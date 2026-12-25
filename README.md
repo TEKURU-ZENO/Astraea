@@ -13,10 +13,10 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 | Phase | Scope | Target Window | Status |
 | :--- | :--- | :--- | :--- |
 | **Phase 0** | Research Foundation, Math Formulations, Benchmark Protocol, Reproducibility & Governance Core | Months 1–2 | **Completed (v1)** |
-| **Phase 1** | Financial Data Plane (Canonical Schemas, Validation, Entity Resolution, Synthetic Generator, Storage) | Months 2–4 | Next |
-| **Phase 2** | Engine 01 — Financial Fraud Intelligence | Months 4–6 | Planned |
-| **Phase 3** | Engine 02 — Financial Crime Network Intelligence (Temporal Heterogeneous Graphs) | Months 6–9 | Planned |
-| **Phase 4** | Engine 03 — Quantitative Credit Risk Intelligence (PD/LGD/EAD/ECL/Survival) | Months 8–11 | Planned |
+| **Phase 1** | Financial Data Plane (Canonical Schemas, Validation, Entity Resolution, Real Dataset Adapters, PIT Feature Store) | Months 2–4 | **Completed (v1)** |
+| **Phase 2** | Engine 01 — Financial Fraud Intelligence (XGBoost, HistGBDT, TCN, VAE/IsoForest Zero-Day, Real ECC OOT Benchmark) | Months 4–6 | **Completed (v1)** |
+| **Phase 3** | Engine 02 — Financial Crime Network Intelligence (Temporal Graph, Money Flow, Louvain, PyG GraphSAGE/GATv2/TGN, Real Elliptic OOT Benchmark) | Months 6–9 | **Completed (v1)** |
+| **Phase 4** | Engine 03 — Quantitative Credit Risk Intelligence (PD/LGD/EAD/ECL/Survival) | Months 8–11 | Next |
 | **Phase 5** | Engines 04 & 05 — Macroeconomic Econometrics & Causal Intelligence | Months 10–14 | Planned |
 | **Phase 6** | Engines 06 & 07 — Adversarial & Bayesian Uncertainty Intelligence | Months 13–17 | Planned |
 | **Phase 7** | Engine 11 — ASTRAEA Financial Foundation Model (AFFM) | Months 15–21 | Planned |
@@ -34,6 +34,7 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 - **Dataset Licensing & Registry:** [dataset_licensing_and_registry.md](docs/research/dataset_licensing_and_registry.md)
 - **Benchmark & Scientific Control Protocol:** [benchmark_protocol.md](docs/research/benchmark_protocol.md)
 - **System Architecture (7 Planes & Local-First Swap Interfaces):** [system_architecture.md](docs/architecture/system_architecture.md)
+- **Phase 1–3 Real-World Benchmark Report:** [phase1_to_3_benchmark_report.md](docs/research/phase1_to_3_benchmark_report.md)
 
 ---
 
@@ -59,13 +60,16 @@ ASTRAEA/
 
 ## Quickstart (Local-First Stack)
 
-Verify Phase 0 reproducibility, scientific controls, benchmark ledger, and governance gates:
+Verify Phase 0–3 tests, CLI status, and real-world out-of-time benchmarks:
 
 ```powershell
-python -m pytest
+python -m pytest -v
 python -m astraea status
-python -m astraea hypotheses
-python -m astraea datasets
+python -m astraea audit-verify
+
+# Real-world Phase 2 & Phase 3 chronological OOT benchmarks (auto-caches into git-ignored data/raw/)
+python -m research.experiments.real_world_phase2_ecc
+python -m research.experiments.real_world_phase3_elliptic
 ```
 
 ---
