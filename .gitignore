@@ -17,7 +17,7 @@ ENV/
 .coverage
 htmlcov/
 
-# Local runtime state & experiment artifacts
+# Local runtime state & binary databases (exported JSON/JSONL snapshots live in research/benchmarks/results/)
 .astraea/
 mlruns/
 mlartifacts/

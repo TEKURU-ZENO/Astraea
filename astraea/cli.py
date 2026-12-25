@@ -3,10 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 
 from astraea import PROGRAMME_NAME, RESEARCH_THESIS, __version__
 from astraea.config import AstraeaConfig
+from astraea.reproducibility import canonical_json
 from governance.audit.ledger import AuditLedger
 from research.benchmarks.ledger import BenchmarkLedger
 from research.datasets.catalog import list_datasets
@@ -76,6 +80,86 @@ def _cmd_audit_verify(cfg: AstraeaConfig) -> int:
     return 1
 
 
+def _cmd_export_results(cfg: AstraeaConfig, output_dir: Path) -> int:
+    """Export machine-readable benchmark ledger, summary JSON, and verified audit trail for Git tracking."""
+    cfg.ensure_directories()
+    bench = BenchmarkLedger(cfg.benchmark_db_path)
+    audit = AuditLedger(cfg.audit_db_path)
+    chain_ok, errors = audit.verify_chain()
+    if not chain_ok:
+        print("Refusing to export results: audit hash-chain verification FAILED:", file=sys.stderr)
+        for err in errors:
+            print(f"  - {err}", file=sys.stderr)
+        return 1
+
+    output_dir.mkdir(parents=True, exist_ok=True)
+    entries = bench.query()
+
+    # 1. Export append-only JSONL snapshot of all validated benchmark runs
+    bench_jsonl = output_dir / "benchmark_ledger.jsonl"
+    with bench_jsonl.open("w", encoding="utf-8") as fh:
+        for entry in entries:
+            fh.write(canonical_json(entry.model_dump(mode="json")) + "\n")
+
+    # 2. Export human- and machine-readable benchmark summary JSON
+    summary_runs = []
+    by_engine: dict[str, int] = {}
+    for entry in entries:
+        by_engine[entry.engine_id] = by_engine.get(entry.engine_id, 0) + 1
+        summary_runs.append(
+            {
+                "run_id": entry.run_id,
+                "recorded_at_utc": entry.recorded_at_utc.astimezone(timezone.utc).isoformat(),
+                "engine_id": entry.engine_id,
+                "model_name": entry.model_name,
+                "experiment_arm": entry.experiment_arm,
+                "dataset_id": entry.dataset_id,
+                "dataset_version": entry.dataset_version,
+                "is_synthetic": entry.is_synthetic,
+                "primary_metric": {
+                    "name": entry.primary_metric_name,
+                    "value": entry.primary_metric_value,
+                    "ci_95": list(entry.primary_metric_ci) if entry.primary_metric_ci else None,
+                },
+                "calibration": {
+                    "ece": entry.calibration_ece,
+                    "brier": entry.calibration_brier,
+                },
+                "p_value_vs_baseline": entry.p_value_vs_baseline,
+                "leakage_check_passed": entry.leakage_check_passed,
+                "split_protocol": entry.split_protocol.model_dump(mode="json"),
+                "metrics": entry.metrics,
+                "notes": entry.notes,
+            }
+        )
+
+    summary_payload = {
+        "programme": PROGRAMME_NAME,
+        "version": __version__,
+        "exported_at_utc": datetime.now(timezone.utc).isoformat(),
+        "total_runs": len(entries),
+        "real_dataset_runs": sum(1 for e in entries if not e.is_synthetic),
+        "synthetic_dataset_runs": sum(1 for e in entries if e.is_synthetic),
+        "all_leakage_checks_passed": all(e.leakage_check_passed for e in entries),
+        "audit_events_count": audit.count(),
+        "audit_chain_intact": chain_ok,
+        "runs_by_engine": dict(sorted(by_engine.items())),
+        "runs": summary_runs,
+    }
+    summary_json = output_dir / "benchmark_summary.json"
+    summary_json.write_text(json.dumps(summary_payload, indent=2, sort_keys=False) + "\n", encoding="utf-8")
+
+    # 3. Export verified cryptographic audit trail JSONL
+    audit_out = output_dir / "audit_trail.jsonl"
+    if audit.jsonl_path.exists():
+        audit_out.write_text(audit.jsonl_path.read_text(encoding="utf-8"), encoding="utf-8")
+
+    print(
+        f"Exported {len(entries)} benchmark runs and {audit.count()} verified audit events to {output_dir}"
+    )
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="astraea",
@@ -87,6 +171,16 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("arms", help="List central Unified vs. Isolated experiment arms (Models A-D)")
     sub.add_parser("datasets", help="List licensed/reviewed benchmark datasets")
     sub.add_parser("audit-verify", help="Verify cryptographic hash-chain integrity of audit ledger")
+    exp_parser = sub.add_parser(
+        "export-results",
+        help="Export machine-readable benchmark ledger, summary JSON, and audit trail for version control",
+    )
+    exp_parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=Path("research/benchmarks/results"),
+        help="Destination directory for exported JSON/JSONL benchmark artifacts",
+    )
 
     args = parser.parse_args(argv)
     cfg = AstraeaConfig.from_env()
@@ -101,4 +195,6 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_datasets()
     if args.command == "audit-verify":
         return _cmd_audit_verify(cfg)
+    if args.command == "export-results":
+        return _cmd_export_results(cfg, args.output_dir)
     return 2

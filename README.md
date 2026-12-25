@@ -40,6 +40,8 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 - **Phase 7 AFFM Real-World Benchmark Report:** [phase7_affm_benchmark_report.md](docs/research/phase7_affm_benchmark_report.md)
 - **Phase 8 Systemic Risk Real-World Benchmark Report:** [phase8_systemic_benchmark_report.md](docs/research/phase8_systemic_benchmark_report.md)
 - **Phase 9 Decision Optimization & Digital Twin Report:** [phase9_decision_sim_benchmark_report.md](docs/research/phase9_decision_sim_benchmark_report.md)
+- **Phase 11 Flagship Model A–D Ablation & Governance Report:** [phase11_ablation_benchmark_report.md](docs/research/phase11_ablation_benchmark_report.md)
+- **Published Machine-Readable Benchmark Results:** [benchmark_summary.json](research/benchmarks/results/benchmark_summary.json) · [benchmark_ledger.jsonl](research/benchmarks/results/benchmark_ledger.jsonl) · [audit_trail.jsonl](research/benchmarks/results/audit_trail.jsonl)
 
 ---
 
@@ -71,6 +73,7 @@ Verify Phase 0–3 tests, CLI status, and real-world out-of-time benchmarks:
 python -m pytest -v
 python -m astraea status
 python -m astraea audit-verify
+python -m astraea export-results
 
 # Real-world Phase 2–11 benchmarks & flagship Model A–D ablation (auto-caches into git-ignored data/raw/)
 python -m research.experiments.real_world_phase2_ecc
