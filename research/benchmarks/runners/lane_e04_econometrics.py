@@ -104,7 +104,8 @@ def _forecast_origin_all_models(
     try:
         var_m = FrequentistVARModel(lags=2).fit(train_mat, col_names)
         f_var = var_m.forecast(steps=horizon)
-        out["var_ols"] = (float(f_var.point_forecast[-1, target_col]), max(0.10, rw_sd * 1.15))
+        pf_var = np.asarray(f_var.point_forecast, dtype=np.float64)
+        out["var_ols"] = (float(pf_var[-1, target_col]), max(0.10, rw_sd * 1.15))
     except Exception:
         out["var_ols"] = (y_last, rw_sd)
 
@@ -112,8 +113,11 @@ def _forecast_origin_all_models(
     try:
         bvar_m = BayesianVARModel(lags=2, lambda1=0.20, lambda2=0.50, seed=seed).fit(train_mat, col_names)
         fc_b = bvar_m.forecast(steps=horizon, n_draws=120)
-        mu_b = float(fc_b.point_forecast[-1, target_col])
-        sd_b = float(max(0.05, (fc_b.upper_90[-1, target_col] - fc_b.lower_90[-1, target_col]) / 3.29))
+        pf_b = np.asarray(fc_b.point_forecast, dtype=np.float64)
+        hi_b = np.asarray(fc_b.upper_90, dtype=np.float64)
+        lo_b = np.asarray(fc_b.lower_90, dtype=np.float64)
+        mu_b = float(pf_b[-1, target_col])
+        sd_b = float(max(0.05, (hi_b[-1, target_col] - lo_b[-1, target_col]) / 3.29))
         out["minnesota_bvar"] = (mu_b, sd_b)
     except Exception:
         out["minnesota_bvar"] = (y_last, rw_sd)

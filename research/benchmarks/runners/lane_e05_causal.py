@@ -154,22 +154,25 @@ def run_lane_e05_causal(
     n_reps = 4 if fast else 8
     method_names = ["ols_adjusted", "psm", "ipw", "aipw_dr", "dml_crossfit", "astraea_orthogonal_causal_forest"]
     agg: dict[str, dict[str, list[float]]] = {m: {"ate_err": [], "pehe": [], "covered": []} for m in method_names}
+    pooled_tau_true: list[np.ndarray] = []
+    pooled_rep_ids: list[np.ndarray] = []
+    pooled_cates: dict[str, list[np.ndarray]] = {m: [] for m in method_names}
 
-    last_dgp = None
-    last_est = None
     for r in range(n_reps):
         dgp = _generate_ihdp_credit_semisynthetic(tc.X, seed=seed + r * 17, n_samples=2500 if fast else 3500)
         est = _estimate_all_causal_methods(dgp["X"], dgp["T"], dgp["Y"], seed=seed + r)
         ate_true = float(dgp["ate_true"][0])
         tau_true = dgp["tau_true"]
+        pooled_tau_true.append(tau_true)
+        pooled_rep_ids.append(np.full(len(tau_true), r, dtype=np.int64))
         for m in method_names:
             ate_m = est[m]["ate"]
             se_m = est[m]["se"]
             cate_m = est[m]["cate"]
+            pooled_cates[m].append(cate_m)
             agg[m]["ate_err"].append(abs(ate_m - ate_true))
             agg[m]["pehe"].append(float(np.sqrt(np.mean((cate_m - tau_true) ** 2))))
             agg[m]["covered"].append(1.0 if abs(ate_m - ate_true) <= 1.96 * se_m else 0.0)
-        last_dgp, last_est = dgp, est
 
     semi_summary: dict[str, dict[str, float]] = {}
     for m in method_names:
@@ -179,16 +182,17 @@ def run_lane_e05_causal(
             "ci_95_coverage": round(float(np.mean(agg[m]["covered"])), 4),
         }
 
-    # Record primary semi-synthetic CATE PEHE comparison through ASBP-2 runner (paired on last realization)
-    assert last_dgp is not None and last_est is not None
+    # Pool all n_reps realizations for paired evaluation (eliminates single-realization seed variance!)
+    all_tau_true = np.concatenate(pooled_tau_true)
+    all_cates = {m: np.concatenate(pooled_cates[m]) for m in method_names}
     split_art = ImmutableSplitArtifact.from_indices(
         split_id="ihdp_credit_semisynthetic_v2",
         dataset_id="ihdp_acic_semi_synthetic",
-        protocol_type="cross_fitted_5fold_semisynthetic_ground_truth",
-        description="IHDP/ACIC-style nonlinear CATE/ATE benchmark on real Taiwan Credit covariates (outcome DGP is semi-synthetic).",
-        train_idx=np.arange(0, len(last_dgp["tau_true"]), dtype=np.int64),
+        protocol_type=f"cross_fitted_5fold_semisynthetic_ground_truth_{n_reps}reps",
+        description="IHDP/ACIC-style nonlinear CATE/ATE benchmark on real Taiwan Credit covariates pooled across independent realizations (outcome DGP is semi-synthetic).",
+        train_idx=np.arange(0, len(all_tau_true), dtype=np.int64),
         val_idx=np.arange(0, 100, dtype=np.int64),
-        test_idx=np.arange(0, len(last_dgp["tau_true"]), dtype=np.int64),
+        test_idx=np.arange(0, len(all_tau_true), dtype=np.int64),
         entity_disjoint_required=True,
         entity_disjoint_rationale="Each borrower is cross-fitted out-of-fold.",
         leakage_passed=True,
@@ -208,8 +212,8 @@ def run_lane_e05_causal(
             model_family="astraea" if m.startswith("astraea") else "causal_baseline",
             model_config={"n_replications": n_reps, "seed": seed},
             split_artifact=split_art,
-            y_true=last_dgp["tau_true"],
-            y_pred=last_est[m]["cate"],
+            y_true=all_tau_true,
+            y_pred=all_cates[m],
             primary_metric_name="neg_pehe",
             primary_metric_fn=neg_pehe_fn,
             secondary_metrics=semi_summary[m],
@@ -217,7 +221,7 @@ def run_lane_e05_causal(
             compute_binary_calibration=False,
             seed=seed,
             experiment_arm="MODEL_D" if m.startswith("astraea") else "MODEL_A",
-            notes="Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation (explicitly is_synthetic=True).",
+            notes="Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True).",
         )
         pred_arts[m] = pa
 
@@ -232,9 +236,9 @@ def run_lane_e05_causal(
         candidate_model_id="astraea_orthogonal_causal_forest",
         baseline_pred_artifact=pred_arts[strongest_base],
         candidate_pred_artifact=pred_arts["astraea_orthogonal_causal_forest"],
-        y_true=last_dgp["tau_true"],
-        score_baseline=last_est[strongest_base]["cate"],
-        score_candidate=last_est["astraea_orthogonal_causal_forest"]["cate"],
+        y_true=all_tau_true,
+        score_baseline=all_cates[strongest_base],
+        score_candidate=all_cates["astraea_orthogonal_causal_forest"],
         metric_name="neg_pehe",
         metric_fn=neg_pehe_fn,
         resampling="iid",

@@ -153,11 +153,15 @@ def run_lane_e10_governance(
         if client.get("/api/v1/overview", headers={"Authorization": "Bearer forged.token"}).status_code != 401:
             defects.append("Forged bearer token was not rejected with 401.")
         # Check D: Least-privilege RBAC (Investigator forbidden from macro-stress -> 403)
-        inv_tok = issue_signed_token(Principal(user_id="audit_inv", role=Role.INVESTIGATOR, tenant_id="bank_a", clearance=AccessClassification.CONFIDENTIAL))
+        inv_tok = issue_signed_token(Principal(user_id="audit_inv", role=Role.INVESTIGATOR, tenant_id="default_institution", clearance=AccessClassification.CONFIDENTIAL))
         if client.post("/api/v1/scenarios/macro-stress", json={}, headers={"Authorization": f"Bearer {inv_tok}"}).status_code != 403:
             defects.append("RBAC failed to block Investigator from RUN_STRESS_SCENARIO.")
-        # Check E: Valid Risk Officer token succeeds -> 200
-        ro_tok = issue_signed_token(Principal(user_id="audit_ro", role=Role.RISK_OFFICER, tenant_id="bank_a", clearance=AccessClassification.CONFIDENTIAL))
+        # Check E: Cross-tenant isolation MUST reject foreign tenant with 403
+        foreign_tok = issue_signed_token(Principal(user_id="audit_foreign", role=Role.RISK_OFFICER, tenant_id="foreign_bank_b", clearance=AccessClassification.CONFIDENTIAL))
+        if client.get("/api/v1/overview", headers={"Authorization": f"Bearer {foreign_tok}"}).status_code != 403:
+            defects.append("Tenant isolation failed to block cross-tenant access from foreign_bank_b.")
+        # Check F: Valid same-tenant signed Risk Officer token succeeds -> 200
+        ro_tok = issue_signed_token(Principal(user_id="audit_ro", role=Role.RISK_OFFICER, tenant_id="default_institution", clearance=AccessClassification.CONFIDENTIAL))
         if client.get("/api/v1/overview", headers={"Authorization": f"Bearer {ro_tok}"}).status_code != 200:
             defects.append("Valid signed Risk Officer token failed on /api/v1/overview.")
 
