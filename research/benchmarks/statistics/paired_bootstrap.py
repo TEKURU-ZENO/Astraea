@@ -1,4 +1,4 @@
-"""Statistical significance, bootstrap confidence intervals, and probability calibration metrics."""
+"""Paired percentile bootstrap confidence intervals, significance tests, and calibration diagnostics."""
 
 from __future__ import annotations
 
@@ -16,6 +16,7 @@ class ConfidenceInterval(BaseModel):
     upper: float
     confidence_level: float = 0.95
     n_bootstrap: int = 1000
+    method: str = "paired_percentile"
 
 
 class SignificanceTestResult(BaseModel):
@@ -29,10 +30,13 @@ class SignificanceTestResult(BaseModel):
     p_value_two_sided: float
     n_bootstrap: int
     significant_at_05: bool
+    resampling_method: str = "iid_paired_bootstrap"
+    n_units: int = 0
+    effect_direction: str = "higher"
 
 
 class CalibrationReport(BaseModel):
-    """Probability calibration quality metrics including Murphy Brier decomposition."""
+    """Probability calibration quality metrics including Murphy Brier decomposition & slope/intercept."""
 
     brier_score: float
     brier_reliability: float
@@ -40,6 +44,8 @@ class CalibrationReport(BaseModel):
     brier_uncertainty: float
     ece: float
     mce: float
+    calibration_slope: float = 1.0
+    calibration_intercept: float = 0.0
     n_bins: int
     n_samples: int
     bin_stats: list[dict[str, float]] = Field(default_factory=list)
@@ -86,6 +92,7 @@ def bootstrap_confidence_interval(
         upper=upper,
         confidence_level=1.0 - alpha,
         n_bootstrap=len(samples),
+        method="iid_percentile_bootstrap",
     )
 
 
@@ -97,6 +104,7 @@ def paired_bootstrap_significance(
     n_bootstrap: int = 1000,
     alpha: float = 0.05,
     seed: int = 42,
+    effect_direction: str = "higher",
 ) -> SignificanceTestResult:
     """Paired bootstrap test of H0: metric(B) - metric(A) == 0 on identical test samples."""
     yt = np.asarray(y_true)
@@ -130,7 +138,6 @@ def paired_bootstrap_significance(
     lower = float(np.quantile(arr, alpha / 2.0))
     upper = float(np.quantile(arr, 1.0 - alpha / 2.0))
 
-    # Centered bootstrap null distribution for two-sided p-value
     centered = arr - np.mean(arr)
     p_val = float((np.sum(np.abs(centered) >= abs(observed_delta)) + 1.0) / (len(arr) + 1.0))
 
@@ -143,22 +150,10 @@ def paired_bootstrap_significance(
         p_value_two_sided=p_val,
         n_bootstrap=len(arr),
         significant_at_05=p_val < 0.05,
+        resampling_method="iid_paired_bootstrap",
+        n_units=n,
+        effect_direction=effect_direction,
     )
-
-
-def holm_bonferroni_correction(p_values: list[float]) -> list[float]:
-    """Step-down Holm-Bonferroni multiple-testing correction preserving input order."""
-    m = len(p_values)
-    if m == 0:
-        return []
-    indexed = sorted(enumerate(p_values), key=lambda pair: pair[1])
-    adjusted = [0.0] * m
-    running_max = 0.0
-    for rank, (orig_idx, p) in enumerate(indexed):
-        val = min(1.0, p * (m - rank))
-        running_max = max(running_max, val)
-        adjusted[orig_idx] = running_max
-    return adjusted
 
 
 def calibration_diagnostics(
@@ -166,7 +161,7 @@ def calibration_diagnostics(
     y_prob: np.ndarray,
     n_bins: int = 10,
 ) -> CalibrationReport:
-    """Compute ECE, MCE, Brier score, and Murphy Brier decomposition (reliability, resolution, uncertainty)."""
+    """Compute ECE, MCE, Brier score, Murphy decomposition, and logistic calibration slope/intercept."""
     yt = np.asarray(y_true, dtype=np.float64)
     yp = np.asarray(y_prob, dtype=np.float64)
     if len(yt) != len(yp) or len(yt) == 0:
@@ -190,10 +185,7 @@ def calibration_diagnostics(
 
     for i in range(n_bins):
         lo, hi = edges[i], edges[i + 1]
-        if i == n_bins - 1:
-            mask = (yp >= lo) & (yp <= hi)
-        else:
-            mask = (yp >= lo) & (yp < hi)
+        mask = (yp >= lo) & (yp <= hi) if i == n_bins - 1 else (yp >= lo) & (yp < hi)
         count = int(np.sum(mask))
         if count == 0:
             continue
@@ -216,6 +208,21 @@ def calibration_diagnostics(
             }
         )
 
+    # Cox logistic calibration slope & intercept: logit(p) -> y
+    cal_slope, cal_intercept = 1.0, 0.0
+    if len(np.unique(yt)) == 2 and n >= 20:
+        try:
+            from sklearn.linear_model import LogisticRegression
+
+            clipped = np.clip(yp, 1e-6, 1.0 - 1e-6)
+            logits = np.log(clipped / (1.0 - clipped)).reshape(-1, 1)
+            lr = LogisticRegression(C=1e4, max_iter=200)
+            lr.fit(logits, yt.astype(int))
+            cal_slope = float(lr.coef_[0, 0])
+            cal_intercept = float(lr.intercept_[0])
+        except Exception:
+            pass
+
     return CalibrationReport(
         brier_score=brier,
         brier_reliability=float(reliability),
@@ -223,6 +230,8 @@ def calibration_diagnostics(
         brier_uncertainty=float(uncertainty),
         ece=float(ece),
         mce=float(mce),
+        calibration_slope=cal_slope,
+        calibration_intercept=cal_intercept,
         n_bins=n_bins,
         n_samples=n,
         bin_stats=bin_stats,

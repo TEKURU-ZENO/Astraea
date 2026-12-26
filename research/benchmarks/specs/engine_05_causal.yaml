@@ -1,0 +1,25 @@
+engine_id: engine_05_causal
+tier: A_CONFIRMATORY
+primary_objective: ate_abs_error_and_pehe
+secondary_metrics:
+- ate_error
+- pehe
+- ci_coverage_95
+- placebo_null_rate
+- robustness_rv
+datasets:
+- ihdp_acic_semi_synthetic
+- taiwan_credit_default
+- fred_macro
+protocols:
+- semi_synthetic_ground_truth_ate_pehe
+- observational_placebo_and_sensitivity
+resampling: paired_bootstrap_and_permutation
+baselines:
+- ols_adjusted
+- psm
+- ipw
+- aipw_dr
+- dml_crossfit
+- causal_forest
+candidate: astraea_crossfit_dml_causal_forest

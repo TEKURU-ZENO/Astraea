@@ -1,11 +1,15 @@
-"""Programmatic scientific controls: chronological splits, embargo gaps, and leakage detection."""
+"""Anti-leakage validation and immutable SHA-256 hashed split artifacts for ASBP-2."""
 
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
+from pydantic import BaseModel, Field
 
 
 class LeakageError(ValueError):
@@ -41,7 +45,67 @@ class SplitResult:
     leakage_report: LeakageReport
 
 
-def _to_numeric_timestamps(timestamps: Sequence[Any]) -> np.ndarray:
+class ImmutableSplitArtifact(BaseModel):
+    """Persisted, content-addressed split specification guaranteeing identical test indices across models."""
+
+    split_id: str
+    dataset_id: str
+    protocol_type: str
+    description: str
+    entity_disjoint_required: bool
+    entity_disjoint_rationale: str
+    embargo_delta: float = 0.0
+    n_train: int
+    n_val: int
+    n_test: int
+    leakage_passed: bool
+    split_hash: str
+    metadata: dict[str, Any] = Field(default_factory=dict)
+
+    @classmethod
+    def from_indices(
+        cls,
+        split_id: str,
+        dataset_id: str,
+        protocol_type: str,
+        description: str,
+        train_idx: np.ndarray,
+        val_idx: np.ndarray,
+        test_idx: np.ndarray,
+        entity_disjoint_required: bool,
+        entity_disjoint_rationale: str,
+        embargo_delta: float = 0.0,
+        leakage_passed: bool = True,
+        metadata: dict[str, Any] | None = None,
+    ) -> ImmutableSplitArtifact:
+        h = hashlib.sha256()
+        for label, arr in (("train", train_idx), ("val", val_idx), ("test", test_idx)):
+            h.update(label.encode("utf-8"))
+            h.update(np.asarray(arr, dtype=np.int64).tobytes())
+        return cls(
+            split_id=split_id,
+            dataset_id=dataset_id,
+            protocol_type=protocol_type,
+            description=description,
+            entity_disjoint_required=entity_disjoint_required,
+            entity_disjoint_rationale=entity_disjoint_rationale,
+            embargo_delta=embargo_delta,
+            n_train=int(len(train_idx)),
+            n_val=int(len(val_idx)),
+            n_test=int(len(test_idx)),
+            leakage_passed=leakage_passed,
+            split_hash=h.hexdigest(),
+            metadata=metadata or {},
+        )
+
+    def save(self, directory: Path) -> Path:
+        directory.mkdir(parents=True, exist_ok=True)
+        path = directory / f"{self.split_id}.json"
+        path.write_text(json.dumps(self.model_dump(mode="json"), indent=2, sort_keys=True) + "\n", encoding="utf-8")
+        return path
+
+
+def to_numeric_timestamps(timestamps: Sequence[Any]) -> np.ndarray:
     arr = np.asarray(timestamps)
     if arr.ndim != 1:
         raise ValueError("timestamps must be a 1D sequence")
@@ -63,7 +127,7 @@ def validate_split_integrity(
     raise_on_failure: bool = True,
 ) -> LeakageReport:
     """Audit a train/val/test split for overlap, temporal ordering, embargo, and entity leakage."""
-    ts = _to_numeric_timestamps(timestamps)
+    ts = to_numeric_timestamps(timestamps)
     tr = np.asarray(train_idx, dtype=np.int64)
     va = np.asarray(val_idx, dtype=np.int64)
     te = np.asarray(test_idx, dtype=np.int64)
@@ -143,104 +207,14 @@ def validate_split_integrity(
     return report
 
 
-def chronological_split(
-    timestamps: Sequence[Any],
-    train_ratio: float = 0.6,
-    val_ratio: float = 0.2,
-    embargo_delta: float = 0.0,
-    entity_ids: Sequence[Any] | None = None,
-    enforce_entity_disjoint: bool = False,
-) -> SplitResult:
-    """Create a verified chronological train/val/test split with optional embargo & entity disjointness."""
-    if not (0.0 < train_ratio < 1.0 and 0.0 < val_ratio < 1.0 and train_ratio + val_ratio < 1.0):
-        raise ValueError("train_ratio and val_ratio must be in (0, 1) and sum to < 1.0")
-    if embargo_delta < 0.0:
-        raise ValueError("embargo_delta must be non-negative")
-
-    ts = _to_numeric_timestamps(timestamps)
-    n = len(ts)
-    if n < 3:
-        raise ValueError("At least 3 samples are required for a train/val/test split")
-
-    order = np.argsort(ts, kind="mergesort")
-    sorted_ts = ts[order]
-
-    train_end_pos = max(1, int(np.floor(n * train_ratio)))
-    train_cutoff_ts = sorted_ts[train_end_pos - 1]
-
-    # Include all tied timestamps at the exact train cutoff in train so train_max <= val_min is clean
-    train_mask = sorted_ts <= train_cutoff_ts
-    val_start_ts = train_cutoff_ts + embargo_delta
-
-    # Determine validation target end timestamp based on nominal quantile position
-    val_nominal_end = max(train_end_pos + 1, int(np.floor(n * (train_ratio + val_ratio))))
-    val_nominal_end = min(val_nominal_end, n - 1)
-    val_cutoff_ts = max(sorted_ts[val_nominal_end - 1], val_start_ts)
-
-    val_mask = (sorted_ts >= val_start_ts) & (sorted_ts <= val_cutoff_ts) & (~train_mask)
-    if embargo_delta == 0.0:
-        # Avoid empty val when many timestamps tie at train_cutoff_ts
-        val_mask = (sorted_ts > train_cutoff_ts) & (sorted_ts <= val_cutoff_ts)
-
-    test_start_ts = (
-        (float(np.max(sorted_ts[val_mask])) + embargo_delta)
-        if np.any(val_mask)
-        else (val_cutoff_ts + embargo_delta)
-    )
-    if embargo_delta == 0.0:
-        test_mask = (sorted_ts > (float(np.max(sorted_ts[val_mask])) if np.any(val_mask) else val_cutoff_ts))
-    else:
-        test_mask = sorted_ts >= test_start_ts
-
-    train_idx = order[train_mask]
-    val_idx = order[val_mask]
-    test_idx = order[test_mask]
-
-    dropped_embargo = n - (len(train_idx) + len(val_idx) + len(test_idx))
-    dropped_entity = 0
-
-    if enforce_entity_disjoint:
-        if entity_ids is None:
-            raise ValueError("entity_ids must be provided when enforce_entity_disjoint=True")
-        ent = np.asarray(entity_ids)
-        train_entities = set(ent[train_idx].tolist())
-        val_keep = np.array([e not in train_entities for e in ent[val_idx]], dtype=bool)
-        dropped_entity += int(np.sum(~val_keep))
-        val_idx = val_idx[val_keep]
-
-        seen_entities = train_entities | set(ent[val_idx].tolist())
-        test_keep = np.array([e not in seen_entities for e in ent[test_idx]], dtype=bool)
-        dropped_entity += int(np.sum(~test_keep))
-        test_idx = test_idx[test_keep]
-
-    report = validate_split_integrity(
-        timestamps=ts,
-        train_idx=train_idx,
-        val_idx=val_idx,
-        test_idx=test_idx,
-        embargo_delta=embargo_delta,
-        entity_ids=entity_ids,
-        require_entity_disjoint=enforce_entity_disjoint,
-        raise_on_failure=True,
-    )
-    return SplitResult(
-        train_idx=train_idx,
-        val_idx=val_idx,
-        test_idx=test_idx,
-        dropped_embargo_count=dropped_embargo,
-        dropped_entity_overlap_count=dropped_entity,
-        leakage_report=report,
-    )
-
-
 def validate_point_in_time(
     feature_timestamps: Sequence[Any],
     event_timestamps: Sequence[Any],
     raise_on_failure: bool = True,
 ) -> tuple[bool, list[int]]:
     """Verify strict point-in-time causality: every feature timestamp must be <= event timestamp."""
-    f_ts = _to_numeric_timestamps(feature_timestamps)
-    e_ts = _to_numeric_timestamps(event_timestamps)
+    f_ts = to_numeric_timestamps(feature_timestamps)
+    e_ts = to_numeric_timestamps(event_timestamps)
     if len(f_ts) != len(e_ts):
         raise ValueError("feature_timestamps and event_timestamps must have identical length")
     bad_idx = np.where(f_ts > e_ts)[0].tolist()

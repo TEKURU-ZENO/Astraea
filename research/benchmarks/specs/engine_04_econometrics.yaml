@@ -1,0 +1,29 @@
+engine_id: engine_04_econometrics
+tier: A_CONFIRMATORY
+primary_objective: oot_crps_and_rmse_vs_random_walk
+secondary_metrics:
+- rmse
+- mae
+- mase
+- crps
+- log_pred_density
+- interval_coverage_90
+- dm_pvalue_vs_rw
+- dm_pvalue_vs_var
+datasets:
+- fred_macro
+protocols:
+- rolling_origin_h1_h4_h8
+- expansion_vs_recession_regime
+resampling: diebold_mariano_and_block_bootstrap
+baselines:
+- historical_mean
+- random_walk
+- ar_p
+- arima
+- var_ols
+- dynamic_factor_model
+- ridge_macro
+- rf_macro
+- xgb_macro
+candidate: astraea_hierarchical_bvar_regime_ensemble

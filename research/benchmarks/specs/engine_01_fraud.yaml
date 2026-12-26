@@ -1,0 +1,27 @@
+engine_id: engine_01_fraud
+tier: A_CONFIRMATORY
+primary_objective: recovery_adjusted_net_utility
+secondary_metrics:
+- pr_auc
+- recall_at_50
+- recall_at_100
+- recall_at_500
+- precision_at_100
+- fraud_dollar_capture
+- ece
+- brier
+datasets:
+- ecc_fraud
+- paysim_stress_synthetic
+split_protocol: chronological_oot_multi_window_embargo_1800s
+resampling: moving_block_bootstrap
+baselines:
+- logistic_l2
+- random_forest
+- xgboost
+- hist_gbdt
+- isolation_forest
+- one_class_sgd
+- vae_anomaly
+- tcn
+candidate: astraea_calibrated_fraud_ensemble

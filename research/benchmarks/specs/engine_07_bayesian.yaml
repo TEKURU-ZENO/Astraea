@@ -1,0 +1,30 @@
+engine_id: engine_07_bayesian
+tier: A_CONFIRMATORY
+primary_objective: selective_aurc
+secondary_metrics:
+- brier
+- nll
+- ece
+- calibration_slope
+- conformal_coverage
+- conformal_set_size
+- selective_risk_at_80
+- ood_auroc
+- shift_uncertainty_lead_ratio
+datasets:
+- taiwan_credit_default
+- ecc_fraud
+- elliptic_bitcoin
+protocols:
+- entity_disjoint_conformal
+- chronological_aci_under_shift
+resampling: entity_cluster_bootstrap
+baselines:
+- calibrated_logistic
+- mc_dropout
+- bnn_vi
+- deep_ensemble
+- gaussian_process_subset
+- split_conformal
+- aci
+candidate: astraea_bayesian_conformal_selective_layer

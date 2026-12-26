@@ -1,0 +1,70 @@
+datasets:
+  ecc_fraud:
+    name: "ULB European Credit Card Fraud (OpenML 1597)"
+    source: "Université Libre de Bruxelles / OpenML 1597"
+    license: "DbCL v1.0 (Academic/Research)"
+    path: "data/raw/ecc_fraud/creditcard.parquet"
+    sha256: "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7"
+    is_synthetic: false
+    observation_unit: "card_transaction"
+    n_rows: 284807
+    target_definition: "Binary confirmed fraud indicator (492 positives, 0.1727% prevalence)"
+    timestamp_semantics: "Elapsed seconds over 48-hour payment window (0..172792s)"
+    entity_identifiers: "None (PCA-anonymized V1..V28 + Amount); account-disjoint split not possible"
+    known_limitations: "48h window, 89 OOT frauds in final 25% window; statistical power must be reported explicitly"
+  elliptic_bitcoin:
+    name: "Elliptic Bitcoin Transaction Network (PyG Official)"
+    source: "Elliptic / Weber et al. (2019), arXiv:1908.02591"
+    license: "Research & Non-Commercial Academic Use"
+    path: "data/raw/elliptic_bitcoin/raw"
+    sha256: "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb"
+    is_synthetic: false
+    observation_unit: "bitcoin_transaction_node"
+    n_rows: 203769
+    n_edges: 234355
+    target_definition: "Illicit (4,545) vs Licit (42,019) vs Unknown (157,205)"
+    timestamp_semantics: "49 discrete ~2-week timesteps; abrupt dark-market shutdown structural shift at t=43"
+    entity_identifiers: "Transaction IDs grouped by disconnected timestep connected components"
+    known_limitations: "94 local features + 72 pre-aggregated 1-hop neighbor features; severe prevalence drop at t>=43"
+  taiwan_credit_default:
+    name: "UCI Default of Credit Card Clients (OpenML 42477)"
+    source: "Yeh & Lien (2009) / UCI ML Repository"
+    license: "CC BY 4.0"
+    path: "data/raw/taiwan_credit/taiwan_credit.parquet"
+    sha256: "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c"
+    is_synthetic: false
+    observation_unit: "credit_card_borrower"
+    n_rows: 30000
+    target_definition: "Next-month payment default (22.12% default rate)"
+    timestamp_semantics: "6-month repayment & billing panel (April–September 2005); no origination dates"
+    entity_identifiers: "Unique borrower rows (borrower-disjoint); demographic SEX/EDUCATION/MARRIAGE for fairness audits"
+    known_limitations: "Single cohort (2005); supplemented with multi-horizon temporal origination panel experiments"
+  fred_macro:
+    name: "Federal Reserve FRED Quarterly Macro & Commercial Bank Credit Panel"
+    source: "Federal Reserve Bank of St. Louis (FRED)"
+    license: "Public Domain (US Government Data)"
+    path: "data/raw/fred_macro/fred_quarterly_panel.parquet"
+    sha256: "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636"
+    is_synthetic: false
+    observation_unit: "quarterly_macro_observation"
+    n_rows: 143
+    target_definition: "DRCCLACBS (Credit Card Delinquency), CORCCACBS (Charge-Off Rate), DRALACBN (All-Loan Delinquency)"
+    timestamp_semantics: "Quarterly 1991-Q1 through 2026-Q3; strictly evaluated via rolling-origin expanding windows"
+    entity_identifiers: "National macroeconomic aggregate time series"
+    known_limitations: "Contains 2020 COVID-19 fiscal forbearance structural break; vintage revisions not retroactively reconstructed"
+  ihdp_acic_semi_synthetic:
+    name: "IHDP / ACIC-Style Non-Linear Credit Treatment Semi-Synthetic Benchmark"
+    source: "Hill (2011) / Dorie et al. (2019) protocol grounded on real Taiwan Credit covariates"
+    license: "Open Research Protocol (explicitly marked is_synthetic=true for outcome DGP)"
+    is_synthetic: true
+    observation_unit: "borrower_counterfactual_unit"
+    target_definition: "Known ground-truth ITE/ATE/PEHE on real borrower covariates with nonlinear confounding"
+    known_limitations: "Outcome DGP is semi-synthetic so exact PEHE and CI coverage can be measured"
+  paysim_stress_synthetic:
+    name: "ASTRAEA PaySim-Compatible Controlled Stress & Fraud-Ring Simulator"
+    source: "ASTRAEA Internal Generator (explicitly marked is_synthetic=true)"
+    license: "MIT / Internal"
+    is_synthetic: true
+    observation_unit: "simulated_transaction"
+    target_definition: "Known ground-truth coordinated fraud rings and regime shifts for stress-testing only"
+    known_limitations: "Never reported as evidence of real-world superiority; stress-testing and ground-truth recovery only"

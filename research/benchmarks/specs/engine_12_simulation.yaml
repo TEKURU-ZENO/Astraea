@@ -1,0 +1,19 @@
+engine_id: engine_12_simulation
+tier: B_SYSTEM_VALIDATION
+primary_objective: empirical_calibration_and_counterfactual_ate_recovery
+secondary_metrics:
+- replay_determinism
+- default_rate_moment_error
+- loss_wasserstein_distance
+- ppc_p_value
+- counterfactual_ate_recovery_error
+- tail_ratio_error
+datasets:
+- fred_macro
+- taiwan_credit_default
+- paysim_stress_synthetic
+protocols:
+- deterministic_replay
+- empirical_moment_calibration
+- posterior_predictive_check
+- controlled_counterfactual_recovery

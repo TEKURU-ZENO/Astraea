@@ -1,0 +1,49 @@
+engines:
+  engine_01_fraud:
+    title: "Financial Fraud Intelligence"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_01_fraud.yaml"
+  engine_02_crime_network:
+    title: "Financial Crime Network Intelligence (Flagship)"
+    tier: "A_CONFIRMATORY_FLAGSHIP"
+    spec: "research/benchmarks/specs/engine_02_graph.yaml"
+  engine_03_credit_risk:
+    title: "Quantitative Credit Risk Intelligence"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_03_credit.yaml"
+  engine_04_econometrics:
+    title: "Macroeconomic Econometrics"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_04_econometrics.yaml"
+  engine_05_causal:
+    title: "Causal AI & Economic Attribution"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_05_causal.yaml"
+  engine_06_adversarial:
+    title: "Adversarial AI & Distributional Robustness"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_06_robustness.yaml"
+  engine_07_bayesian:
+    title: "Bayesian & Uncertainty Intelligence"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_07_bayesian.yaml"
+  engine_08_systemic_risk:
+    title: "Portfolio & Systemic Risk Intelligence"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_08_systemic.yaml"
+  engine_09_decision:
+    title: "Decision Optimization"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_09_decision.yaml"
+  engine_10_governance:
+    title: "Explainability, Fairness, Security & Governance"
+    tier: "B_SYSTEM_ASSURANCE"
+    spec: "research/benchmarks/specs/engine_10_governance.yaml"
+  engine_11_affm:
+    title: "ASTRAEA Financial Foundation Model (AFFM v2)"
+    tier: "A_CONFIRMATORY"
+    spec: "research/benchmarks/specs/engine_11_affm.yaml"
+  engine_12_simulation:
+    title: "Financial Digital Twin"
+    tier: "B_SYSTEM_VALIDATION"
+    spec: "research/benchmarks/specs/engine_12_simulation.yaml"

@@ -41,6 +41,9 @@ ASTRAEA is a multi-scale quantitative AI research programme and engineering plat
 - **Phase 8 Systemic Risk Real-World Benchmark Report:** [phase8_systemic_benchmark_report.md](docs/research/phase8_systemic_benchmark_report.md)
 - **Phase 9 Decision Optimization & Digital Twin Report:** [phase9_decision_sim_benchmark_report.md](docs/research/phase9_decision_sim_benchmark_report.md)
 - **Phase 11 Flagship Model A–D Ablation & Governance Report:** [phase11_ablation_benchmark_report.md](docs/research/phase11_ablation_benchmark_report.md)
+- **ASTRAEA v1 Frozen Baseline & Discrepancy Reconciliation:** [ASTRAEA_v1_FROZEN_BASELINE.md](docs/research/ASTRAEA_v1_FROZEN_BASELINE.md)
+- **ASBP-2 Scientific Benchmark Protocol v2:** [ASBP2.md](research/benchmarks/protocol/ASBP2.md) · [statistical_policy.yaml](research/benchmarks/protocol/statistical_policy.yaml) · [acceptance_gates.yaml](research/benchmarks/protocol/acceptance_gates.yaml)
+- **ASTRAEA v2 Confirmatory Scoreboard & Release Report:** [asbp2_scoreboard.md](research/benchmarks/reports/release_report/asbp2_scoreboard.md) · [ASTRAEA_v2_Release_Report.md](docs/research/ASTRAEA_v2_Release_Report.md)
 - **Published Machine-Readable Benchmark Results:** [benchmark_summary.json](research/benchmarks/results/benchmark_summary.json) · [benchmark_ledger.jsonl](research/benchmarks/results/benchmark_ledger.jsonl) · [audit_trail.jsonl](research/benchmarks/results/audit_trail.jsonl)
 
 ---
@@ -73,6 +76,7 @@ Verify Phase 0–3 tests, CLI status, and real-world out-of-time benchmarks:
 python -m pytest -v
 python -m astraea status
 python -m astraea audit-verify
+python -m astraea benchmark --confirmatory --bootstrap 2000
 python -m astraea export-results
 
 # Real-world Phase 2–11 benchmarks & flagship Model A–D ablation (auto-caches into git-ignored data/raw/)

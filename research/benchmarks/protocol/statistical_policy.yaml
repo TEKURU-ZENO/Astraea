@@ -1,0 +1,26 @@
+protocol_version: "ASBP-2"
+confidence_level: 0.95
+alpha_confirmatory: 0.05
+target_power: 0.80
+bootstrap_replicates:
+  exploratory: 500
+  confirmatory: 2000
+  tail_estimation: 5000
+stochastic_training_seeds: 5
+resampling_policy:
+  transaction_streams: "moving_block_bootstrap"
+  temporal_graphs: "graph_timestep_cluster_bootstrap"
+  borrower_panels: "entity_cluster_bootstrap"
+  macro_time_series: "diebold_mariano_and_block_bootstrap"
+  causal_observational: "cluster_or_paired_bootstrap_with_placebo"
+  decision_policies: "block_bootstrap_and_ips_ope"
+multiple_testing:
+  confirmatory: "holm_bonferroni"
+  exploratory: "benjamini_hochberg"
+  forbid_hardcoded_pvalues: true
+  require_paired_prediction_artifacts: true
+non_inferiority_margins:
+  roc_auc: -0.005
+  pr_auc: -0.005
+  ece_max_regression: 0.015
+  clean_performance_drop_max: 0.02

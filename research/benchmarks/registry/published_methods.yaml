@@ -1,0 +1,43 @@
+published_methods:
+  - id: weber_2019_elliptic_rf_gcn
+    citation: "Weber et al. (2019), Anti-Money Laundering in Bitcoin: Experimenting with Graph Convolutional Networks for Financial Forensics, arXiv:1908.02591"
+    dataset: elliptic_bitcoin
+    protocol: "Train timesteps 1-34, Test timesteps 35-49; evaluate illicit-class F1, PR-AUC, Recall, and post-t=43 shutdown regime separately."
+    reproduced_in: "engine_02_crime_network"
+  - id: pareja_2020_evolvegcn
+    citation: "Pareja et al. (2020), EvolveGCN: Evolving Graph Convolutional Networks for Dynamic Graphs, AAAI 2020, arXiv:1902.10191"
+    dataset: elliptic_bitcoin
+    variants: ["EvolveGCN-H", "EvolveGCN-O"]
+    reproduced_in: "engine_02_crime_network"
+  - id: rossi_2020_tgn
+    citation: "Rossi et al. (2020), Temporal Graph Networks for Deep Learning on Dynamic Graphs, ICML GRL+ Workshop, arXiv:2006.10637"
+    dataset: elliptic_bitcoin
+    reproduced_in: "engine_02_crime_network"
+  - id: xu_2020_tgat
+    citation: "Xu et al. (2020), Inductive Representation Learning on Temporal Graphs (TGAT), ICLR 2020, arXiv:2002.07962"
+    dataset: elliptic_bitcoin
+    reproduced_in: "engine_02_crime_network"
+  - id: chernozhukov_2018_dml
+    citation: "Chernozhukov et al. (2018), Double/Debiased Machine Learning for Treatment and Structural Parameters, Econometrics Journal"
+    dataset: ihdp_acic_semi_synthetic
+    reproduced_in: "engine_05_causal"
+  - id: sagawa_2020_group_dro
+    citation: "Sagawa et al. (2020), Distributionally Robust Neural Networks for Group Shifts (Group DRO), ICLR 2020"
+    dataset: elliptic_bitcoin
+    reproduced_in: "engine_06_adversarial"
+  - id: gibbs_candes_2021_aci
+    citation: "Gibbs & Candes (2021), Adaptive Conformal Inference Under Distribution Shift, NeurIPS 2021"
+    dataset: elliptic_bitcoin
+    reproduced_in: "engine_07_bayesian"
+  - id: eisenberg_noe_2001_clearing
+    citation: "Eisenberg & Noe (2001), Systemic Risk in Financial Systems, Management Science"
+    dataset: controlled_contagion_network
+    reproduced_in: "engine_08_systemic_risk"
+  - id: battiston_2012_debtrank
+    citation: "Battiston et al. (2012), DebtRank: Too Central to Fail?, Scientific Reports"
+    dataset: controlled_contagion_network
+    reproduced_in: "engine_08_systemic_risk"
+  - id: yu_2020_pcgrad
+    citation: "Yu et al. (2020), Gradient Surgery for Multi-Task Learning (PCGrad), NeurIPS 2020"
+    dataset: taiwan_credit_default
+    reproduced_in: "engine_11_affm"

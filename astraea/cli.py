@@ -127,6 +127,11 @@ def _cmd_export_results(cfg: AstraeaConfig, output_dir: Path) -> int:
                 },
                 "p_value_vs_baseline": entry.p_value_vs_baseline,
                 "leakage_check_passed": entry.leakage_check_passed,
+                "git_commit": entry.reproducibility.git_commit,
+                "git_tree_sha": entry.reproducibility.git_tree_sha,
+                "git_dirty": entry.reproducibility.git_dirty,
+                "lockfile_hash": entry.reproducibility.lockfile_hash,
+                "dataset_content_hash": entry.reproducibility.dataset_content_hash,
                 "split_protocol": entry.split_protocol.model_dump(mode="json"),
                 "metrics": entry.metrics,
                 "notes": entry.notes,
@@ -181,6 +186,14 @@ def main(argv: list[str] | None = None) -> int:
         default=Path("research/benchmarks/results"),
         help="Destination directory for exported JSON/JSONL benchmark artifacts",
     )
+    bench_parser = sub.add_parser(
+        "benchmark",
+        help="Run the unified ASBP-2 benchmark harness for all engines or a single registered lane",
+    )
+    bench_parser.add_argument("--confirmatory", action="store_true", help="Enforce clean Git working tree (git_dirty==False)")
+    bench_parser.add_argument("--bootstrap", type=int, default=2000, help="Bootstrap replicates (default 2000)")
+    bench_parser.add_argument("--seed", type=int, default=42, help="Deterministic seed")
+    bench_parser.add_argument("--fast", action="store_true", help="Fast mode for smoke tests")
 
     args = parser.parse_args(argv)
     cfg = AstraeaConfig.from_env()
@@ -197,4 +210,14 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_audit_verify(cfg)
     if args.command == "export-results":
         return _cmd_export_results(cfg, args.output_dir)
+    if args.command == "benchmark":
+        from research.benchmarks.runners.run_all_v2 import run_full_asbp2_suite
+
+        run_full_asbp2_suite(
+            confirmatory=args.confirmatory,
+            n_bootstrap=args.bootstrap,
+            seed=args.seed,
+            fast=args.fast,
+        )
+        return 0
     return 2

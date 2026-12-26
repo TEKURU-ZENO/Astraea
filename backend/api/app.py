@@ -11,7 +11,7 @@ from fastapi.responses import HTMLResponse, PlainTextResponse
 from pydantic import BaseModel, Field
 
 from astraea.config import AstraeaConfig
-from backend.identity.auth import default_local_principal, verify_signed_token
+from backend.identity.auth import verify_signed_token
 from backend.orchestration.orchestrator import ASTRAEAOrchestrator
 from governance.security.rbac import AccessControlEngine, Permission, Principal
 from infrastructure.monitoring.metrics import MetricsRegistry
@@ -96,14 +96,17 @@ def create_app(config: AstraeaConfig | None = None) -> FastAPI:
 
     def _get_principal(
         authorization: str | None = Header(default=None),
-        x_astraea_role: str | None = Header(default=None),
     ) -> Principal:
-        if authorization and authorization.startswith("Bearer "):
-            try:
-                return verify_signed_token(authorization[7:].strip())
-            except ValueError as exc:
-                raise HTTPException(status_code=401, detail=str(exc)) from exc
-        return default_local_principal(x_astraea_role)
+        """Fail-closed Bearer authentication: never accepts unauthenticated callers or X-ASTRAEA-Role headers."""
+        if not authorization or not authorization.startswith("Bearer "):
+            raise HTTPException(
+                status_code=401,
+                detail="Missing Bearer authorization token. Unauthenticated access is disabled.",
+            )
+        try:
+            return verify_signed_token(authorization[7:].strip())
+        except ValueError as exc:
+            raise HTTPException(status_code=401, detail=str(exc)) from exc
 
     def _require(perm: Permission) -> Any:
         def _dep(principal: Principal = Depends(_get_principal)) -> Principal:

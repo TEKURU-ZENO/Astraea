@@ -1,0 +1,131 @@
+baselines:
+  classical:
+    - id: logistic_l2
+      family: classical
+      description: "L2-regularized Logistic Regression with standard scaling"
+    - id: logistic_woe_scorecard
+      family: classical
+      description: "Weight-of-Evidence binned Logistic Credit Scorecard"
+    - id: probit_credit
+      family: classical
+      description: "Probit Credit PD Regression"
+    - id: random_forest
+      family: classical
+      description: "Random Forest Classifier (Weber et al. 2019 Elliptic benchmark comparator)"
+  tabular_boosting:
+    - id: xgboost
+      family: gradient_boosting
+      description: "XGBoost Classifier (tuned depth/regularization)"
+    - id: xgboost_calibrated
+      family: gradient_boosting
+      description: "Isotonic/Platt-calibrated XGBoost Classifier"
+    - id: hist_gbdt
+      family: gradient_boosting
+      description: "LightGBM-equivalent Histogram Gradient Boosted Trees (sklearn HistGradientBoosting)"
+    - id: extra_trees
+      family: tabular_ensemble
+      description: "Randomized ExtraTrees Ensemble"
+  anomaly:
+    - id: isolation_forest
+      family: anomaly_detection
+      description: "Isolation Forest unsupervised anomaly detector"
+    - id: one_class_sgd
+      family: anomaly_detection
+      description: "Linear/Nystroem One-Class SVM anomaly detector"
+    - id: vae_anomaly
+      family: deep_anomaly
+      description: "Variational Autoencoder reconstruction anomaly score"
+  graph:
+    - id: gcn
+      family: static_graph
+      description: "2-layer Graph Convolutional Network (Kipf & Welling 2017; Weber et al. 2019)"
+    - id: graphsage
+      family: static_graph
+      description: "Inductive GraphSAGE with mean aggregation (Hamilton et al. 2017)"
+    - id: gat
+      family: static_graph
+      description: "Graph Attention Network (Velickovic et al. 2018)"
+    - id: evolvegcn_h
+      family: dynamic_graph
+      description: "EvolveGCN-H: GRU-evolved GCN weights across temporal snapshots (Pareja et al. 2020)"
+    - id: evolvegcn_o
+      family: dynamic_graph
+      description: "EvolveGCN-O: LSTM-evolved GCN weight matrices without node hidden state dependency (Pareja et al. 2020)"
+    - id: tgn
+      family: temporal_interaction
+      description: "Temporal Graph Network with decaying temporal memory & GATv2 message passing (Rossi et al. 2020)"
+    - id: tgat
+      family: temporal_interaction
+      description: "Temporal Graph Attention Network with Bochner harmonic time encodings (Xu et al. 2020)"
+  econometrics:
+    - id: historical_mean
+      family: naive
+      description: "Expanding historical mean benchmark"
+    - id: random_walk
+      family: naive
+      description: "Naive random-walk (no-change) forecast baseline"
+    - id: ar_p
+      family: univariate_ts
+      description: "Autoregressive AR(p) model"
+    - id: arima
+      family: univariate_ts
+      description: "ARIMA(1,1,0) / ARIMA(2,1,0) differenced baseline"
+    - id: var_ols
+      family: multivariate_ts
+      description: "Unregularized OLS Vector Autoregression"
+    - id: minnesota_bvar
+      family: bayesian_ts
+      description: "Bayesian VAR with Litterman-Minnesota shrinkage prior"
+    - id: dynamic_factor_model
+      family: factor_ts
+      description: "PCA/State-Space Dynamic Factor Model"
+    - id: ridge_macro
+      family: regularized_ml
+      description: "L2-regularized Ridge regression on lagged macro panel"
+    - id: rf_macro
+      family: nonlinear_ml
+      description: "Random Forest lag regressor"
+    - id: xgb_macro
+      family: nonlinear_ml
+      description: "XGBoost lag regressor"
+  causal:
+    - id: ols_adjusted
+      family: causal_classical
+      description: "Covariate-adjusted OLS treatment estimator"
+    - id: psm
+      family: causal_classical
+      description: "Propensity Score Nearest-Neighbor Matching"
+    - id: ipw
+      family: causal_classical
+      description: "Stabilized Inverse Probability Weighting"
+    - id: aipw_dr
+      family: causal_dr
+      description: "Cross-fitted Augmented IPW Doubly Robust Estimator"
+    - id: dml_crossfit
+      family: causal_ml
+      description: "Chernozhukov Double/Debiased Machine Learning"
+    - id: causal_forest
+      family: causal_ml
+      description: "R-learner / Orthogonal Causal Forest for CATE/PEHE"
+  decision:
+    - id: fixed_threshold
+      family: heuristic_policy
+      description: "Static score threshold >= 0.50 policy"
+    - id: top_k_score
+      family: heuristic_policy
+      description: "Greedy Top-K score ranking up to budget"
+    - id: greedy_ev
+      family: optimization
+      description: "Greedy expected-value-per-dollar ranking"
+    - id: knapsack_dp
+      family: optimization
+      description: "0-1 Knapsack expected-value solver without uncertainty/friction penalty"
+    - id: astraea_milp
+      family: decision_theoretic
+      description: "ASTRAEA HiGHS MILP maximizing calibrated risk-adjusted utility minus friction & epistemic penalty"
+    - id: linucb
+      family: contextual_bandit
+      description: "Disjoint LinUCB online investigation bandit"
+    - id: primal_dual_rl
+      family: constrained_rl
+      description: "Primal-Dual Lagrangian constrained RL policy"

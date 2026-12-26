@@ -1,0 +1,29 @@
+engine_id: engine_11_affm
+tier: A_CONFIRMATORY
+primary_objective: low_label_transfer_gain_over_scratch
+secondary_metrics:
+- auc_at_1pct
+- auc_at_5pct
+- auc_at_10pct
+- auc_at_15pct
+- auc_at_25pct
+- auc_at_50pct
+- auc_at_100pct
+- negative_transfer_frequency
+- pcgrad_ablation_delta
+- train_seconds
+datasets:
+- taiwan_credit_default
+- ecc_fraud
+- elliptic_bitcoin
+protocols:
+- label_fraction_transfer_matrix_1_to_100pct
+- pcgrad_and_fusion_ablation
+resampling: entity_cluster_bootstrap
+baselines:
+- scratch_mlp
+- supervised_mtl
+- tabular_ssl
+- graph_ssl
+- temporal_transformer
+candidate: astraea_affm_v2_pcgrad

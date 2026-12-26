@@ -1,0 +1,36 @@
+engine_id: engine_02_crime_network
+tier: A_CONFIRMATORY_FLAGSHIP
+primary_objective: node_pr_auc_and_post_shift_pr_auc
+secondary_metrics:
+- illicit_f1
+- macro_f1
+- balanced_accuracy
+- recall_at_500
+- precision_at_500
+- roc_auc
+- ece
+- brier
+- post_shift_retention
+- detection_lead_time
+- ring_discovery_recall
+datasets:
+- elliptic_bitcoin
+protocols:
+- published_elliptic_t1_34_vs_35_49
+- strict_chronological_oot_t1_30_31_34_35_49
+- inductive_entity_disjoint
+- post_shift_t43_49
+resampling: graph_timestep_cluster_bootstrap
+baselines:
+- logistic_l2
+- random_forest
+- xgboost
+- hist_gbdt
+- gcn
+- graphsage
+- gat
+- evolvegcn_h
+- evolvegcn_o
+- tgn
+- tgat
+candidate: astraea_adaptive_hybrid_temporal_graph_dro

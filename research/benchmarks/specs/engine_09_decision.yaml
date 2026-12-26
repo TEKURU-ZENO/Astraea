@@ -1,0 +1,28 @@
+engine_id: engine_09_decision
+tier: A_CONFIRMATORY
+primary_objective: realized_net_utility
+secondary_metrics:
+- fraud_dollar_capture
+- recall_at_budget
+- investigation_spend
+- false_positive_friction
+- budget_violations
+- ope_ips_utility
+- ope_dr_utility
+- ope_ess_ratio
+datasets:
+- ecc_fraud
+protocols:
+- multi_budget_1000_2500_5000
+- multi_window_oot
+- recovery_sensitivity_0.65_0.85_0.95
+- off_policy_evaluation
+resampling: moving_block_bootstrap
+baselines:
+- fixed_threshold
+- top_k_score
+- greedy_ev
+- knapsack_dp
+- linucb
+- primal_dual_rl
+candidate: astraea_uncertainty_aware_milp

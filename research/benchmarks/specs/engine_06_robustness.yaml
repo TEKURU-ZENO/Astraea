@@ -1,0 +1,30 @@
+engine_id: engine_06_adversarial
+tier: A_CONFIRMATORY
+primary_objective: worst_period_pr_auc
+secondary_metrics:
+- clean_pr_auc
+- clean_drop
+- worst_group_pr_auc
+- corrupted_pr_auc
+- evasion_pr_auc
+- poisoning_recall
+- poisoning_fpr
+- adaptation_latency
+datasets:
+- elliptic_bitcoin
+- ecc_fraud
+- taiwan_credit_default
+protocols:
+- t43_temporal_shift
+- feature_corruption
+- strategic_evasion
+- label_poisoning
+resampling: graph_timestep_cluster_bootstrap
+baselines:
+- erm
+- class_weighted_erm
+- focal_loss
+- adversarial_pgd
+- group_dro
+- cvar_dro
+candidate: astraea_cvar_group_dro_online_adapter

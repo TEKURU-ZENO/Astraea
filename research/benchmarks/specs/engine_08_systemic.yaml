@@ -1,0 +1,27 @@
+engine_id: engine_08_systemic_risk
+tier: A_CONFIRMATORY
+primary_objective: es_calibration_ratio_and_kupiec
+secondary_metrics:
+- var_exceedance_rate
+- kupiec_p
+- christoffersen_p
+- es_ratio
+- el_rel_error
+- tail_loss_error
+- clearing_cascade_exact_error
+datasets:
+- fred_macro
+- taiwan_credit_default
+protocols:
+- rolling_oos_fred_var_es
+- entity_disjoint_credit_portfolio_copula
+- controlled_ground_truth_eisenberg_noe_debtrank
+resampling: moving_block_bootstrap
+baselines:
+- historical_simulation
+- filtered_historical_sim
+- gaussian_copula
+- student_t_copula
+- garch_evt
+- merton_dd
+candidate: astraea_t_copula_garch_evt_contagion

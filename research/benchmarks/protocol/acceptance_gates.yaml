@@ -1,0 +1,64 @@
+protocol_version: "ASBP-2"
+programme_targets:
+  confirmatory_lanes_total: 10
+  target_superior_lanes: 7
+  target_non_inferior_lanes: 2
+  documented_research_gaps_allowed: 1
+  system_assurance_lanes: ["engine_10_governance", "engine_12_simulation"]
+  require_hybrid_incremental_gain: true
+
+evidence_levels:
+  LEVEL_1_COMPETITIVE:
+    description: "Statistically non-inferior to strongest credible baseline; meets calibration and operational gates."
+  LEVEL_2_SUPERIOR:
+    description: "Positive practically meaningful effect vs strongest credible baseline with adjusted statistical support and robustness survival."
+  LEVEL_3_GENERALIZABLE_SUPERIORITY:
+    description: "Level 2 replicated across independent datasets or independent time windows plus measurable cross-engine hybrid gain."
+
+gates:
+  engine_01_fraud:
+    primary_metric: "recovery_adjusted_net_utility_or_pr_auc"
+    direction: "higher"
+    mandatory_gates: ["ece <= 0.02", "multi_window_temporal_stability"]
+  engine_02_crime_network:
+    primary_metric: "node_pr_auc_and_post_shift_pr_auc"
+    direction: "higher"
+    mandatory_gates: ["beats_strongest_tabular_or_static_gnn", "reduces_post_shift_degradation"]
+  engine_03_credit_risk:
+    primary_metric: "roc_auc_and_brier"
+    direction: "higher"
+    mandatory_gates: ["ece <= 0.025", "fairness_di >= 0.80", "origination_oot_evaluated"]
+  engine_04_econometrics:
+    primary_metric: "oot_crps_and_rmse_vs_random_walk"
+    direction: "lower"
+    mandatory_gates: ["must_beat_naive_random_walk_on_point_or_probabilistic_crps"]
+  engine_05_causal:
+    primary_metric: "ate_abs_error_and_pehe"
+    direction: "lower"
+    mandatory_gates: ["ci_coverage >= 0.85", "placebo_test_passes", "sensitivity_rv_reported"]
+  engine_06_adversarial:
+    primary_metric: "worst_period_pr_auc"
+    direction: "higher"
+    mandatory_gates: ["clean_drop <= 0.03", "drift_alarm_latency <= 2_steps"]
+  engine_07_bayesian:
+    primary_metric: "selective_aurc"
+    direction: "lower"
+    mandatory_gates: ["conformal_coverage_within_2pct_of_target", "uncertainty_rises_under_shift"]
+  engine_08_systemic_risk:
+    primary_metric: "es_calibration_ratio_and_kupiec"
+    direction: "closer_to_1"
+    mandatory_gates: ["kupiec_p >= 0.05", "clearing_cascade_ground_truth_exact"]
+  engine_09_decision:
+    primary_metric: "realized_net_utility"
+    direction: "higher"
+    mandatory_gates: ["zero_budget_violations", "positive_gain_across_multiple_budgets_and_windows", "ope_overlap_checked"]
+  engine_10_governance:
+    lane_type: "system_assurance"
+    mandatory_gates: ["zero_critical_security_defects", "fairness_di >= 0.80", "eo_diff <= 0.10", "xai_fidelity_verified", "audit_chain_and_external_anchor_ok"]
+  engine_11_affm:
+    primary_metric: "low_label_transfer_gain_over_scratch"
+    direction: "higher"
+    mandatory_gates: ["positive_transfer_multi_fraction", "negative_transfer_audited"]
+  engine_12_simulation:
+    lane_type: "system_validation"
+    mandatory_gates: ["replay_determinism == 1.0", "empirical_moment_calibration_pass", "counterfactual_ate_recovery_error <= 0.05"]

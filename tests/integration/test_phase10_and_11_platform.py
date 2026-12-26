@@ -12,6 +12,7 @@ from astraea.config import AstraeaConfig
 from astraea.interfaces import AccessClassification
 from backend.api.app import create_app
 from backend.identity.auth import issue_signed_token, verify_signed_token
+from governance.audit.external_anchor import create_external_anchor, verify_external_anchor
 from governance.fairness.auditor import FairnessAuditor
 from governance.privacy.pseudonymizer import PrivacyProtector
 from governance.security.rbac import AccessControlEngine, Permission, Principal, Role
@@ -82,10 +83,20 @@ def test_phase10_fastapi_gateway_orchestrator_cases_and_rbac(tmp_path: Path) -> 
     health = client.get("/health").json()
     assert health["status"] == "ok" and health["audit_chain_intact"] is True
 
-    # 2. Global overview & research catalog
-    ov = client.get("/api/v1/overview").json()
+    # 1b. Security Remediation Verification: fail-closed auth & X-ASTRAEA-Role escalation rejected (401)
+    assert client.get("/api/v1/overview").status_code == 401
+    assert client.post("/api/v1/scenarios/macro-stress", json={}, headers={"X-ASTRAEA-Role": "risk_officer"}).status_code == 401
+    assert client.get("/api/v1/overview", headers={"Authorization": "Bearer tampered.sig"}).status_code == 401
+
+    ro_token = issue_signed_token(
+        Principal(user_id="ro_dev", role=Role.RISK_OFFICER, clearance=AccessClassification.CONFIDENTIAL)
+    )
+    ro_headers = {"Authorization": f"Bearer {ro_token}"}
+
+    # 2. Global overview & research catalog (authenticated)
+    ov = client.get("/api/v1/overview", headers=ro_headers).json()
     assert ov["engines_active"] == 12 and ov["audit_chain_intact"] is True
-    cat = client.get("/api/v1/research/catalog").json()
+    cat = client.get("/api/v1/research/catalog", headers=ro_headers).json()
     assert len(cat["hypotheses"]) == 5 and len(cat["experiment_arms"]) == 4
 
     # 3. RBAC enforcement: investigator role is forbidden from running macro stress scenarios (403)
@@ -117,23 +128,31 @@ def test_phase10_fastapi_gateway_orchestrator_cases_and_rbac(tmp_path: Path) -> 
     assert disp["status"] == "closed_confirmed"
 
     # 5. Live Network Graph, MILP Optimization, Macro Stress, Contagion, Digital Twin, Audit & Metrics
-    net = client.get("/api/v1/network/graph").json()
+    net = client.get("/api/v1/network/graph", headers=ro_headers).json()
     assert len(net["d3_graph"]["nodes"]) > 0 and net["circular_flows_detected"] >= 1
 
-    dec = client.post("/api/v1/decision/optimize", json={"budget": 250.0}).json()
+    dec = client.post("/api/v1/decision/optimize", json={"budget": 250.0}, headers=ro_headers).json()
     assert dec["utility_gain_over_score_only"] > 0.0
 
-    macro = client.post("/api/v1/scenarios/macro-stress", json={"n_obligors": 150, "rate_shock_bps": 200.0}).json()
+    macro = client.post("/api/v1/scenarios/macro-stress", json={"n_obligors": 150, "rate_shock_bps": 200.0}, headers=ro_headers).json()
     assert macro["stressed_t_copula"]["es_99"] > macro["baseline_t_copula"]["es_99"]
 
-    cont = client.post("/api/v1/scenarios/contagion", json={"shocked_liquid_assets_ratio": 0.15}).json()
+    cont = client.post("/api/v1/scenarios/contagion", json={"shocked_liquid_assets_ratio": 0.15}, headers=ro_headers).json()
     assert len(cont["debtrank_ranking"]) == 8
 
-    twin = client.post("/api/v1/scenarios/digital-twin", json={"n_steps": 8, "rate_hike_pct": 2.5}).json()
+    twin = client.post("/api/v1/scenarios/digital-twin", json={"n_steps": 8, "rate_hike_pct": 2.5}, headers=ro_headers).json()
     assert twin["counterfactual_comparison"]["replay_determinism_verified"] is True
 
-    aud = client.get("/api/v1/audit/verify").json()
+    aud = client.get("/api/v1/audit/verify", headers=ro_headers).json()
     assert aud["intact"] is True and aud["event_count"] >= 3
+
+    # 6. External cryptographic audit anchoring detects integrity and rejects tampering
+    anchor_file = tmp_path / "external_anchor.json"
+    create_external_anchor(app.state.orchestrator.audit, anchor_file, witness_key="unit-witness-key")
+    ok_anc, errs_anc = verify_external_anchor(app.state.orchestrator.audit, anchor_file, witness_key="unit-witness-key")
+    assert ok_anc is True and errs_anc == []
+    ok_bad, _ = verify_external_anchor(app.state.orchestrator.audit, anchor_file, witness_key="wrong-key")
+    assert ok_bad is False
 
     prom = client.get("/metrics").text
     assert "astraea_audit_chain_intact 1" in prom

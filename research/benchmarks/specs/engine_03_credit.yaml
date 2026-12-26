@@ -1,0 +1,31 @@
+engine_id: engine_03_credit_risk
+tier: A_CONFIRMATORY
+primary_objective: roc_auc_and_brier
+secondary_metrics:
+- pr_auc
+- ks_stat
+- gini
+- log_loss
+- ece
+- calibration_slope
+- calibration_intercept
+- cox_c_index
+- deepsurv_c_index
+- ecl_calibration_error
+datasets:
+- taiwan_credit_default
+protocols:
+- borrower_disjoint_holdout
+- chronological_origination_panel_oot
+- survival_time_to_default
+resampling: entity_cluster_bootstrap
+baselines:
+- logistic_woe_scorecard
+- probit_credit
+- random_forest
+- xgboost
+- hist_gbdt
+- nam
+- cox_ph
+- deepsurv
+candidate: astraea_calibrated_credit_ensemble

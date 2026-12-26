@@ -19,6 +19,8 @@ htmlcov/
 
 # Local runtime state & binary databases (exported JSON/JSONL snapshots live in research/benchmarks/results/)
 .astraea/
+# Large binary numpy prediction caches (their SHA-256 hashes & JSON manifests/tests ARE tracked in git)
+research/benchmarks/artifacts/predictions/*.npz
 mlruns/
 mlartifacts/
 *.db

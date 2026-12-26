@@ -1,0 +1,22 @@
+engine_id: engine_10_governance
+tier: B_SYSTEM_ASSURANCE
+primary_objective: all_governance_and_security_gates_pass
+secondary_metrics:
+- disparate_impact
+- equalized_odds_diff
+- equal_opportunity_diff
+- max_group_ece_gap
+- xai_fidelity_corr
+- xai_stability
+- recourse_feasibility
+- mia_auc
+- security_defects
+- external_anchor_verified
+datasets:
+- taiwan_credit_default
+protocols:
+- multi_attribute_fairness_audit
+- xai_fidelity_stability_recourse
+- privacy_mia_test
+- rbac_auth_tenant_security_audit
+- external_audit_anchoring
