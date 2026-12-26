@@ -1,0 +1,15 @@
+{
+  "dataset_id": "ihdp_acic_semi_synthetic",
+  "description": "IHDP/ACIC-style nonlinear CATE/ATE benchmark on real Taiwan Credit covariates pooled across independent realizations (outcome DGP is semi-synthetic).",
+  "embargo_delta": 0.0,
+  "entity_disjoint_rationale": "Each borrower is cross-fitted out-of-fold.",
+  "entity_disjoint_required": true,
+  "leakage_passed": true,
+  "metadata": {},
+  "n_test": 28000,
+  "n_train": 28000,
+  "n_val": 100,
+  "protocol_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+  "split_hash": "72ba03eea6d8549c1598402eaeb42b0d5961086f5f8dc0db2dc7fac47dc92cd7",
+  "split_id": "ihdp_credit_semisynthetic_v2"
+}

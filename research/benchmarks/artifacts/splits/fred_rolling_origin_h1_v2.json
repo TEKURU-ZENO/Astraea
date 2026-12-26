@@ -1,0 +1,15 @@
+{
+  "dataset_id": "fred_macro",
+  "description": "FRED quarterly rolling-origin h=1 forecast (initial 60Q expanding through 143Q).",
+  "embargo_delta": 0.0,
+  "entity_disjoint_rationale": "Single national macroeconomic time series; strict causal expanding window.",
+  "entity_disjoint_required": false,
+  "leakage_passed": true,
+  "metadata": {},
+  "n_test": 83,
+  "n_train": 60,
+  "n_val": 12,
+  "protocol_type": "rolling_origin_expanding_h1",
+  "split_hash": "54685235ac3b7e39e4578fe70ba3cb8a2ce13f195b893cff63bc544c3a9a1024",
+  "split_id": "fred_rolling_origin_h1_v2"
+}

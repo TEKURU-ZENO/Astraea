@@ -1,0 +1,94 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {
+    "brier": 0.000431,
+    "calibration_intercept": -0.1139,
+    "calibration_slope": 0.9935,
+    "ece": 8.6e-05,
+    "mce": 0.697106
+  },
+  "confirmatory_eligible": true,
+  "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+  "dataset_id": "ecc_fraud",
+  "engine_id": "engine_01_fraud",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e01_ecc_oot_v2",
+  "fairness": {},
+  "is_synthetic": false,
+  "leakage_passed": true,
+  "model_config_hash": "265645f3b493703f06d1998739184c3ddda9ffd65890264a11667657c442156f",
+  "model_family": "baseline",
+  "model_id": "xgboost_calibrated",
+  "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89).",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e01_ecc_oot_v2__xgboost_calibrated__s42",
+    "has_uncertainty": false,
+    "n_samples": 68236,
+    "path": "research/benchmarks/artifacts/predictions/e01_ecc_oot_v2__xgboost_calibrated__s42.npz",
+    "sha256": "d5eb6f8a3ecebb3642ed0adaed035060758d003d061272a56a8a7f475a49a4f9"
+  },
+  "primary_metric_ci_95": [
+    0.6408997501160769,
+    0.8321708137835017
+  ],
+  "primary_metric_name": "pr_auc",
+  "primary_metric_value": 0.7402693486394514,
+  "protocol_type": "chronological_oot_embargo_1800s",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:22:11.841036Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:22:10.230238Z",
+    "config_hash": "c305a968a3349ab49fa5a4959bc95affc8e0f36d00e1be9d9e12f5d9865ff209",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 548670.4,
+    "infer_wall_seconds": 0.1244,
+    "peak_memory_mb": 3.387,
+    "train_wall_seconds": 5.4602
+  },
+  "run_id": "asbp2_dce9e11a67ea",
+  "secondary_metrics": {
+    "fraud_dollars_captured_b2500": 5397.5,
+    "pr_auc": 0.7402693486394514,
+    "precision_at_100": 0.66,
+    "realized_net_utility_b2500": 4637.5,
+    "recall_at_100": 0.7415730337078652,
+    "recall_at_50": 0.5393258426966292,
+    "recall_at_500": 0.8314606741573034,
+    "roc_auc": 0.9826222493575107
+  },
+  "split_artifact_hash": "9da76ce558582f368c19e068f3a9ca795822ecb38806204167f1f9aec803c8b2",
+  "split_id": "ecc_fraud_window_3_tr60_te100",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}

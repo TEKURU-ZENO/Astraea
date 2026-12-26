@@ -1,0 +1,85 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {},
+  "confirmatory_eligible": true,
+  "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+  "dataset_id": "ecc_fraud",
+  "engine_id": "engine_09_decision",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e09_ecc_decision_b2500_v2",
+  "fairness": {},
+  "is_synthetic": false,
+  "leakage_passed": true,
+  "model_config_hash": "392c7d87b3b850173c03dae6706ac931c03d4ac953e6e57491e9b0a1ba3bd5bd",
+  "model_family": "decision_baseline",
+  "model_id": "top_k_score",
+  "notes": "ASBP-2 Lane E09 real ECC decision policy (top_k_score, B=$2500).",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e09_ecc_decision_b2500_v2__top_k_score__s42",
+    "has_uncertainty": false,
+    "n_samples": 1500,
+    "path": "research/benchmarks/artifacts/predictions/e09_ecc_decision_b2500_v2__top_k_score__s42.npz",
+    "sha256": "bbe7c5bbae4f0ec66487b9840785eb1af897b4e7055938f9c569a40d8530c01f"
+  },
+  "primary_metric_ci_95": [
+    -686.9441750000002,
+    6112.232437499996
+  ],
+  "primary_metric_name": "realized_net_utility",
+  "primary_metric_value": 2488.6195,
+  "protocol_type": "chronological_oot_embargo_1800s",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:31:39.167859Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:31:39.152412Z",
+    "config_hash": "02e4dba3d610cf9a4de9ea91ac9271f6975bec584b2c4ee7044f4c5d58bf3113",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 0.0,
+    "infer_wall_seconds": 0.0,
+    "peak_memory_mb": 0.0,
+    "train_wall_seconds": 0.0
+  },
+  "run_id": "asbp2_6c7c1ed1531a",
+  "secondary_metrics": {
+    "budget_violations": 0.0,
+    "fraud_dollars_captured": 5468.62,
+    "investigation_spend": 2500.0,
+    "n_selected": 100.0,
+    "realized_net_utility": 2488.62
+  },
+  "split_artifact_hash": "2d974eacf2f58c2912234201b1a86cd5dd03b87c85371ab7edaa8af157bc5fbd",
+  "split_id": "ecc_e09_decision_window_3_tr60_te100",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}

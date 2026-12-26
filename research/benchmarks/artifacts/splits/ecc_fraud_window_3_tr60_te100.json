@@ -1,0 +1,15 @@
+{
+  "dataset_id": "ecc_fraud",
+  "description": "ULB ECC Fraud 60/15/25 chronological OOT split with 1800s embargo.",
+  "embargo_delta": 1800.0,
+  "entity_disjoint_rationale": "ULB ECC has PCA-anonymized rows without persistent account/card IDs.",
+  "entity_disjoint_required": false,
+  "leakage_passed": true,
+  "metadata": {},
+  "n_test": 68236,
+  "n_train": 170884,
+  "n_val": 39755,
+  "protocol_type": "chronological_oot_embargo_1800s",
+  "split_hash": "9da76ce558582f368c19e068f3a9ca795822ecb38806204167f1f9aec803c8b2",
+  "split_id": "ecc_fraud_window_3_tr60_te100"
+}

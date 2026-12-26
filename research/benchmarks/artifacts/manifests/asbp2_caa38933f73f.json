@@ -1,0 +1,91 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {
+    "brier": 0.096424,
+    "calibration_intercept": -12.1233,
+    "calibration_slope": -2.2897,
+    "ece": 0.099119,
+    "mce": 0.941699
+  },
+  "confirmatory_eligible": true,
+  "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+  "dataset_id": "elliptic_bitcoin",
+  "engine_id": "engine_06_adversarial",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e06_elliptic_robustness_v2",
+  "fairness": {},
+  "is_synthetic": false,
+  "leakage_passed": true,
+  "model_config_hash": "f2dedb644ad13f98847fe7eaa06b28ae8c691b335dba73e88db79c9c2dee66e6",
+  "model_family": "robustness_baseline",
+  "model_id": "group_dro",
+  "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (group_dro).",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e06_elliptic_robustness_v2__group_dro__s42",
+    "has_uncertainty": false,
+    "n_samples": 16670,
+    "path": "research/benchmarks/artifacts/predictions/e06_elliptic_robustness_v2__group_dro__s42.npz",
+    "sha256": "ce4fb8f11cd6c1b24fbacc2d9aacd76ceb476bc6228fce74a0ee994e46189e74"
+  },
+  "primary_metric_ci_95": [
+    0.023879644955324172,
+    0.0554095867727921
+  ],
+  "primary_metric_name": "evasion_eps020_pr_auc",
+  "primary_metric_value": 0.039023210221509744,
+  "protocol_type": "chronological_oot_shift_t43_49",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:30:01.307016Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:29:59.628555Z",
+    "config_hash": "72f270f4dddf74c1dfb358ba3c9ca06c44ac19b9d9cb6d5d88639dfc31bf8416",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 0.0,
+    "infer_wall_seconds": 0.0,
+    "peak_memory_mb": 0.0,
+    "train_wall_seconds": 0.0
+  },
+  "run_id": "asbp2_caa38933f73f",
+  "secondary_metrics": {
+    "clean_oot_pr_auc": 0.4426596230037633,
+    "corrupted_pr_auc": 0.3517150751986041,
+    "evasion_eps020_pr_auc": 0.039023210221509744,
+    "pre_shift_pr_auc": 0.5403679784493177,
+    "worst_period_post_shift_pr_auc": 0.039270419660386524
+  },
+  "split_artifact_hash": "44b78b2edbf82ba42af2ce994cb80b3763930bf9390b0b8d29a7ef7f4460e6ca",
+  "split_id": "elliptic_e06_shift_robustness_v2",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}

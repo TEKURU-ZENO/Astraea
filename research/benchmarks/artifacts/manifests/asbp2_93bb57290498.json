@@ -1,0 +1,97 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {
+    "brier": 0.134716,
+    "calibration_intercept": -0.1097,
+    "calibration_slope": 0.9156,
+    "ece": 0.00889,
+    "mce": 0.229678
+  },
+  "confirmatory_eligible": true,
+  "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+  "dataset_id": "taiwan_credit_default",
+  "engine_id": "engine_03_credit_risk",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e03_taiwan_borrower_disjoint_v2",
+  "fairness": {
+    "gender_di": 0.9568,
+    "gender_eo_diff": 0.0299
+  },
+  "is_synthetic": false,
+  "leakage_passed": true,
+  "model_config_hash": "736329fba4a6320bc195227fe27132b0fb991c5308d5b4e5afb44caaa218aae2",
+  "model_family": "ml_baseline",
+  "model_id": "hist_gbdt",
+  "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation.",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e03_taiwan_borrower_disjoint_v2__hist_gbdt__s42",
+    "has_uncertainty": false,
+    "n_samples": 7500,
+    "path": "research/benchmarks/artifacts/predictions/e03_taiwan_borrower_disjoint_v2__hist_gbdt__s42.npz",
+    "sha256": "f998c9892313f6c95f7fe0b050be9e746680b31753f410c3c7e976db21cd1c90"
+  },
+  "primary_metric_ci_95": [
+    0.7569194651842,
+    0.7891649522792942
+  ],
+  "primary_metric_name": "roc_auc",
+  "primary_metric_value": 0.7744234629926982,
+  "protocol_type": "borrower_disjoint_holdout",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:26:32.305121Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:26:31.240369Z",
+    "config_hash": "c8f402220f23137009fba3863094555067e5292273e3165cf68fbabc0f93617a",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 0.0,
+    "infer_wall_seconds": 0.0273,
+    "peak_memory_mb": 0.0,
+    "train_wall_seconds": 1.0457
+  },
+  "run_id": "asbp2_93bb57290498",
+  "secondary_metrics": {
+    "cox_c_index": 0.9574248987998012,
+    "deepsurv_c_index": 0.970492152545984,
+    "fairness_di_gender": 0.9568,
+    "gini": 0.5488469259853963,
+    "ks_stat": 0.41610964137342243,
+    "log_loss": 0.4312132514117179,
+    "pr_auc": 0.5170841447029678,
+    "roc_auc": 0.7744234629926982
+  },
+  "split_artifact_hash": "5dd10ca060f6c7ce2c8924822a97841cc20ea5866aaa0d956f3daf66f2efdfd5",
+  "split_id": "taiwan_borrower_disjoint_v2",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}

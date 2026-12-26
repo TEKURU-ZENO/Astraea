@@ -1,0 +1,86 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {},
+  "confirmatory_eligible": true,
+  "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+  "dataset_id": "fred_macro",
+  "engine_id": "engine_08_systemic_risk",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e08_fred_tail_backtest_v2",
+  "fairness": {},
+  "is_synthetic": false,
+  "leakage_passed": true,
+  "model_config_hash": "adba37d4bca89aa69fb8c8f981eaec621fd0bc80550be125e1ae8a005ac31a1e",
+  "model_family": "astraea",
+  "model_id": "astraea_filtered_garch_evt",
+  "notes": "ASBP-2 Lane E08 rolling OOS VaR/ES tail backtest (astraea_filtered_garch_evt).",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e08_fred_tail_backtest_v2__astraea_filtered_garch_evt__s42",
+    "has_uncertainty": true,
+    "n_samples": 119,
+    "path": "research/benchmarks/artifacts/predictions/e08_fred_tail_backtest_v2__astraea_filtered_garch_evt__s42.npz",
+    "sha256": "344dee4b777d79533180b0414d676885f258f470ac512b7e715130ceb00c6d96"
+  },
+  "primary_metric_ci_95": [
+    -0.09250094557449579,
+    -0.04033690770786057
+  ],
+  "primary_metric_name": "neg_pinball_95",
+  "primary_metric_value": -0.06381205153264496,
+  "protocol_type": "rolling_oos_tail_backtest_w24",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:31:23.327449Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:31:23.293026Z",
+    "config_hash": "5c5c9b5a63829c57136806c6978a1a64a76cf953785e05b909f457a054e5cb64",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 0.0,
+    "infer_wall_seconds": 0.0,
+    "peak_memory_mb": 0.0,
+    "train_wall_seconds": 0.0
+  },
+  "run_id": "asbp2_b4a898c1107d",
+  "secondary_metrics": {
+    "christoffersen_p": 0.0866,
+    "es_calibration_ratio": 1.0521,
+    "exceedance_rate": 0.0672,
+    "kupiec_p": 0.4116,
+    "kupiec_pass": 1.0,
+    "pinball_loss_95": 0.06381
+  },
+  "split_artifact_hash": "586a8adbc83f68a2af42b5a7f5845f2a3c9c6b29a5dedc5f54206d796cdd8141",
+  "split_id": "fred_corccacbs_rolling_tail_v2",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}

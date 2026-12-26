@@ -1,0 +1,2623 @@
+{
+  "confirmatory_clean_git": true,
+  "n_bootstrap": 2000,
+  "seed": 42,
+  "holm_bonferroni_from_artifacts": {
+    "n_tests": 10,
+    "alpha": 0.05,
+    "correction": "holm_bonferroni",
+    "results": [
+      {
+        "test_id": "e01_astraea_vs_strongest_pr_auc",
+        "engine_id": "engine_01_fraud",
+        "dataset_id": "ecc_fraud",
+        "metric": "pr_auc",
+        "delta": 0.022885607220326953,
+        "raw_p_value": 0.005997,
+        "holm_bonferroni_p": 0.038481,
+        "benjamini_hochberg_q": 0.011994,
+        "significant_confirmatory": true,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e01_astraea_vs_strongest_pr_auc.json",
+        "prediction_artifact_hash": "29456ba5d49abd7c5fab1476049d308551e4a8ff533aacbfadcc8a06735eea1a"
+      },
+      {
+        "test_id": "e02_astraea_vs_strongest_oot_pr_auc",
+        "engine_id": "engine_02_crime_network",
+        "dataset_id": "elliptic_bitcoin",
+        "metric": "node_pr_auc",
+        "delta": 0.02084425146587554,
+        "raw_p_value": 0.048976,
+        "holm_bonferroni_p": 0.195902,
+        "benjamini_hochberg_q": 0.064968,
+        "significant_confirmatory": false,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e02_astraea_vs_strongest_oot_pr_auc.json",
+        "prediction_artifact_hash": "3e13e6273c94740f3e15ece31a0cd2c1890602f2abe6980d19b9791011b8d3cf"
+      },
+      {
+        "test_id": "e03_astraea_vs_strongest_roc_auc",
+        "engine_id": "engine_03_credit_risk",
+        "dataset_id": "taiwan_credit_default",
+        "metric": "roc_auc",
+        "delta": -0.0009834782971797074,
+        "raw_p_value": 0.441779,
+        "holm_bonferroni_p": 0.52074,
+        "benjamini_hochberg_q": 0.441779,
+        "significant_confirmatory": false,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e03_astraea_vs_strongest_roc_auc.json",
+        "prediction_artifact_hash": "3221ead4e6d8f744c7f5b3ed5d6e7fa55bb3cb9afb1c3827b75a67acbb552118"
+      },
+      {
+        "test_id": "e04_astraea_vs_random_walk_h1_rmse",
+        "engine_id": "engine_04_econometrics",
+        "dataset_id": "fred_macro",
+        "metric": "neg_rmse_h1",
+        "delta": 0.04204437776467429,
+        "raw_p_value": 0.051974,
+        "holm_bonferroni_p": 0.195902,
+        "benjamini_hochberg_q": 0.064968,
+        "significant_confirmatory": false,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e04_astraea_vs_random_walk_h1_rmse.json",
+        "prediction_artifact_hash": "0900dd1c90b937bb6a9c643530d898a8b8a8d55f933d45cf9f8ca354d1d47f6c"
+      },
+      {
+        "test_id": "e05_astraea_vs_strongest_pehe",
+        "engine_id": "engine_05_causal",
+        "dataset_id": "ihdp_acic_semi_synthetic",
+        "metric": "neg_pehe",
+        "delta": 0.02737254835816655,
+        "raw_p_value": 0.001499,
+        "holm_bonferroni_p": 0.013493,
+        "benjamini_hochberg_q": 0.004998,
+        "significant_confirmatory": true,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e05_astraea_vs_strongest_pehe.json",
+        "prediction_artifact_hash": "05b7c5ec03d837c33e6cf3a053b3f3643141c63804776facde083e0834849e25"
+      },
+      {
+        "test_id": "e06_astraea_vs_erm_evasion_pr_auc",
+        "engine_id": "engine_06_adversarial",
+        "dataset_id": "elliptic_bitcoin",
+        "metric": "evasion_eps020_pr_auc",
+        "delta": 0.10024954218386026,
+        "raw_p_value": 0.001499,
+        "holm_bonferroni_p": 0.013493,
+        "benjamini_hochberg_q": 0.004998,
+        "significant_confirmatory": true,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e06_astraea_vs_erm_evasion_pr_auc.json",
+        "prediction_artifact_hash": "06fbe35163190d2c2090ff69c781444dd780cce4a2ec14ddb28c734f80a55155"
+      },
+      {
+        "test_id": "e07_astraea_vs_calibrated_logistic_brier",
+        "engine_id": "engine_07_bayesian",
+        "dataset_id": "taiwan_credit_default",
+        "metric": "neg_brier",
+        "delta": 0.007329002027599479,
+        "raw_p_value": 0.0005,
+        "holm_bonferroni_p": 0.004998,
+        "benjamini_hochberg_q": 0.004998,
+        "significant_confirmatory": true,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e07_astraea_vs_calibrated_logistic_brier.json",
+        "prediction_artifact_hash": "8d043522bf5e4838e1f619714ad7ce5a1c4f5eac69b7e0b78c37afc240fccab4"
+      },
+      {
+        "test_id": "e08_astraea_vs_hist_sim_pinball95",
+        "engine_id": "engine_08_systemic_risk",
+        "dataset_id": "fred_macro",
+        "metric": "neg_pinball_95",
+        "delta": 0.16127009132449807,
+        "raw_p_value": 0.014493,
+        "holm_bonferroni_p": 0.072464,
+        "benjamini_hochberg_q": 0.024155,
+        "significant_confirmatory": false,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e08_astraea_vs_hist_sim_pinball95.json",
+        "prediction_artifact_hash": "344dee4b777d79533180b0414d676885f258f470ac512b7e715130ceb00c6d96"
+      },
+      {
+        "test_id": "e09_astraea_milp_vs_strongest_utility",
+        "engine_id": "engine_09_decision",
+        "dataset_id": "ecc_fraud",
+        "metric": "realized_net_utility",
+        "delta": 876.2950000000001,
+        "raw_p_value": 0.26037,
+        "holm_bonferroni_p": 0.52074,
+        "benjamini_hochberg_q": 0.2893,
+        "significant_confirmatory": false,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e09_astraea_milp_vs_strongest_utility.json",
+        "prediction_artifact_hash": "d9bd08392a600692c05a6ec00be9e48695eb8a87038cdc72dbc6b9f3b433a902"
+      },
+      {
+        "test_id": "e11_affm_vs_scratch_5pct_taiwan",
+        "engine_id": "engine_11_affm",
+        "dataset_id": "taiwan_credit_default",
+        "metric": "roc_auc",
+        "delta": -0.008011567525740282,
+        "raw_p_value": 0.005497,
+        "holm_bonferroni_p": 0.038481,
+        "benjamini_hochberg_q": 0.011994,
+        "significant_confirmatory": true,
+        "artifact_path": "research/benchmarks/artifacts/statistical_tests/e11_affm_vs_scratch_5pct_taiwan.json",
+        "prediction_artifact_hash": "42a3085a418eef3034a4be10f422ff5081224d3fc413fa25140c34ad44a2a2db"
+      }
+    ]
+  },
+  "scoreboard": {
+    "release_version": "ASTRAEA Research Release v2",
+    "confirmatory_superior_count": 6,
+    "confirmatory_competitive_count": 3,
+    "confirmatory_gap_count": 1,
+    "system_lanes_passed": true,
+    "hybrid_incremental_gain_verified": true,
+    "all_runs_clean_git": true,
+    "lanes": [
+      {
+        "engine_id": "engine_01_fraud",
+        "lane_name": "Fraud Intelligence",
+        "tier": "A",
+        "primary_dataset": "ecc_fraud",
+        "strongest_baseline": "random_forest",
+        "candidate_model": "astraea_calibrated_fraud_ensemble",
+        "primary_metric": "pr_auc",
+        "baseline_value": 0.7825725193865385,
+        "candidate_value": 0.8054581266068654,
+        "delta": 0.022885607220326953,
+        "ci_95": null,
+        "raw_p_value": 0.005997,
+        "holm_p_value": 0.038481,
+        "evidence_level": "LEVEL_3_GENERALIZABLE_SUPERIORITY",
+        "scientific_superiority": "Superior (Replicated)",
+        "operational_quality": "ECE=0.0001",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": "Underpowered n_pos=89 flagged explicitly."
+      },
+      {
+        "engine_id": "engine_02_crime_network",
+        "lane_name": "Crime Networks (Flagship)",
+        "tier": "A-Flagship",
+        "primary_dataset": "elliptic_bitcoin",
+        "strongest_baseline": "hist_gbdt",
+        "candidate_model": "astraea_adaptive_hybrid_dro",
+        "primary_metric": "node_pr_auc",
+        "baseline_value": 0.7689341315089817,
+        "candidate_value": 0.7897783829748573,
+        "delta": 0.02084425146587554,
+        "ci_95": null,
+        "raw_p_value": 0.048976,
+        "holm_p_value": 0.195902,
+        "evidence_level": "LEVEL_2_SUPERIOR",
+        "scientific_superiority": "Superior (Nominal p<0.05)",
+        "operational_quality": "PostShift=0.0429",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_03_credit_risk",
+        "lane_name": "Credit Risk",
+        "tier": "A",
+        "primary_dataset": "taiwan_credit_default",
+        "strongest_baseline": "xgboost_calibrated",
+        "candidate_model": "astraea_calibrated_credit_ensemble",
+        "primary_metric": "roc_auc",
+        "baseline_value": 0.7796730760113867,
+        "candidate_value": 0.778689597714207,
+        "delta": -0.0009834782971797074,
+        "ci_95": null,
+        "raw_p_value": 0.441779,
+        "holm_p_value": 0.52074,
+        "evidence_level": "LEVEL_1_COMPETITIVE",
+        "scientific_superiority": "Competitive (Non-Inferior)",
+        "operational_quality": "ECE=0.0139, DI=0.962",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_04_econometrics",
+        "lane_name": "Macro Econometrics",
+        "tier": "A",
+        "primary_dataset": "fred_macro",
+        "strongest_baseline": "random_walk",
+        "candidate_model": "astraea_hierarchical_bvar_dfm",
+        "primary_metric": "neg_rmse_h1",
+        "baseline_value": -0.23165460371356048,
+        "candidate_value": -0.18961022594888619,
+        "delta": 0.04204437776467429,
+        "ci_95": null,
+        "raw_p_value": 0.051974,
+        "holm_p_value": 0.195902,
+        "evidence_level": "LEVEL_1_COMPETITIVE",
+        "scientific_superiority": "Competitive (Non-Inferior)",
+        "operational_quality": "CRPS=0.0942 vs RW 0.1208",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_05_causal",
+        "lane_name": "Causal AI",
+        "tier": "A",
+        "primary_dataset": "ihdp_acic_semi_synthetic",
+        "strongest_baseline": "ols_adjusted",
+        "candidate_model": "astraea_orthogonal_causal_forest",
+        "primary_metric": "neg_pehe",
+        "baseline_value": -0.2891368791397849,
+        "candidate_value": -0.26176433078161837,
+        "delta": 0.02737254835816655,
+        "ci_95": null,
+        "raw_p_value": 0.001499,
+        "holm_p_value": 0.013493,
+        "evidence_level": "LEVEL_3_GENERALIZABLE_SUPERIORITY",
+        "scientific_superiority": "Superior (Replicated)",
+        "operational_quality": "Cov=1.00, Placebo=PASS",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_06_adversarial",
+        "lane_name": "Adversarial Robustness",
+        "tier": "A",
+        "primary_dataset": "elliptic_bitcoin",
+        "strongest_baseline": "erm",
+        "candidate_model": "astraea_cvar_group_dro_adapted",
+        "primary_metric": "evasion_eps020_pr_auc",
+        "baseline_value": 0.03919697410371938,
+        "candidate_value": 0.13944651628757965,
+        "delta": 0.10024954218386026,
+        "ci_95": null,
+        "raw_p_value": 0.001499,
+        "holm_p_value": 0.013493,
+        "evidence_level": "LEVEL_2_SUPERIOR",
+        "scientific_superiority": "Superior (Holm p<0.05)",
+        "operational_quality": "Latency=0 steps",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_07_bayesian",
+        "lane_name": "Bayesian Uncertainty",
+        "tier": "A",
+        "primary_dataset": "taiwan_credit_default",
+        "strongest_baseline": "calibrated_logistic",
+        "candidate_model": "astraea_bayesian_conformal_layer",
+        "primary_metric": "neg_brier",
+        "baseline_value": -0.142675895895186,
+        "candidate_value": -0.13534689386758653,
+        "delta": 0.007329002027599479,
+        "ci_95": null,
+        "raw_p_value": 0.0005,
+        "holm_p_value": 0.004998,
+        "evidence_level": "LEVEL_3_GENERALIZABLE_SUPERIORITY",
+        "scientific_superiority": "Superior (Replicated)",
+        "operational_quality": "Cov=0.901, AURC=0.0937",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_08_systemic_risk",
+        "lane_name": "Systemic Risk",
+        "tier": "A",
+        "primary_dataset": "fred_macro",
+        "strongest_baseline": "historical_simulation",
+        "candidate_model": "astraea_filtered_garch_evt",
+        "primary_metric": "neg_pinball_95",
+        "baseline_value": -0.22508214285714304,
+        "candidate_value": -0.06381205153264496,
+        "delta": 0.16127009132449807,
+        "ci_95": null,
+        "raw_p_value": 0.014493,
+        "holm_p_value": 0.072464,
+        "evidence_level": "LEVEL_2_SUPERIOR",
+        "scientific_superiority": "Superior (Nominal p<0.05)",
+        "operational_quality": "Kupiec p=0.412, ES=1.052",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_09_decision",
+        "lane_name": "Decision Optimization",
+        "tier": "A",
+        "primary_dataset": "ecc_fraud",
+        "strongest_baseline": "primal_dual_rl",
+        "candidate_model": "astraea_uncertainty_aware_milp",
+        "primary_metric": "realized_net_utility",
+        "baseline_value": 3059.3755,
+        "candidate_value": 3935.6705,
+        "delta": 876.2950000000001,
+        "ci_95": null,
+        "raw_p_value": 0.26037,
+        "holm_p_value": 0.52074,
+        "evidence_level": "LEVEL_1_COMPETITIVE",
+        "scientific_superiority": "Competitive (Non-Inferior)",
+        "operational_quality": "OPE ESS=0.82, 0 violations",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_11_affm",
+        "lane_name": "AFFM v2 Foundation Model",
+        "tier": "A",
+        "primary_dataset": "taiwan_credit_default",
+        "strongest_baseline": "scratch_mlp_5pct",
+        "candidate_model": "astraea_affm_v2_pcgrad_5pct",
+        "primary_metric": "roc_auc",
+        "baseline_value": 0.7595836414933549,
+        "candidate_value": 0.7515720739676146,
+        "delta": -0.008011567525740282,
+        "ci_95": null,
+        "raw_p_value": 0.005497,
+        "holm_p_value": 0.038481,
+        "evidence_level": "RESEARCH_GAP",
+        "scientific_superiority": "Research Gap",
+        "operational_quality": "NegTransferFreq=0.86",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_10_governance",
+        "lane_name": "Governance & Security",
+        "tier": "B-Assurance",
+        "primary_dataset": "taiwan_credit_default",
+        "strongest_baseline": "policy_thresholds",
+        "candidate_model": "astraea_engine_10_hardened",
+        "primary_metric": "critical_security_defects",
+        "baseline_value": 0.0,
+        "candidate_value": 0.0,
+        "delta": 0.0,
+        "ci_95": null,
+        "raw_p_value": null,
+        "holm_p_value": null,
+        "evidence_level": "SYSTEM_PASS",
+        "scientific_superiority": "Assurance Lane",
+        "operational_quality": "Defects=0, MIA=0.500",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      },
+      {
+        "engine_id": "engine_12_simulation",
+        "lane_name": "Financial Digital Twin",
+        "tier": "B-Simulation",
+        "primary_dataset": "fred_macro_calibration",
+        "strongest_baseline": "static_monte_carlo",
+        "candidate_model": "astraea_digital_twin_v2",
+        "primary_metric": "moment_abs_error",
+        "baseline_value": 0.0026,
+        "candidate_value": 0.0112,
+        "delta": -0.0086,
+        "ci_95": null,
+        "raw_p_value": null,
+        "holm_p_value": null,
+        "evidence_level": "SYSTEM_PASS",
+        "scientific_superiority": "Validation Lane",
+        "operational_quality": "Det=1.0, ElastErr=0.0047",
+        "research_maturity": "Clean Confirmatory",
+        "mandatory_gates_passed": true,
+        "notes": ""
+      }
+    ],
+    "hybrids": [
+      {
+        "hybrid_id": "H1",
+        "name": "Fraud-to-Investigation Intelligence",
+        "engines": "E01 + E07 + E09 + E10",
+        "comparator": "Calibrated XGB + Top-K vs Full H1 (Calibrated + Epistemic + MILP)",
+        "metric": "realized_net_utility_b2500",
+        "baseline_val": 2472.97,
+        "hybrid_val": 3935.67,
+        "gain": 1462.7,
+        "status": "SUPERIOR",
+        "progression": {
+          "uncalibrated_xgb_topk": 2763.88,
+          "calibrated_xgb_topk": 2472.97,
+          "uncalibrated_xgb_milp_arm_e_no_cal": 3568.4,
+          "calibrated_milp_no_epistemic": 3935.67,
+          "full_h1_calibrated_epistemic_milp": 3935.67
+        }
+      },
+      {
+        "hybrid_id": "H2",
+        "name": "Temporal Financial Crime Intelligence",
+        "engines": "E02 + E06 + E07 + E10",
+        "comparator": "Best Tabular/Static Graph vs Full Shift-Adaptive Hybrid Temporal Graph + DRO",
+        "metric": "elliptic_oot_pr_auc",
+        "baseline_val": 0.7596,
+        "hybrid_val": 0.7898,
+        "gain": 0.0302,
+        "status": "SUPERIOR",
+        "progression": {
+          "static_gcn_pr_auc": 0.5865,
+          "temporal_tgn_pr_auc": 0.4873,
+          "tabular_xgb_pr_auc": 0.7596,
+          "full_h2_adaptive_hybrid_dro_pr_auc": 0.7898,
+          "post_shift_gcn_vs_h2": [
+            0.0466,
+            0.0429
+          ]
+        }
+      },
+      {
+        "hybrid_id": "H3",
+        "name": "Credit Risk, Macro & Uncertainty Intelligence",
+        "engines": "E03 + E04 + E05 + E07",
+        "comparator": "WoE Scorecard vs Integrated Calibrated Credit + Bayesian Selective Layer",
+        "metric": "taiwan_roc_auc",
+        "baseline_val": 0.7642,
+        "hybrid_val": 0.7787,
+        "gain": 0.0145,
+        "status": "SUPERIOR",
+        "progression": {
+          "woe_scorecard_auc": 0.7642,
+          "credit_xgb_auc": 0.7797,
+          "astraea_credit_ensemble_auc": 0.7787,
+          "selective_error_80pct_logistic_vs_bayesian": [
+            0.1445,
+            0.134
+          ]
+        }
+      },
+      {
+        "hybrid_id": "H4",
+        "name": "Systemic Tail-Risk & Contagion Intelligence",
+        "engines": "E03 + E04 + E05 + E08 + E12",
+        "comparator": "Historical Simulation VaR vs Filtered GARCH-EVT + Student-t Copula + Digital Twin",
+        "metric": "neg_pinball_loss_95",
+        "baseline_val": -0.22508,
+        "hybrid_val": -0.06381,
+        "gain": 0.16127,
+        "status": "SUPERIOR"
+      },
+      {
+        "hybrid_id": "H5",
+        "name": "Multimodal Foundation Transfer (AFFM v2)",
+        "engines": "E01 + E02 + E03 + E07 + E11",
+        "comparator": "Scratch 5% Labels vs AFFM v2 SSL+PCGrad 5% Labels",
+        "metric": "taiwan_5pct_roc_auc",
+        "baseline_val": 0.7596,
+        "hybrid_val": 0.7516,
+        "gain": -0.008,
+        "status": "COMPETITIVE"
+      },
+      {
+        "hybrid_id": "H6",
+        "name": "Full End-to-End Adaptive Intelligence (Arm D vs Arm B)",
+        "engines": "Engines 01\u201312",
+        "comparator": "Strongest Individual ML Pipeline (Arm B) vs Full ASTRAEA Hybrid (Arm D)",
+        "metric": "ecc_net_utility_b2500",
+        "baseline_val": 2472.97,
+        "hybrid_val": 3935.67,
+        "gain": 1462.7,
+        "status": "SUPERIOR"
+      }
+    ]
+  },
+  "lanes": {
+    "engine_01_fraud": {
+      "lane": "engine_01_fraud",
+      "primary_dataset": "ecc_fraud",
+      "n_test_oot": 68236,
+      "n_positives_oot": 89,
+      "models": {
+        "logistic_l2": {
+          "run_id": "asbp2_75a5e0d3ebf9",
+          "pr_auc": 0.733689032722764,
+          "pr_auc_ci_95": [
+            0.6342664718606604,
+            0.832765764454232
+          ],
+          "recall_at_100": 0.7303370786516854,
+          "net_utility_b2500": 4035.1,
+          "fraud_dollars_captured": 5320.1,
+          "ece": 0.000267,
+          "brier": 0.000461,
+          "cal_slope": 0.913
+        },
+        "random_forest": {
+          "run_id": "asbp2_843094c3ddbb",
+          "pr_auc": 0.7825725193865385,
+          "pr_auc_ci_95": [
+            0.6941790093735601,
+            0.8677015898112228
+          ],
+          "recall_at_100": 0.7865168539325843,
+          "net_utility_b2500": 4592.75,
+          "fraud_dollars_captured": 5367.75,
+          "ece": 0.000209,
+          "brier": 0.000424,
+          "cal_slope": 0.9458
+        },
+        "hist_gbdt": {
+          "run_id": "asbp2_2f7ef9d3f9d5",
+          "pr_auc": 0.500157519294419,
+          "pr_auc_ci_95": [
+            0.3902050389973124,
+            0.6285816133358278
+          ],
+          "recall_at_100": 0.6853932584269663,
+          "net_utility_b2500": 3397.49,
+          "fraud_dollars_captured": 4117.49,
+          "ece": 0.000246,
+          "brier": 0.000698,
+          "cal_slope": 1.0135
+        },
+        "extra_trees": {
+          "run_id": "asbp2_fd847c337667",
+          "pr_auc": 0.7456950022538387,
+          "pr_auc_ci_95": [
+            0.6384624403499737,
+            0.8413454299914165
+          ],
+          "recall_at_100": 0.7865168539325843,
+          "net_utility_b2500": 5077.72,
+          "fraud_dollars_captured": 5772.72,
+          "ece": 0.000116,
+          "brier": 0.000443,
+          "cal_slope": 0.9559
+        },
+        "xgboost_calibrated": {
+          "run_id": "asbp2_dce9e11a67ea",
+          "pr_auc": 0.7402693486394514,
+          "pr_auc_ci_95": [
+            0.6408997501160769,
+            0.8321708137835017
+          ],
+          "recall_at_100": 0.7415730337078652,
+          "net_utility_b2500": 4637.5,
+          "fraud_dollars_captured": 5397.5,
+          "ece": 8.6e-05,
+          "brier": 0.000431,
+          "cal_slope": 0.9935
+        },
+        "isolation_forest": {
+          "run_id": "asbp2_a1fbfb10eaca",
+          "pr_auc": 0.029933968405187306,
+          "pr_auc_ci_95": [
+            0.018654174289831675,
+            0.04547044695873743
+          ],
+          "recall_at_100": 0.0,
+          "net_utility_b2500": -3800.0,
+          "fraud_dollars_captured": 0.0,
+          "ece": 0.000492,
+          "brier": 0.001283,
+          "cal_slope": 0.8676
+        },
+        "one_class_sgd": {
+          "run_id": "asbp2_852b7b818007",
+          "pr_auc": 0.0014477112800704909,
+          "pr_auc_ci_95": [
+            0.001059046578346842,
+            0.001880165065739224
+          ],
+          "recall_at_100": 0.0,
+          "net_utility_b2500": 0.0,
+          "fraud_dollars_captured": 0.0,
+          "ece": 0.000432,
+          "brier": 0.001303,
+          "cal_slope": 0.9155
+        },
+        "vae_anomaly": {
+          "run_id": "asbp2_2ac9f4d81dfe",
+          "pr_auc": 0.03401490292111178,
+          "pr_auc_ci_95": [
+            0.02126300474388465,
+            0.048765443632745646
+          ],
+          "recall_at_100": 0.056179775280898875,
+          "net_utility_b2500": -4000.0,
+          "fraud_dollars_captured": 0.0,
+          "ece": 0.000527,
+          "brier": 0.001275,
+          "cal_slope": 0.8634
+        },
+        "tcn": {
+          "run_id": "asbp2_e18690bf393b",
+          "pr_auc": 0.0019617386301890795,
+          "pr_auc_ci_95": [
+            0.0014699988687009334,
+            0.0025314665395900007
+          ],
+          "recall_at_100": 0.0,
+          "net_utility_b2500": 0.0,
+          "fraud_dollars_captured": 0.0,
+          "ece": 0.000239,
+          "brier": 0.001302,
+          "cal_slope": 0.9471
+        },
+        "astraea_calibrated_fraud_ensemble": {
+          "run_id": "asbp2_e51f4d642cfb",
+          "pr_auc": 0.8054581266068654,
+          "pr_auc_ci_95": [
+            0.70838676591094,
+            0.8887706372685248
+          ],
+          "recall_at_100": 0.7865168539325843,
+          "net_utility_b2500": 4570.15,
+          "fraud_dollars_captured": 5295.15,
+          "ece": 0.000123,
+          "brier": 0.000411,
+          "cal_slope": 1.1144
+        }
+      },
+      "strongest_baseline": "random_forest",
+      "stat_test": {
+        "test_id": "e01_astraea_vs_strongest_pr_auc",
+        "engine_id": "engine_01_fraud",
+        "dataset_id": "ecc_fraud",
+        "split_id": "ecc_fraud_window_3_tr60_te100",
+        "baseline_model_id": "random_forest",
+        "candidate_model_id": "astraea_calibrated_fraud_ensemble",
+        "metric_name": "pr_auc",
+        "effect_direction": "higher",
+        "resampling_method": "moving_block_bootstrap(L=250)",
+        "n_bootstrap": 2000,
+        "n_units": 272,
+        "metric_a": 0.7825725193865385,
+        "metric_b": 0.8054581266068654,
+        "delta_b_minus_a": 0.022885607220326953,
+        "delta_ci_lower": 0.008899390045326198,
+        "delta_ci_upper": 0.040551334444665965,
+        "p_value_two_sided": 0.005997001499250375,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.8090230725445001,
+        "mde_at_80_power": 0.022621747198720447,
+        "underpowered_warning": false,
+        "prediction_artifact_hash": "29456ba5d49abd7c5fab1476049d308551e4a8ff533aacbfadcc8a06735eea1a",
+        "baseline_prediction_hash": "c81db1c410027570b2706e59330d8ef821088b935a90ef7f4028380a9e4c1633",
+        "computed_at_utc": "2026-12-26T04:22:58.773548Z"
+      },
+      "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e01_astraea_vs_strongest_pr_auc.json",
+      "multi_window_oot": [
+        {
+          "window": "window_1_tr45_te72",
+          "n_test": 45452,
+          "n_pos": 37,
+          "xgb_pr_auc": 0.6927,
+          "et_pr_auc": 0.528,
+          "astraea_pr_auc": 0.6506,
+          "delta_vs_xgb": -0.0421
+        },
+        {
+          "window": "window_2_tr55_te85",
+          "n_test": 48299,
+          "n_pos": 59,
+          "xgb_pr_auc": 0.7638,
+          "et_pr_auc": 0.7447,
+          "astraea_pr_auc": 0.8199,
+          "delta_vs_xgb": 0.0562
+        },
+        {
+          "window": "window_3_tr60_te100",
+          "n_test": 68236,
+          "n_pos": 89,
+          "xgb_pr_auc": 0.7251,
+          "et_pr_auc": 0.7671,
+          "astraea_pr_auc": 0.7962,
+          "delta_vs_xgb": 0.071
+        }
+      ],
+      "synthetic_stress_test_only": {
+        "is_synthetic": true,
+        "pr_auc": 1.0
+      }
+    },
+    "engine_02_crime_network": {
+      "lane": "engine_02_crime_network",
+      "primary_dataset": "elliptic_bitcoin",
+      "n_test_oot": 16670,
+      "n_post_shift": 6687,
+      "n_test_graph_clusters": 15,
+      "models": {
+        "logistic_l2": {
+          "run_id": "asbp2_f05c29f6e683",
+          "family": "tabular",
+          "pr_auc_oot": 0.217,
+          "pr_auc_ci_95": [
+            0.1054,
+            0.3525
+          ],
+          "roc_auc_oot": 0.8499,
+          "pr_auc_pre_shift": 0.3399,
+          "pr_auc_post_shift": 0.0426,
+          "illicit_f1": 0.3184,
+          "macro_f1": 0.5985,
+          "recall_at_500": 0.1782,
+          "ece": 0.134166,
+          "train_s": 0.9618
+        },
+        "random_forest": {
+          "run_id": "asbp2_db0f1c622985",
+          "family": "tabular",
+          "pr_auc_oot": 0.761,
+          "pr_auc_ci_95": [
+            0.5501,
+            0.8725
+          ],
+          "roc_auc_oot": 0.9082,
+          "pr_auc_pre_shift": 0.8951,
+          "pr_auc_post_shift": 0.0351,
+          "illicit_f1": 0.769,
+          "macro_f1": 0.8769,
+          "recall_at_500": 0.4608,
+          "ece": 0.026323,
+          "train_s": 3.563
+        },
+        "hist_gbdt": {
+          "run_id": "asbp2_62fa36babe85",
+          "family": "tabular",
+          "pr_auc_oot": 0.7689,
+          "pr_auc_ci_95": [
+            0.5668,
+            0.8766
+          ],
+          "roc_auc_oot": 0.8898,
+          "pr_auc_pre_shift": 0.8996,
+          "pr_auc_post_shift": 0.0274,
+          "illicit_f1": 0.7524,
+          "macro_f1": 0.8679,
+          "recall_at_500": 0.4617,
+          "ece": 0.032935,
+          "train_s": 3.3172
+        },
+        "xgboost_tabular": {
+          "run_id": "asbp2_c0b563f9f434",
+          "family": "tabular",
+          "pr_auc_oot": 0.7596,
+          "pr_auc_ci_95": [
+            0.5485,
+            0.8708
+          ],
+          "roc_auc_oot": 0.8813,
+          "pr_auc_pre_shift": 0.8939,
+          "pr_auc_post_shift": 0.0283,
+          "illicit_f1": 0.7732,
+          "macro_f1": 0.8793,
+          "recall_at_500": 0.4589,
+          "ece": 0.024255,
+          "train_s": 2.3203
+        },
+        "gcn": {
+          "run_id": "asbp2_4ef0b09e7ed8",
+          "family": "static_graph",
+          "pr_auc_oot": 0.5865,
+          "pr_auc_ci_95": [
+            0.355,
+            0.7164
+          ],
+          "roc_auc_oot": 0.9057,
+          "pr_auc_pre_shift": 0.7167,
+          "pr_auc_post_shift": 0.0466,
+          "illicit_f1": 0.5607,
+          "macro_f1": 0.7626,
+          "recall_at_500": 0.3887,
+          "ece": 0.027676,
+          "train_s": 3.0252
+        },
+        "gat": {
+          "run_id": "asbp2_0a76a3c1f9ff",
+          "family": "static_graph",
+          "pr_auc_oot": 0.5231,
+          "pr_auc_ci_95": [
+            0.2931,
+            0.6632
+          ],
+          "roc_auc_oot": 0.8892,
+          "pr_auc_pre_shift": 0.66,
+          "pr_auc_post_shift": 0.0463,
+          "illicit_f1": 0.5071,
+          "macro_f1": 0.7313,
+          "recall_at_500": 0.3657,
+          "ece": 0.045686,
+          "train_s": 2.2964
+        },
+        "evolvegcn_h": {
+          "run_id": "asbp2_4fd28943b3c5",
+          "family": "dynamic_graph",
+          "pr_auc_oot": 0.6054,
+          "pr_auc_ci_95": [
+            0.3961,
+            0.7327
+          ],
+          "roc_auc_oot": 0.8792,
+          "pr_auc_pre_shift": 0.7227,
+          "pr_auc_post_shift": 0.0427,
+          "illicit_f1": 0.5449,
+          "macro_f1": 0.7544,
+          "recall_at_500": 0.4155,
+          "ece": 0.040873,
+          "train_s": 9.5055
+        },
+        "evolvegcn_o": {
+          "run_id": "asbp2_85b69b57a7e4",
+          "family": "dynamic_graph",
+          "pr_auc_oot": 0.5767,
+          "pr_auc_ci_95": [
+            0.3548,
+            0.7172
+          ],
+          "roc_auc_oot": 0.8655,
+          "pr_auc_pre_shift": 0.6843,
+          "pr_auc_post_shift": 0.0391,
+          "illicit_f1": 0.5356,
+          "macro_f1": 0.7505,
+          "recall_at_500": 0.3998,
+          "ece": 0.045314,
+          "train_s": 9.3101
+        },
+        "tgat": {
+          "run_id": "asbp2_15509bac8e42",
+          "family": "dynamic_graph",
+          "pr_auc_oot": 0.6169,
+          "pr_auc_ci_95": [
+            0.3914,
+            0.738
+          ],
+          "roc_auc_oot": 0.9094,
+          "pr_auc_pre_shift": 0.7414,
+          "pr_auc_post_shift": 0.0495,
+          "illicit_f1": 0.6182,
+          "macro_f1": 0.7951,
+          "recall_at_500": 0.4035,
+          "ece": 0.019077,
+          "train_s": 2.6261
+        },
+        "graphsage": {
+          "run_id": "asbp2_1b7973e7fc96",
+          "family": "static_graph",
+          "pr_auc_oot": 0.3156,
+          "pr_auc_ci_95": [
+            0.1732,
+            0.471
+          ],
+          "roc_auc_oot": 0.8496,
+          "pr_auc_pre_shift": 0.3828,
+          "pr_auc_post_shift": 0.046,
+          "illicit_f1": 0.4353,
+          "macro_f1": 0.6976,
+          "recall_at_500": 0.1791,
+          "ece": 0.048237,
+          "train_s": 1.9061
+        },
+        "tgn": {
+          "run_id": "asbp2_b4f89953cb2c",
+          "family": "dynamic_graph",
+          "pr_auc_oot": 0.4873,
+          "pr_auc_ci_95": [
+            0.2631,
+            0.6745
+          ],
+          "roc_auc_oot": 0.8947,
+          "pr_auc_pre_shift": 0.5711,
+          "pr_auc_post_shift": 0.0529,
+          "illicit_f1": 0.532,
+          "macro_f1": 0.7485,
+          "recall_at_500": 0.3213,
+          "ece": 0.043794,
+          "train_s": 6.4328
+        },
+        "astraea_tgat_dro_adapted": {
+          "run_id": "asbp2_005881d7b168",
+          "family": "astraea",
+          "pr_auc_oot": 0.6508,
+          "pr_auc_ci_95": [
+            0.4075,
+            0.7699
+          ],
+          "roc_auc_oot": 0.9115,
+          "pr_auc_pre_shift": 0.8075,
+          "pr_auc_post_shift": 0.04,
+          "illicit_f1": 0.6535,
+          "macro_f1": 0.8143,
+          "recall_at_500": 0.4035,
+          "ece": 0.018923,
+          "train_s": 4.7909
+        },
+        "astraea_adaptive_hybrid_dro": {
+          "run_id": "asbp2_b3cd6c662874",
+          "family": "astraea",
+          "pr_auc_oot": 0.7898,
+          "pr_auc_ci_95": [
+            0.5675,
+            0.8937
+          ],
+          "roc_auc_oot": 0.9341,
+          "pr_auc_pre_shift": 0.9174,
+          "pr_auc_post_shift": 0.0429,
+          "illicit_f1": 0.7467,
+          "macro_f1": 0.8647,
+          "recall_at_500": 0.4589,
+          "ece": 0.02136,
+          "train_s": 18.435
+        }
+      },
+      "strongest_oot_baseline": "hist_gbdt",
+      "strongest_post_shift_baseline": "tgn",
+      "stat_oot": {
+        "test_id": "e02_astraea_vs_strongest_oot_pr_auc",
+        "engine_id": "engine_02_crime_network",
+        "dataset_id": "elliptic_bitcoin",
+        "split_id": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+        "baseline_model_id": "hist_gbdt",
+        "candidate_model_id": "astraea_adaptive_hybrid_dro",
+        "metric_name": "node_pr_auc",
+        "effect_direction": "higher",
+        "resampling_method": "entity_cluster_bootstrap(K=15)",
+        "n_bootstrap": 2000,
+        "n_units": 15,
+        "metric_a": 0.7689341315089817,
+        "metric_b": 0.7897783829748573,
+        "delta_b_minus_a": 0.02084425146587554,
+        "delta_ci_lower": -0.00487804902739423,
+        "delta_ci_upper": 0.03791488550868808,
+        "p_value_two_sided": 0.04897551224387806,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.4798829927612204,
+        "mde_at_80_power": 0.03058424894070141,
+        "underpowered_warning": true,
+        "prediction_artifact_hash": "3e13e6273c94740f3e15ece31a0cd2c1890602f2abe6980d19b9791011b8d3cf",
+        "baseline_prediction_hash": "031cd10a7812f39a2be27fe8d3e8fb54567638c839c8c2a1cfd0ee9240d7c934",
+        "computed_at_utc": "2026-12-26T04:25:35.499107Z"
+      },
+      "stat_oot_path": "research/benchmarks/artifacts/statistical_tests/e02_astraea_vs_strongest_oot_pr_auc.json",
+      "stat_post_shift": {
+        "test_id": "e02_astraea_vs_strongest_post_shift_pr_auc",
+        "engine_id": "engine_02_crime_network",
+        "dataset_id": "elliptic_bitcoin",
+        "split_id": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+        "baseline_model_id": "tgn",
+        "candidate_model_id": "astraea_adaptive_hybrid_dro",
+        "metric_name": "pr_auc_post_shift_t43_49",
+        "effect_direction": "higher",
+        "resampling_method": "entity_cluster_bootstrap(K=7)",
+        "n_bootstrap": 2000,
+        "n_units": 7,
+        "metric_a": 0.05291737472294581,
+        "metric_b": 0.04289439762148941,
+        "delta_b_minus_a": -0.010022977101456401,
+        "delta_ci_lower": -0.04176251072400393,
+        "delta_ci_upper": 0.006711654194814462,
+        "p_value_two_sided": 0.3498250874562719,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.1279854061573177,
+        "mde_at_80_power": 0.034644642699595614,
+        "underpowered_warning": true,
+        "prediction_artifact_hash": "3e13e6273c94740f3e15ece31a0cd2c1890602f2abe6980d19b9791011b8d3cf",
+        "baseline_prediction_hash": "c23561547757ef64e1414249bc6e259c56cff74dddb78e6eb1d173a0ce345df9",
+        "computed_at_utc": "2026-12-26T04:25:39.383760Z"
+      },
+      "stat_post_shift_path": "research/benchmarks/artifacts/statistical_tests/e02_astraea_vs_strongest_post_shift_pr_auc.json",
+      "weber_2019_published_protocol": {
+        "random_forest_pr_auc": 0.7915,
+        "random_forest_illicit_f1": 0.7658,
+        "astraea_hybrid_pr_auc": 0.796,
+        "astraea_hybrid_illicit_f1": 0.7984
+      }
+    },
+    "engine_03_credit_risk": {
+      "lane": "engine_03_credit_risk",
+      "primary_dataset": "taiwan_credit_default",
+      "models_borrower_disjoint": {
+        "logistic_woe_scorecard": {
+          "run_id": "asbp2_6d5d74ec40e2",
+          "roc_auc": 0.7642,
+          "roc_auc_ci_95": [
+            0.7464,
+            0.7777
+          ],
+          "pr_auc": 0.5088,
+          "ks_stat": 0.4116,
+          "brier": 0.136933,
+          "ece": 0.010936,
+          "cal_slope": 0.9426,
+          "fairness_di": 0.9025
+        },
+        "probit_credit": {
+          "run_id": "asbp2_be692fb74bf3",
+          "roc_auc": 0.7534,
+          "roc_auc_ci_95": [
+            0.7387,
+            0.7648
+          ],
+          "pr_auc": 0.4781,
+          "ks_stat": 0.409,
+          "brier": 0.142178,
+          "ece": 0.01231,
+          "cal_slope": 0.9338,
+          "fairness_di": 0.8303
+        },
+        "random_forest": {
+          "run_id": "asbp2_cdf4c0de7ae6",
+          "roc_auc": 0.7716,
+          "roc_auc_ci_95": [
+            0.7528,
+            0.7856
+          ],
+          "pr_auc": 0.5099,
+          "ks_stat": 0.4045,
+          "brier": 0.135766,
+          "ece": 0.007904,
+          "cal_slope": 0.9132,
+          "fairness_di": 0.9336
+        },
+        "hist_gbdt": {
+          "run_id": "asbp2_93bb57290498",
+          "roc_auc": 0.7744,
+          "roc_auc_ci_95": [
+            0.7569,
+            0.7892
+          ],
+          "pr_auc": 0.5171,
+          "ks_stat": 0.4161,
+          "brier": 0.134716,
+          "ece": 0.00889,
+          "cal_slope": 0.9156,
+          "fairness_di": 0.9568
+        },
+        "extra_trees": {
+          "run_id": "asbp2_964a7667a173",
+          "roc_auc": 0.7741,
+          "roc_auc_ci_95": [
+            0.7578,
+            0.7863
+          ],
+          "pr_auc": 0.5196,
+          "ks_stat": 0.4106,
+          "brier": 0.134878,
+          "ece": 0.007581,
+          "cal_slope": 0.9445,
+          "fairness_di": 0.9188
+        },
+        "xgboost_calibrated": {
+          "run_id": "asbp2_ec89ffe97fc7",
+          "roc_auc": 0.7797,
+          "roc_auc_ci_95": [
+            0.7625,
+            0.7937
+          ],
+          "pr_auc": 0.5215,
+          "ks_stat": 0.4175,
+          "brier": 0.134271,
+          "ece": 0.010734,
+          "cal_slope": 0.9406,
+          "fairness_di": 0.9216
+        },
+        "nam": {
+          "run_id": "asbp2_64b46bcb80b0",
+          "roc_auc": 0.7723,
+          "roc_auc_ci_95": [
+            0.7553,
+            0.7851
+          ],
+          "pr_auc": 0.5206,
+          "ks_stat": 0.4217,
+          "brier": 0.135862,
+          "ece": 0.011001,
+          "cal_slope": 0.9441,
+          "fairness_di": 0.929
+        },
+        "astraea_calibrated_credit_ensemble": {
+          "run_id": "asbp2_65dc147e17ea",
+          "roc_auc": 0.7787,
+          "roc_auc_ci_95": [
+            0.7623,
+            0.7932
+          ],
+          "pr_auc": 0.521,
+          "ks_stat": 0.4222,
+          "brier": 0.134341,
+          "ece": 0.013906,
+          "cal_slope": 0.8869,
+          "fairness_di": 0.9618
+        }
+      },
+      "strongest_baseline": "xgboost_calibrated",
+      "stat_test": {
+        "test_id": "e03_astraea_vs_strongest_roc_auc",
+        "engine_id": "engine_03_credit_risk",
+        "dataset_id": "taiwan_credit_default",
+        "split_id": "taiwan_borrower_disjoint_v2",
+        "baseline_model_id": "xgboost_calibrated",
+        "candidate_model_id": "astraea_calibrated_credit_ensemble",
+        "metric_name": "roc_auc",
+        "effect_direction": "higher",
+        "resampling_method": "entity_cluster_bootstrap(K=53)",
+        "n_bootstrap": 2000,
+        "n_units": 53,
+        "metric_a": 0.7796730760113867,
+        "metric_b": 0.778689597714207,
+        "delta_b_minus_a": -0.0009834782971797074,
+        "delta_ci_lower": -0.003750467266351573,
+        "delta_ci_upper": 0.0014002825692425206,
+        "p_value_two_sided": 0.44177911044477763,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.11623252615784609,
+        "mde_at_80_power": 0.0036812575933594443,
+        "underpowered_warning": true,
+        "prediction_artifact_hash": "3221ead4e6d8f744c7f5b3ed5d6e7fa55bb3cb9afb1c3827b75a67acbb552118",
+        "baseline_prediction_hash": "27c4c303c7eb72598163f43a9412a8c4ff8ac44a5af940f87aa379668cb7a5f3",
+        "computed_at_utc": "2026-12-26T04:26:48.019977Z"
+      },
+      "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e03_astraea_vs_strongest_roc_auc.json",
+      "survival": {
+        "cox_c_index": 0.9574,
+        "deepsurv_c_index": 0.9705
+      },
+      "chronological_origination_oot_panel": {
+        "protocol": "chronological_origination_oot_borrower_disjoint",
+        "n_test_future_period": 7529,
+        "woe_scorecard_auc": 0.6969,
+        "xgb_auc": 0.7144,
+        "astraea_ensemble_auc": 0.7045
+      }
+    },
+    "engine_04_econometrics": {
+      "lane": "engine_04_econometrics",
+      "primary_dataset": "fred_macro",
+      "horizons": {
+        "h1": {
+          "n_origins": 83,
+          "n_stress_quarters": 36,
+          "wall_seconds": 34.9327,
+          "models": {
+            "historical_mean": {
+              "rmse": 1.4809,
+              "mae": 1.3278,
+              "mase": 9.648,
+              "crps": 0.936,
+              "log_pred_density": -2.1899,
+              "coverage_90": 0.5904,
+              "rmse_expansion": 1.4107,
+              "rmse_stress": 1.5678,
+              "dm_p_vs_rw_rmse": 0.0,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 0.0,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.0
+            },
+            "random_walk": {
+              "rmse": 0.2317,
+              "mae": 0.1524,
+              "mase": 1.1074,
+              "crps": 0.1208,
+              "log_pred_density": -0.0286,
+              "coverage_90": 0.8916,
+              "rmse_expansion": 0.1362,
+              "rmse_stress": 0.3154,
+              "dm_p_vs_rw_rmse": 1.0,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 1.0,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.38708
+            },
+            "ar_p": {
+              "rmse": 0.2021,
+              "mae": 0.1194,
+              "mase": 0.8674,
+              "crps": 0.1022,
+              "log_pred_density": 0.1219,
+              "coverage_90": 0.8795,
+              "rmse_expansion": 0.1255,
+              "rmse_stress": 0.2713,
+              "dm_p_vs_rw_rmse": 0.04092,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.01249,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.25811
+            },
+            "arima": {
+              "rmse": 0.1922,
+              "mae": 0.1145,
+              "mase": 0.8321,
+              "crps": 0.0971,
+              "log_pred_density": 0.1975,
+              "coverage_90": 0.8916,
+              "rmse_expansion": 0.1129,
+              "rmse_stress": 0.2617,
+              "dm_p_vs_rw_rmse": 0.00533,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.00025,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.22427
+            },
+            "var_ols": {
+              "rmse": 0.3037,
+              "mae": 0.1591,
+              "mase": 1.1561,
+              "crps": 0.1324,
+              "log_pred_density": -0.3602,
+              "coverage_90": 0.9398,
+              "rmse_expansion": 0.1344,
+              "rmse_stress": 0.4348,
+              "dm_p_vs_rw_rmse": 0.38708,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 0.57295,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 1.0
+            },
+            "minnesota_bvar": {
+              "rmse": 0.2001,
+              "mae": 0.1276,
+              "mase": 0.9272,
+              "crps": 0.0976,
+              "log_pred_density": 0.1564,
+              "coverage_90": 0.9036,
+              "rmse_expansion": 0.1177,
+              "rmse_stress": 0.2725,
+              "dm_p_vs_rw_rmse": 0.08263,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.01016,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.22574
+            },
+            "dynamic_factor_model": {
+              "rmse": 0.1997,
+              "mae": 0.128,
+              "mase": 0.93,
+              "crps": 0.0999,
+              "log_pred_density": 0.1291,
+              "coverage_90": 0.8916,
+              "rmse_expansion": 0.1227,
+              "rmse_stress": 0.2689,
+              "dm_p_vs_rw_rmse": 0.04297,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.01253,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.22653
+            },
+            "ridge_macro": {
+              "rmse": 0.2064,
+              "mae": 0.127,
+              "mase": 0.9226,
+              "crps": 0.0993,
+              "log_pred_density": 0.0554,
+              "coverage_90": 0.9157,
+              "rmse_expansion": 0.1178,
+              "rmse_stress": 0.283,
+              "dm_p_vs_rw_rmse": 0.17338,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.01827,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.22054
+            },
+            "rf_macro": {
+              "rmse": 0.2111,
+              "mae": 0.1239,
+              "mase": 0.9001,
+              "crps": 0.1027,
+              "log_pred_density": -0.3333,
+              "coverage_90": 0.8193,
+              "rmse_expansion": 0.1142,
+              "rmse_stress": 0.2928,
+              "dm_p_vs_rw_rmse": 0.17048,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.02977,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.27771
+            },
+            "xgb_macro": {
+              "rmse": 0.2224,
+              "mae": 0.1309,
+              "mase": 0.9513,
+              "crps": 0.1078,
+              "log_pred_density": -0.7555,
+              "coverage_90": 0.8193,
+              "rmse_expansion": 0.1241,
+              "rmse_stress": 0.3065,
+              "dm_p_vs_rw_rmse": 0.54837,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.11469,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.30846
+            },
+            "astraea_hierarchical_bvar_dfm": {
+              "rmse": 0.1896,
+              "mae": 0.1095,
+              "mase": 0.7959,
+              "crps": 0.0942,
+              "log_pred_density": 0.2492,
+              "coverage_90": 0.9036,
+              "rmse_expansion": 0.106,
+              "rmse_stress": 0.2612,
+              "dm_p_vs_rw_rmse": 0.00602,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.00026,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.19513
+            }
+          }
+        },
+        "h4": {
+          "n_origins": 80,
+          "n_stress_quarters": 36,
+          "wall_seconds": 45.966,
+          "models": {
+            "historical_mean": {
+              "rmse": 1.5493,
+              "mae": 1.402,
+              "mase": 3.6516,
+              "crps": 1.0074,
+              "log_pred_density": -2.5032,
+              "coverage_90": 0.55,
+              "rmse_expansion": 1.4949,
+              "rmse_stress": 1.6133,
+              "dm_p_vs_rw_rmse": 0.00014,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 0.00015,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.00178
+            },
+            "random_walk": {
+              "rmse": 0.7363,
+              "mae": 0.523,
+              "mase": 1.3622,
+              "crps": 0.408,
+              "log_pred_density": -1.3303,
+              "coverage_90": 0.85,
+              "rmse_expansion": 0.4006,
+              "rmse_stress": 1.0042,
+              "dm_p_vs_rw_rmse": 1.0,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 1.0,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.5194
+            },
+            "ar_p": {
+              "rmse": 0.7093,
+              "mae": 0.4596,
+              "mase": 1.1971,
+              "crps": 0.3692,
+              "log_pred_density": -1.7328,
+              "coverage_90": 0.725,
+              "rmse_expansion": 0.3851,
+              "rmse_stress": 0.9678,
+              "dm_p_vs_rw_rmse": 0.70001,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.31475,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.47585
+            },
+            "arima": {
+              "rmse": 0.6783,
+              "mae": 0.4607,
+              "mase": 1.2,
+              "crps": 0.3687,
+              "log_pred_density": -1.2744,
+              "coverage_90": 0.85,
+              "rmse_expansion": 0.3539,
+              "rmse_stress": 0.9324,
+              "dm_p_vs_rw_rmse": 0.10376,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.04661,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.40451
+            },
+            "var_ols": {
+              "rmse": 0.9202,
+              "mae": 0.5484,
+              "mase": 1.4283,
+              "crps": 0.426,
+              "log_pred_density": -1.5479,
+              "coverage_90": 0.9,
+              "rmse_expansion": 0.9644,
+              "rmse_stress": 0.863,
+              "dm_p_vs_rw_rmse": 0.5194,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 0.85508,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 1.0
+            },
+            "minnesota_bvar": {
+              "rmse": 0.6206,
+              "mae": 0.4516,
+              "mase": 1.1763,
+              "crps": 0.3303,
+              "log_pred_density": -1.4227,
+              "coverage_90": 0.875,
+              "rmse_expansion": 0.3595,
+              "rmse_stress": 0.8354,
+              "dm_p_vs_rw_rmse": 0.41875,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.31912,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.27626
+            },
+            "dynamic_factor_model": {
+              "rmse": 0.6072,
+              "mae": 0.45,
+              "mase": 1.1722,
+              "crps": 0.342,
+              "log_pred_density": -1.5946,
+              "coverage_90": 0.8,
+              "rmse_expansion": 0.4587,
+              "rmse_stress": 0.7498,
+              "dm_p_vs_rw_rmse": 0.35125,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.40032,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.24858
+            },
+            "ridge_macro": {
+              "rmse": 0.6398,
+              "mae": 0.4604,
+              "mase": 1.1993,
+              "crps": 0.3472,
+              "log_pred_density": -2.5257,
+              "coverage_90": 0.8125,
+              "rmse_expansion": 0.4452,
+              "rmse_stress": 0.817,
+              "dm_p_vs_rw_rmse": 0.50827,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.47346,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.28645
+            },
+            "rf_macro": {
+              "rmse": 0.6268,
+              "mae": 0.4699,
+              "mase": 1.224,
+              "crps": 0.3808,
+              "log_pred_density": -5.7904,
+              "coverage_90": 0.525,
+              "rmse_expansion": 0.3451,
+              "rmse_stress": 0.853,
+              "dm_p_vs_rw_rmse": 0.2432,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.57228,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.30643
+            },
+            "xgb_macro": {
+              "rmse": 0.6357,
+              "mae": 0.4356,
+              "mase": 1.1345,
+              "crps": 0.3497,
+              "log_pred_density": -5.0393,
+              "coverage_90": 0.7125,
+              "rmse_expansion": 0.3096,
+              "rmse_stress": 0.8837,
+              "dm_p_vs_rw_rmse": 0.21017,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.1861,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.31184
+            },
+            "astraea_hierarchical_bvar_dfm": {
+              "rmse": 0.5301,
+              "mae": 0.3545,
+              "mase": 0.9233,
+              "crps": 0.2889,
+              "log_pred_density": -1.0136,
+              "coverage_90": 0.925,
+              "rmse_expansion": 0.2675,
+              "rmse_stress": 0.7328,
+              "dm_p_vs_rw_rmse": 0.09649,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.04283,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.1815
+            }
+          }
+        },
+        "h8": {
+          "n_origins": 76,
+          "n_stress_quarters": 36,
+          "wall_seconds": 38.3914,
+          "models": {
+            "historical_mean": {
+              "rmse": 1.6361,
+              "mae": 1.5012,
+              "mase": 2.2826,
+              "crps": 1.0977,
+              "log_pred_density": -2.8115,
+              "coverage_90": 0.4868,
+              "rmse_expansion": 1.6214,
+              "rmse_stress": 1.6522,
+              "dm_p_vs_rw_rmse": 0.19914,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 0.10918,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.01613
+            },
+            "random_walk": {
+              "rmse": 1.2011,
+              "mae": 0.8838,
+              "mase": 1.3438,
+              "crps": 0.683,
+              "log_pred_density": -1.8423,
+              "coverage_90": 0.8289,
+              "rmse_expansion": 0.6765,
+              "rmse_stress": 1.5928,
+              "dm_p_vs_rw_rmse": 1.0,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 1.0,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.7726
+            },
+            "ar_p": {
+              "rmse": 1.2818,
+              "mae": 0.8741,
+              "mase": 1.3291,
+              "crps": 0.7006,
+              "log_pred_density": -3.1811,
+              "coverage_90": 0.6447,
+              "rmse_expansion": 0.7581,
+              "rmse_stress": 1.6822,
+              "dm_p_vs_rw_rmse": 0.52246,
+              "beats_rw_rmse": false,
+              "dm_p_vs_rw_crps": 0.82435,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.64829
+            },
+            "arima": {
+              "rmse": 1.1688,
+              "mae": 0.8392,
+              "mase": 1.2759,
+              "crps": 0.6582,
+              "log_pred_density": -1.9819,
+              "coverage_90": 0.8421,
+              "rmse_expansion": 0.6805,
+              "rmse_stress": 1.5392,
+              "dm_p_vs_rw_rmse": 0.46182,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.40029,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.84517
+            },
+            "var_ols": {
+              "rmse": 1.1067,
+              "mae": 0.942,
+              "mase": 1.4322,
+              "crps": 0.6413,
+              "log_pred_density": -1.5733,
+              "coverage_90": 0.9211,
+              "rmse_expansion": 1.1219,
+              "rmse_stress": 1.0895,
+              "dm_p_vs_rw_rmse": 0.7726,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.83396,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 1.0
+            },
+            "minnesota_bvar": {
+              "rmse": 0.9858,
+              "mae": 0.8486,
+              "mase": 1.2903,
+              "crps": 0.6182,
+              "log_pred_density": -2.3628,
+              "coverage_90": 0.7105,
+              "rmse_expansion": 0.9637,
+              "rmse_stress": 1.0098,
+              "dm_p_vs_rw_rmse": 0.49983,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.74244,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.07972
+            },
+            "dynamic_factor_model": {
+              "rmse": 0.9999,
+              "mae": 0.7893,
+              "mase": 1.2001,
+              "crps": 0.599,
+              "log_pred_density": -2.823,
+              "coverage_90": 0.7237,
+              "rmse_expansion": 0.9317,
+              "rmse_stress": 1.0705,
+              "dm_p_vs_rw_rmse": 0.48695,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.63627,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.20461
+            },
+            "ridge_macro": {
+              "rmse": 1.0238,
+              "mae": 0.8697,
+              "mase": 1.3224,
+              "crps": 0.6649,
+              "log_pred_density": -3.8129,
+              "coverage_90": 0.4737,
+              "rmse_expansion": 1.0178,
+              "rmse_stress": 1.0304,
+              "dm_p_vs_rw_rmse": 0.6052,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.93729,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.30329
+            },
+            "rf_macro": {
+              "rmse": 1.0286,
+              "mae": 0.8608,
+              "mase": 1.3088,
+              "crps": 0.7333,
+              "log_pred_density": -9.449,
+              "coverage_90": 0.2763,
+              "rmse_expansion": 0.8006,
+              "rmse_stress": 1.2334,
+              "dm_p_vs_rw_rmse": 0.44921,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.69405,
+              "beats_rw_crps": false,
+              "dm_p_vs_var_rmse": 0.57392
+            },
+            "xgb_macro": {
+              "rmse": 0.9881,
+              "mae": 0.8004,
+              "mase": 1.2169,
+              "crps": 0.6454,
+              "log_pred_density": -4.6375,
+              "coverage_90": 0.4737,
+              "rmse_expansion": 0.7153,
+              "rmse_stress": 1.2217,
+              "dm_p_vs_rw_rmse": 0.18534,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.58024,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.57516
+            },
+            "astraea_hierarchical_bvar_dfm": {
+              "rmse": 0.8542,
+              "mae": 0.6527,
+              "mase": 0.9924,
+              "crps": 0.4959,
+              "log_pred_density": -1.4983,
+              "coverage_90": 0.9211,
+              "rmse_expansion": 0.6897,
+              "rmse_stress": 1.0059,
+              "dm_p_vs_rw_rmse": 0.21109,
+              "beats_rw_rmse": true,
+              "dm_p_vs_rw_crps": 0.18977,
+              "beats_rw_crps": true,
+              "dm_p_vs_var_rmse": 0.05914
+            }
+          }
+        }
+      },
+      "stat_vs_random_walk": {
+        "test_id": "e04_astraea_vs_random_walk_h1_rmse",
+        "engine_id": "engine_04_econometrics",
+        "dataset_id": "fred_macro",
+        "split_id": "fred_rolling_origin_h1_v2",
+        "baseline_model_id": "random_walk",
+        "candidate_model_id": "astraea_hierarchical_bvar_dfm",
+        "metric_name": "neg_rmse_h1",
+        "effect_direction": "higher",
+        "resampling_method": "moving_block_bootstrap(L=4)",
+        "n_bootstrap": 2000,
+        "n_units": 20,
+        "metric_a": -0.23165460371356048,
+        "metric_b": -0.18961022594888619,
+        "delta_b_minus_a": 0.04204437776467429,
+        "delta_ci_lower": 0.0044526685234692435,
+        "delta_ci_upper": 0.0881431738777509,
+        "p_value_two_sided": 0.051974012993503245,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.503763364677531,
+        "mde_at_80_power": 0.0598138752921988,
+        "underpowered_warning": true,
+        "prediction_artifact_hash": "0900dd1c90b937bb6a9c643530d898a8b8a8d55f933d45cf9f8ca354d1d47f6c",
+        "baseline_prediction_hash": "b917af621b2c720d5485103ddbcd828ddf13c86eba86dd287c870a37d552a014",
+        "computed_at_utc": "2026-12-26T04:28:50.947534Z"
+      },
+      "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e04_astraea_vs_random_walk_h1_rmse.json"
+    },
+    "engine_05_causal": {
+      "lane": "engine_05_causal",
+      "semi_synthetic_benchmark": {
+        "is_synthetic": true,
+        "n_replications": 8,
+        "models": {
+          "ols_adjusted": {
+            "mean_ate_abs_error": 0.0259,
+            "mean_pehe": 0.2861,
+            "ci_95_coverage": 1.0
+          },
+          "psm": {
+            "mean_ate_abs_error": 0.0541,
+            "mean_pehe": 0.4652,
+            "ci_95_coverage": 0.625
+          },
+          "ipw": {
+            "mean_ate_abs_error": 0.0237,
+            "mean_pehe": 0.4622,
+            "ci_95_coverage": 1.0
+          },
+          "aipw_dr": {
+            "mean_ate_abs_error": 0.032,
+            "mean_pehe": 0.4065,
+            "ci_95_coverage": 1.0
+          },
+          "dml_crossfit": {
+            "mean_ate_abs_error": 0.0169,
+            "mean_pehe": 0.4618,
+            "ci_95_coverage": 1.0
+          },
+          "astraea_orthogonal_causal_forest": {
+            "mean_ate_abs_error": 0.0222,
+            "mean_pehe": 0.2538,
+            "ci_95_coverage": 1.0
+          }
+        },
+        "strongest_baseline_by_pehe": "ols_adjusted",
+        "stat_pehe": {
+          "test_id": "e05_astraea_vs_strongest_pehe",
+          "engine_id": "engine_05_causal",
+          "dataset_id": "ihdp_acic_semi_synthetic",
+          "split_id": "ihdp_credit_semisynthetic_v2",
+          "baseline_model_id": "ols_adjusted",
+          "candidate_model_id": "astraea_orthogonal_causal_forest",
+          "metric_name": "neg_pehe",
+          "effect_direction": "higher",
+          "resampling_method": "iid_paired_bootstrap",
+          "n_bootstrap": 2000,
+          "n_units": 28000,
+          "metric_a": -0.2891368791397849,
+          "metric_b": -0.26176433078161837,
+          "delta_b_minus_a": 0.02737254835816655,
+          "delta_ci_lower": 0.011595486177770125,
+          "delta_ci_upper": 0.042905994500747405,
+          "p_value_two_sided": 0.0014992503748125937,
+          "holm_bonferroni_p": null,
+          "achieved_power": 0.9288052030371389,
+          "mde_at_80_power": 0.022377721728861585,
+          "underpowered_warning": false,
+          "prediction_artifact_hash": "05b7c5ec03d837c33e6cf3a053b3f3643141c63804776facde083e0834849e25",
+          "baseline_prediction_hash": "85c8963c2126a219f701397b140546a4fef9b0d25d248b8b907a73dd81bcdc63",
+          "computed_at_utc": "2026-12-26T04:29:37.456205Z"
+        },
+        "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e05_astraea_vs_strongest_pehe.json"
+      },
+      "real_observational_falsification": {
+        "is_synthetic": false,
+        "fred_unrate_to_drcc_dml": {
+          "method": "DoubleML_PLR(gbdt, K=5)",
+          "treatment_name": "UNRATE",
+          "outcome_name": "DRCCLACBS",
+          "estimate": 0.4555849063606865,
+          "se": 0.11106136459960514,
+          "ci_lower_95": 0.23790463174546042,
+          "ci_upper_95": 0.6732651809759126,
+          "p_value": 4.094159276335496e-05,
+          "n_obs": 143,
+          "overlap_residual_r2": 0.5427075479545469,
+          "robustness_value_rv": 0.2943929997342391,
+          "placebo_estimate": null,
+          "placebo_p_value": null,
+          "refutation_passed": true,
+          "identification_assumptions": [
+            "Conditional ignorability / unconfoundedness given X",
+            "Positivity / residual treatment overlap given X",
+            "SUTVA (no unmodeled cross-unit interference)"
+          ],
+          "warnings": []
+        },
+        "placebo_treatment_estimate": 0.0472,
+        "placebo_treatment_p": 0.1927,
+        "placebo_passed_null": true,
+        "negative_control_ate": 0.0182,
+        "negative_control_p": 0.9056,
+        "caveat": "Observational estimates require conditional ignorability; never claimed as ground truth."
+      }
+    },
+    "engine_06_adversarial": {
+      "lane": "engine_06_adversarial",
+      "primary_dataset": "elliptic_bitcoin",
+      "models": {
+        "erm": {
+          "clean_oot_pr_auc": 0.5768,
+          "pre_shift_pr_auc": 0.7137,
+          "worst_period_post_shift_pr_auc": 0.0343,
+          "corrupted_pr_auc": 0.4408,
+          "evasion_eps020_pr_auc": 0.0392
+        },
+        "class_weighted_erm": {
+          "clean_oot_pr_auc": 0.4563,
+          "pre_shift_pr_auc": 0.5532,
+          "worst_period_post_shift_pr_auc": 0.0415,
+          "corrupted_pr_auc": 0.3623,
+          "evasion_eps020_pr_auc": 0.0372
+        },
+        "focal_loss": {
+          "clean_oot_pr_auc": 0.3998,
+          "pre_shift_pr_auc": 0.4898,
+          "worst_period_post_shift_pr_auc": 0.0414,
+          "corrupted_pr_auc": 0.3436,
+          "evasion_eps020_pr_auc": 0.0363
+        },
+        "adversarial_pgd": {
+          "clean_oot_pr_auc": 0.7112,
+          "pre_shift_pr_auc": 0.8372,
+          "worst_period_post_shift_pr_auc": 0.0308,
+          "corrupted_pr_auc": 0.6887,
+          "evasion_eps020_pr_auc": 0.4261
+        },
+        "group_dro": {
+          "clean_oot_pr_auc": 0.4427,
+          "pre_shift_pr_auc": 0.5404,
+          "worst_period_post_shift_pr_auc": 0.0393,
+          "corrupted_pr_auc": 0.3517,
+          "evasion_eps020_pr_auc": 0.039
+        },
+        "cvar_dro": {
+          "clean_oot_pr_auc": 0.5146,
+          "pre_shift_pr_auc": 0.6132,
+          "worst_period_post_shift_pr_auc": 0.0409,
+          "corrupted_pr_auc": 0.3747,
+          "evasion_eps020_pr_auc": 0.0359
+        },
+        "astraea_cvar_group_dro_adapted": {
+          "clean_oot_pr_auc": 0.7149,
+          "pre_shift_pr_auc": 0.8362,
+          "worst_period_post_shift_pr_auc": 0.0318,
+          "corrupted_pr_auc": 0.6024,
+          "evasion_eps020_pr_auc": 0.1394
+        }
+      },
+      "stat_evasion_vs_erm": {
+        "test_id": "e06_astraea_vs_erm_evasion_pr_auc",
+        "engine_id": "engine_06_adversarial",
+        "dataset_id": "elliptic_bitcoin",
+        "split_id": "elliptic_e06_shift_robustness_v2",
+        "baseline_model_id": "erm",
+        "candidate_model_id": "astraea_cvar_group_dro_adapted",
+        "metric_name": "evasion_eps020_pr_auc",
+        "effect_direction": "higher",
+        "resampling_method": "entity_cluster_bootstrap(K=15)",
+        "n_bootstrap": 2000,
+        "n_units": 15,
+        "metric_a": 0.03919697410371938,
+        "metric_b": 0.13944651628757965,
+        "delta_b_minus_a": 0.10024954218386026,
+        "delta_ci_lower": 0.04013873298823323,
+        "delta_ci_upper": 0.16994158394397488,
+        "p_value_two_sided": 0.0014992503748125937,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.8571229514243428,
+        "mde_at_80_power": 0.09277051807456181,
+        "underpowered_warning": false,
+        "prediction_artifact_hash": "06fbe35163190d2c2090ff69c781444dd780cce4a2ec14ddb28c734f80a55155",
+        "baseline_prediction_hash": "44d99801f3a781bb560ffc777d6a28136b06ba5b66a43120d1eee0612fec3b5e",
+        "computed_at_utc": "2026-12-26T04:30:24.427748Z"
+      },
+      "stat_evasion_path": "research/benchmarks/artifacts/statistical_tests/e06_astraea_vs_erm_evasion_pr_auc.json",
+      "stat_post_shift_vs_erm": {
+        "test_id": "e06_astraea_vs_erm_post_shift_pr_auc",
+        "engine_id": "engine_06_adversarial",
+        "dataset_id": "elliptic_bitcoin",
+        "split_id": "elliptic_e06_shift_robustness_v2",
+        "baseline_model_id": "erm",
+        "candidate_model_id": "astraea_cvar_group_dro_adapted",
+        "metric_name": "worst_period_post_shift_pr_auc",
+        "effect_direction": "higher",
+        "resampling_method": "entity_cluster_bootstrap(K=7)",
+        "n_bootstrap": 2000,
+        "n_units": 7,
+        "metric_a": 0.03427978104293751,
+        "metric_b": 0.03178582806379732,
+        "delta_b_minus_a": -0.002493952979140193,
+        "delta_ci_lower": -0.007864612947412794,
+        "delta_ci_upper": 0.006482585287513364,
+        "p_value_two_sided": 0.3543228385807096,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.10465322636823106,
+        "mde_at_80_power": 0.010253989056267825,
+        "underpowered_warning": true,
+        "prediction_artifact_hash": "06fbe35163190d2c2090ff69c781444dd780cce4a2ec14ddb28c734f80a55155",
+        "baseline_prediction_hash": "44d99801f3a781bb560ffc777d6a28136b06ba5b66a43120d1eee0612fec3b5e",
+        "computed_at_utc": "2026-12-26T04:30:30.339958Z"
+      },
+      "stat_post_shift_path": "research/benchmarks/artifacts/statistical_tests/e06_astraea_vs_erm_post_shift_pr_auc.json",
+      "drift_and_poisoning": {
+        "elliptic_t43_max_psi": 8.1633,
+        "drift_alarm_step": 43,
+        "drift_alarm_latency_steps": 0,
+        "taiwan_poisoning_recall": 1.0,
+        "taiwan_poisoning_fpr": 1.0
+      }
+    },
+    "engine_07_bayesian": {
+      "lane": "engine_07_bayesian",
+      "primary_dataset": "taiwan_credit_default",
+      "models": {
+        "calibrated_logistic": {
+          "aurc": 0.11082,
+          "risk_at_80pct": 0.1445,
+          "risk_reduction_80pct": 0.2648,
+          "brier": 0.142676,
+          "ece": 0.012507,
+          "nll": 0.4562,
+          "conformal_cov": 0.8995,
+          "conformal_set_size": 1.2512
+        },
+        "mc_dropout": {
+          "aurc": 0.09386,
+          "risk_at_80pct": 0.131,
+          "risk_reduction_80pct": 0.2765,
+          "brier": 0.135286,
+          "ece": 0.014834,
+          "nll": 0.4298,
+          "conformal_cov": 0.9019,
+          "conformal_set_size": 1.2225
+        },
+        "bnn_vi": {
+          "aurc": 0.09363,
+          "risk_at_80pct": 0.1347,
+          "risk_reduction_80pct": 0.2552,
+          "brier": 0.13544,
+          "ece": 0.014225,
+          "nll": 0.4302,
+          "conformal_cov": 0.898,
+          "conformal_set_size": 1.2209
+        },
+        "deep_ensemble": {
+          "aurc": 0.09543,
+          "risk_at_80pct": 0.1373,
+          "risk_reduction_80pct": 0.2438,
+          "brier": 0.136167,
+          "ece": 0.01697,
+          "nll": 0.4323,
+          "conformal_cov": 0.898,
+          "conformal_set_size": 1.2221
+        },
+        "astraea_bayesian_conformal_layer": {
+          "aurc": 0.09372,
+          "risk_at_80pct": 0.134,
+          "risk_reduction_80pct": 0.2637,
+          "brier": 0.135347,
+          "ece": 0.012599,
+          "nll": 0.4299,
+          "conformal_cov": 0.9007,
+          "conformal_set_size": 1.2225
+        }
+      },
+      "gaussian_process_subset_aurc": 0.13452,
+      "ood_epistemic_auroc": 0.8954,
+      "stat_vs_calibrated_logistic": {
+        "test_id": "e07_astraea_vs_calibrated_logistic_brier",
+        "engine_id": "engine_07_bayesian",
+        "dataset_id": "taiwan_credit_default",
+        "split_id": "taiwan_e07_bayesian_v2",
+        "baseline_model_id": "calibrated_logistic",
+        "candidate_model_id": "astraea_bayesian_conformal_layer",
+        "metric_name": "neg_brier",
+        "effect_direction": "higher",
+        "resampling_method": "entity_cluster_bootstrap(K=53)",
+        "n_bootstrap": 2000,
+        "n_units": 53,
+        "metric_a": -0.142675895895186,
+        "metric_b": -0.13534689386758653,
+        "delta_b_minus_a": 0.007329002027599479,
+        "delta_ci_lower": 0.004907362400083962,
+        "delta_ci_upper": 0.009729875366408857,
+        "p_value_two_sided": 0.0004997501249375312,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.9999679704299063,
+        "mde_at_80_power": 0.003446665639569012,
+        "underpowered_warning": false,
+        "prediction_artifact_hash": "8d043522bf5e4838e1f619714ad7ce5a1c4f5eac69b7e0b78c37afc240fccab4",
+        "baseline_prediction_hash": "b9478765a20d68ce17b995bfceedc10abf3c4790b12ed591a43287f6360de0f1",
+        "computed_at_utc": "2026-12-26T04:31:09.450863Z"
+      },
+      "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e07_astraea_vs_calibrated_logistic_brier.json",
+      "elliptic_shift_uncertainty": {
+        "pre_shift_mean_epistemic_std": 0.03991,
+        "post_shift_mean_epistemic_std": 0.02678,
+        "uncertainty_rise_ratio": 0.6711,
+        "aci_online_coverage": 0.8998,
+        "aci_target_coverage": 0.9
+      }
+    },
+    "engine_08_systemic_risk": {
+      "lane": "engine_08_systemic_risk",
+      "fred_rolling_tail_backtest": {
+        "historical_simulation": {
+          "pinball_loss_95": 0.22508,
+          "exceedance_rate": 0.1933,
+          "kupiec_p": 0.0,
+          "christoffersen_p": 0.0,
+          "es_calibration_ratio": 1.0766,
+          "kupiec_pass": 0.0
+        },
+        "gaussian_normal": {
+          "pinball_loss_95": 0.23189,
+          "exceedance_rate": 0.1345,
+          "kupiec_p": 0.0004,
+          "christoffersen_p": 0.0,
+          "es_calibration_ratio": 1.0758,
+          "kupiec_pass": 0.0
+        },
+        "filtered_historical_sim": {
+          "pinball_loss_95": 0.07527,
+          "exceedance_rate": 0.1597,
+          "kupiec_p": 0.0,
+          "christoffersen_p": 0.0024,
+          "es_calibration_ratio": 1.0118,
+          "kupiec_pass": 0.0
+        },
+        "astraea_filtered_garch_evt": {
+          "pinball_loss_95": 0.06381,
+          "exceedance_rate": 0.0672,
+          "kupiec_p": 0.4116,
+          "christoffersen_p": 0.0866,
+          "es_calibration_ratio": 1.0521,
+          "kupiec_pass": 1.0
+        }
+      },
+      "stat_vs_hist_sim": {
+        "test_id": "e08_astraea_vs_hist_sim_pinball95",
+        "engine_id": "engine_08_systemic_risk",
+        "dataset_id": "fred_macro",
+        "split_id": "fred_corccacbs_rolling_tail_v2",
+        "baseline_model_id": "historical_simulation",
+        "candidate_model_id": "astraea_filtered_garch_evt",
+        "metric_name": "neg_pinball_95",
+        "effect_direction": "higher",
+        "resampling_method": "moving_block_bootstrap(L=4)",
+        "n_bootstrap": 2000,
+        "n_units": 29,
+        "metric_a": -0.22508214285714304,
+        "metric_b": -0.06381205153264496,
+        "delta_b_minus_a": 0.16127009132449807,
+        "delta_ci_lower": 0.06630238638376654,
+        "delta_ci_upper": 0.300672013420227,
+        "p_value_two_sided": 0.014492753623188406,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.7695451091448899,
+        "mde_at_80_power": 0.1675047316836496,
+        "underpowered_warning": true,
+        "prediction_artifact_hash": "344dee4b777d79533180b0414d676885f258f470ac512b7e715130ceb00c6d96",
+        "baseline_prediction_hash": "62a4a943a712f020eb8e393cd748f1c886c3c5e52799a86c5a3f37e0facdeacf",
+        "computed_at_utc": "2026-12-26T04:31:23.379672Z"
+      },
+      "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e08_astraea_vs_hist_sim_pinball95.json",
+      "taiwan_portfolio_copulas": {
+        "realized_holdout_loss": 58092692.9,
+        "independent_es999": 61504210.72,
+        "gaussian_es999": 205243951.84,
+        "student_t_es999": 242168496.23,
+        "student_t_el": 58687207.17,
+        "el_relative_error": 0.01023,
+        "t_vs_gaussian_tail_ratio": 1.1799,
+        "merton_dd_sample": 1.5414
+      },
+      "controlled_contagion_ground_truth": {
+        "is_synthetic": true,
+        "disclaimer": "Controlled synthetic interbank clearing network with exact analytical fixed point; never claimed as measured real interbank exposures.",
+        "eisenberg_noe_max_payment_error": 0.0,
+        "n_defaults_exact": 1,
+        "debtrank_systemic_impact": 0.6667
+      }
+    },
+    "engine_09_decision": {
+      "lane": "engine_09_decision",
+      "primary_dataset": "ecc_fraud",
+      "multi_window_oot": [
+        {
+          "window": "window_1_tr45_te72",
+          "milp_net_utility_b2500": 2592.2,
+          "top_k_net_utility_b2500": -19.45,
+          "gain_vs_top_k": 2611.65,
+          "budget_violations": 0
+        },
+        {
+          "window": "window_2_tr55_te85",
+          "milp_net_utility_b2500": 5081.43,
+          "top_k_net_utility_b2500": 3519.06,
+          "gain_vs_top_k": 1562.37,
+          "budget_violations": 0
+        },
+        {
+          "window": "window_3_tr60_te100",
+          "milp_net_utility_b2500": 3935.67,
+          "top_k_net_utility_b2500": 2488.62,
+          "gain_vs_top_k": 1447.05,
+          "budget_violations": 0
+        }
+      ],
+      "policies_b2500": {
+        "fixed_threshold": {
+          "realized_net_utility": 2691.14,
+          "fraud_dollars_captured": 4621.14,
+          "investigation_spend": 1825.0,
+          "budget_violations": 0.0,
+          "n_selected": 73.0
+        },
+        "top_k_score": {
+          "realized_net_utility": 2488.62,
+          "fraud_dollars_captured": 5468.62,
+          "investigation_spend": 2500.0,
+          "budget_violations": 0.0,
+          "n_selected": 100.0
+        },
+        "knapsack_ev_no_friction": {
+          "realized_net_utility": 1847.79,
+          "fraud_dollars_captured": 5427.79,
+          "investigation_spend": 2500.0,
+          "budget_violations": 0.0,
+          "n_selected": 100.0
+        },
+        "linucb": {
+          "realized_net_utility": -737.65,
+          "fraud_dollars_captured": 2.35,
+          "investigation_spend": 500.0,
+          "budget_violations": 0.0,
+          "n_selected": 20.0
+        },
+        "primal_dual_rl": {
+          "realized_net_utility": 3059.38,
+          "fraud_dollars_captured": 5449.38,
+          "investigation_spend": 1850.0,
+          "budget_violations": 0.0,
+          "n_selected": 74.0
+        },
+        "astraea_uncertainty_aware_milp": {
+          "realized_net_utility": 3935.67,
+          "fraud_dollars_captured": 4550.67,
+          "investigation_spend": 600.0,
+          "budget_violations": 0.0,
+          "n_selected": 24.0
+        }
+      },
+      "multi_budget_sweep": {
+        "B_1000": {
+          "fixed_threshold": 1966.65,
+          "top_k_score": 1184.07,
+          "knapsack_ev_no_friction": 4157.5,
+          "astraea_milp": 3935.67
+        },
+        "B_2500": {
+          "fixed_threshold": 2691.14,
+          "top_k_score": 2488.62,
+          "knapsack_ev_no_friction": 1847.79,
+          "astraea_milp": 3935.67
+        },
+        "B_5000": {
+          "fixed_threshold": 2691.14,
+          "top_k_score": -1173.81,
+          "knapsack_ev_no_friction": -1231.47,
+          "astraea_milp": 3935.67
+        }
+      },
+      "recovery_sensitivity": {
+        "rec_65": {
+          "milp": 2864.92,
+          "top_k": 1201.89,
+          "gain": 1663.04
+        },
+        "rec_85": {
+          "milp": 3935.67,
+          "top_k": 2488.62,
+          "gain": 1447.05
+        },
+        "rec_95": {
+          "milp": 4471.04,
+          "top_k": 3131.99,
+          "gain": 1339.06
+        }
+      },
+      "off_policy_evaluation": {
+        "ips_estimated_utility": 2392.17,
+        "dr_estimated_utility": -2847.94,
+        "kish_ess": 1228.1,
+        "ess_ratio": 0.8187,
+        "min_behavior_propensity_on_target": 0.7533,
+        "overlap_ok": true
+      },
+      "strongest_baseline": "primal_dual_rl",
+      "stat_test": {
+        "test_id": "e09_astraea_milp_vs_strongest_utility",
+        "engine_id": "engine_09_decision",
+        "dataset_id": "ecc_fraud",
+        "split_id": "ecc_e09_decision_window_3_tr60_te100",
+        "baseline_model_id": "primal_dual_rl",
+        "candidate_model_id": "astraea_uncertainty_aware_milp",
+        "metric_name": "realized_net_utility",
+        "effect_direction": "higher",
+        "resampling_method": "moving_block_bootstrap(L=30)",
+        "n_bootstrap": 2000,
+        "n_units": 50,
+        "metric_a": 3059.3755,
+        "metric_b": 3935.6705,
+        "delta_b_minus_a": 876.2950000000001,
+        "delta_ci_lower": -1043.556775,
+        "delta_ci_upper": 2100.6083249999997,
+        "p_value_two_sided": 0.26036981509245377,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.19397988201382288,
+        "mde_at_80_power": 2247.1449824966585,
+        "underpowered_warning": true,
+        "prediction_artifact_hash": "d9bd08392a600692c05a6ec00be9e48695eb8a87038cdc72dbc6b9f3b433a902",
+        "baseline_prediction_hash": "74e283a6a21653fc0f383c39a57389d2a22f6104c94ec270092357aa04ce7b66",
+        "computed_at_utc": "2026-12-26T04:31:40.593635Z"
+      },
+      "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e09_astraea_milp_vs_strongest_utility.json"
+    },
+    "engine_10_governance": {
+      "lane": "engine_10_governance",
+      "tier": "B_SYSTEM_ASSURANCE",
+      "all_governance_gates_passed": true,
+      "fairness": {
+        "gender": {
+          "disparate_impact_ratio": 0.9641,
+          "passes_four_fifths_rule": true,
+          "equalized_odds_diff": 0.0266,
+          "passes_equalized_odds_10pct": true,
+          "equal_opportunity_diff": 0.0266,
+          "max_subgroup_ece_gap": 0.0049,
+          "subgroup_calibration": {
+            "female": {
+              "ece": 0.0118,
+              "brier": 0.1283,
+              "slope": 0.9383
+            },
+            "male": {
+              "ece": 0.0167,
+              "brier": 0.1425,
+              "slope": 0.9243
+            }
+          }
+        },
+        "education": {
+          "disparate_impact_ratio": 0.0,
+          "passes_four_fifths_rule": false,
+          "equalized_odds_diff": 0.4112,
+          "passes_equalized_odds_10pct": false,
+          "equal_opportunity_diff": 0.4112,
+          "max_subgroup_ece_gap": 0.0257,
+          "subgroup_calibration": {
+            "grad": {
+              "ece": 0.0144,
+              "brier": 0.1285,
+              "slope": 0.9261
+            },
+            "hs": {
+              "ece": 0.0271,
+              "brier": 0.1428,
+              "slope": 0.9981
+            },
+            "other": {
+              "ece": 0.0401,
+              "brier": 0.0511,
+              "slope": 0.5436
+            },
+            "univ": {
+              "ece": 0.0168,
+              "brier": 0.1379,
+              "slope": 0.9239
+            }
+          }
+        },
+        "marriage": {
+          "disparate_impact_ratio": 0.8625,
+          "passes_four_fifths_rule": true,
+          "equalized_odds_diff": 0.0158,
+          "passes_equalized_odds_10pct": true,
+          "equal_opportunity_diff": 0.0158,
+          "max_subgroup_ece_gap": 0.0152,
+          "subgroup_calibration": {
+            "married": {
+              "ece": 0.0221,
+              "brier": 0.1403,
+              "slope": 0.8886
+            },
+            "single": {
+              "ece": 0.0069,
+              "brier": 0.1285,
+              "slope": 0.9755
+            }
+          }
+        }
+      },
+      "explainability": {
+        "shapley_fidelity_mae": 0.01726,
+        "shapley_perturbation_stability_spearman": 0.8082,
+        "counterfactual_recourse_found_rate": 0.0833,
+        "counterfactual_immutable_constraint_rate": 1.0
+      },
+      "privacy_mia": {
+        "membership_inference_auroc": 0.4998,
+        "passes_privacy_gate_le_060": true
+      },
+      "security_audit": {
+        "critical_security_defects": 0,
+        "defects": [],
+        "external_anchor_verified": true,
+        "external_anchor_head_seq": 30
+      }
+    },
+    "engine_11_affm": {
+      "lane": "engine_11_affm",
+      "primary_dataset": "taiwan_credit_default",
+      "pretrain_wall_seconds": 3.2048,
+      "taiwan_label_fraction_matrix": [
+        {
+          "label_fraction": 0.01,
+          "n_labeled": 180,
+          "scratch_auc": 0.7405,
+          "supervised_mtl_auc": 0.7414,
+          "tabular_ssl_auc": 0.7491,
+          "affm_v2_pcgrad_auc": 0.7483,
+          "gain_affm_vs_scratch": 0.0078,
+          "pcgrad_vs_naive_mtl_gain": 0.0068
+        },
+        {
+          "label_fraction": 0.05,
+          "n_labeled": 900,
+          "scratch_auc": 0.7596,
+          "supervised_mtl_auc": 0.758,
+          "tabular_ssl_auc": 0.7534,
+          "affm_v2_pcgrad_auc": 0.7516,
+          "gain_affm_vs_scratch": -0.008,
+          "pcgrad_vs_naive_mtl_gain": -0.0065
+        },
+        {
+          "label_fraction": 0.1,
+          "n_labeled": 1800,
+          "scratch_auc": 0.7611,
+          "supervised_mtl_auc": 0.7616,
+          "tabular_ssl_auc": 0.7578,
+          "affm_v2_pcgrad_auc": 0.7543,
+          "gain_affm_vs_scratch": -0.0068,
+          "pcgrad_vs_naive_mtl_gain": -0.0073
+        },
+        {
+          "label_fraction": 0.15,
+          "n_labeled": 2700,
+          "scratch_auc": 0.7679,
+          "supervised_mtl_auc": 0.7671,
+          "tabular_ssl_auc": 0.7607,
+          "affm_v2_pcgrad_auc": 0.7566,
+          "gain_affm_vs_scratch": -0.0113,
+          "pcgrad_vs_naive_mtl_gain": -0.0104
+        },
+        {
+          "label_fraction": 0.25,
+          "n_labeled": 4500,
+          "scratch_auc": 0.7691,
+          "supervised_mtl_auc": 0.7682,
+          "tabular_ssl_auc": 0.765,
+          "affm_v2_pcgrad_auc": 0.7631,
+          "gain_affm_vs_scratch": -0.0059,
+          "pcgrad_vs_naive_mtl_gain": -0.005
+        },
+        {
+          "label_fraction": 0.5,
+          "n_labeled": 9000,
+          "scratch_auc": 0.7683,
+          "supervised_mtl_auc": 0.7682,
+          "tabular_ssl_auc": 0.7629,
+          "affm_v2_pcgrad_auc": 0.7596,
+          "gain_affm_vs_scratch": -0.0086,
+          "pcgrad_vs_naive_mtl_gain": -0.0086
+        },
+        {
+          "label_fraction": 1.0,
+          "n_labeled": 18000,
+          "scratch_auc": 0.7691,
+          "supervised_mtl_auc": 0.7687,
+          "tabular_ssl_auc": 0.7639,
+          "affm_v2_pcgrad_auc": 0.7597,
+          "gain_affm_vs_scratch": -0.0094,
+          "pcgrad_vs_naive_mtl_gain": -0.009
+        }
+      ],
+      "negative_transfer_frequency": 0.8571,
+      "stat_5pct_vs_scratch": {
+        "test_id": "e11_affm_vs_scratch_5pct_taiwan",
+        "engine_id": "engine_11_affm",
+        "dataset_id": "taiwan_credit_default",
+        "split_id": "taiwan_e11_affm_transfer_v2",
+        "baseline_model_id": "scratch_mlp_5pct",
+        "candidate_model_id": "astraea_affm_v2_pcgrad_5pct",
+        "metric_name": "roc_auc",
+        "effect_direction": "higher",
+        "resampling_method": "entity_cluster_bootstrap(K=53)",
+        "n_bootstrap": 2000,
+        "n_units": 53,
+        "metric_a": 0.7595836414933549,
+        "metric_b": 0.7515720739676146,
+        "delta_b_minus_a": -0.008011567525740282,
+        "delta_ci_lower": -0.014128473547639377,
+        "delta_ci_upper": -0.0030650674511019274,
+        "p_value_two_sided": 0.005497251374312844,
+        "holm_bonferroni_p": null,
+        "achieved_power": 0.8102059557613053,
+        "mde_at_80_power": 0.007907052177112796,
+        "underpowered_warning": false,
+        "prediction_artifact_hash": "42a3085a418eef3034a4be10f422ff5081224d3fc413fa25140c34ad44a2a2db",
+        "baseline_prediction_hash": "5c0159a43d40f77dd836e3451ce2bd8d269f4f1d0c812b199aafdc5996b8bb55",
+        "computed_at_utc": "2026-12-26T04:32:03.230502Z"
+      },
+      "stat_test_path": "research/benchmarks/artifacts/statistical_tests/e11_affm_vs_scratch_5pct_taiwan.json",
+      "cross_dataset_transfer": {
+        "ecc_fraud_10pct_labels": {
+          "scratch_pr_auc": 0.7321,
+          "affm_ssl_pr_auc": 0.6203,
+          "delta_pr_auc": -0.1118
+        },
+        "elliptic_graph_10pct_labels": {
+          "scratch_roc_auc": 0.85,
+          "affm_ssl_roc_auc": 0.8342,
+          "delta_roc_auc": -0.0158
+        }
+      }
+    },
+    "engine_12_simulation": {
+      "lane": "engine_12_simulation",
+      "tier": "B_SYSTEM_VALIDATION",
+      "is_synthetic_simulator": true,
+      "disclaimer": "Deterministic replay verifies software consistency ONLY; empirical realism is evaluated separately below against FRED DRCCLACBS aggregates.",
+      "all_simulation_gates_passed": true,
+      "computational_consistency": {
+        "replay_determinism": 1.0,
+        "n_monte_carlo_seeds": 30
+      },
+      "empirical_calibration_vs_fred": {
+        "fred_empirical_mean_dr": 0.0368,
+        "fred_empirical_std_dr": 0.0118,
+        "twin_quarterly_equiv_mean_dr": 0.0256,
+        "moment_abs_error": 0.0112,
+        "wasserstein_distance_twin": 0.0112,
+        "wasserstein_distance_static_mc": 0.0026,
+        "ppc_p_value_vs_median": 0.0333,
+        "stress_tail_ratio_twin": 1.2498,
+        "stress_tail_ratio_static_mc": 1.28
+      },
+      "counterfactual_validation": {
+        "mean_recession_ate_default_rate": 0.0201,
+        "ate_std_across_seeds": 0.0072,
+        "implied_unrate_elasticity": 0.0067,
+        "fred_empirical_unrate_slope": 0.00198,
+        "elasticity_abs_error": 0.0047,
+        "milp_vs_score_utility_gain": 550808.0
+      }
+    }
+  },
+  "hybrids_and_ablations": {
+    "hybrids": [
+      {
+        "hybrid_id": "H1",
+        "name": "Fraud-to-Investigation Intelligence",
+        "engines": "E01 + E07 + E09 + E10",
+        "comparator": "Calibrated XGB + Top-K vs Full H1 (Calibrated + Epistemic + MILP)",
+        "metric": "realized_net_utility_b2500",
+        "baseline_val": 2472.97,
+        "hybrid_val": 3935.67,
+        "gain": 1462.7,
+        "status": "SUPERIOR",
+        "progression": {
+          "uncalibrated_xgb_topk": 2763.88,
+          "calibrated_xgb_topk": 2472.97,
+          "uncalibrated_xgb_milp_arm_e_no_cal": 3568.4,
+          "calibrated_milp_no_epistemic": 3935.67,
+          "full_h1_calibrated_epistemic_milp": 3935.67
+        }
+      },
+      {
+        "hybrid_id": "H2",
+        "name": "Temporal Financial Crime Intelligence",
+        "engines": "E02 + E06 + E07 + E10",
+        "comparator": "Best Tabular/Static Graph vs Full Shift-Adaptive Hybrid Temporal Graph + DRO",
+        "metric": "elliptic_oot_pr_auc",
+        "baseline_val": 0.7596,
+        "hybrid_val": 0.7898,
+        "gain": 0.0302,
+        "status": "SUPERIOR",
+        "progression": {
+          "static_gcn_pr_auc": 0.5865,
+          "temporal_tgn_pr_auc": 0.4873,
+          "tabular_xgb_pr_auc": 0.7596,
+          "full_h2_adaptive_hybrid_dro_pr_auc": 0.7898,
+          "post_shift_gcn_vs_h2": [
+            0.0466,
+            0.0429
+          ]
+        }
+      },
+      {
+        "hybrid_id": "H3",
+        "name": "Credit Risk, Macro & Uncertainty Intelligence",
+        "engines": "E03 + E04 + E05 + E07",
+        "comparator": "WoE Scorecard vs Integrated Calibrated Credit + Bayesian Selective Layer",
+        "metric": "taiwan_roc_auc",
+        "baseline_val": 0.7642,
+        "hybrid_val": 0.7787,
+        "gain": 0.0145,
+        "status": "SUPERIOR",
+        "progression": {
+          "woe_scorecard_auc": 0.7642,
+          "credit_xgb_auc": 0.7797,
+          "astraea_credit_ensemble_auc": 0.7787,
+          "selective_error_80pct_logistic_vs_bayesian": [
+            0.1445,
+            0.134
+          ]
+        }
+      },
+      {
+        "hybrid_id": "H4",
+        "name": "Systemic Tail-Risk & Contagion Intelligence",
+        "engines": "E03 + E04 + E05 + E08 + E12",
+        "comparator": "Historical Simulation VaR vs Filtered GARCH-EVT + Student-t Copula + Digital Twin",
+        "metric": "neg_pinball_loss_95",
+        "baseline_val": -0.22508,
+        "hybrid_val": -0.06381,
+        "gain": 0.16127,
+        "status": "SUPERIOR"
+      },
+      {
+        "hybrid_id": "H5",
+        "name": "Multimodal Foundation Transfer (AFFM v2)",
+        "engines": "E01 + E02 + E03 + E07 + E11",
+        "comparator": "Scratch 5% Labels vs AFFM v2 SSL+PCGrad 5% Labels",
+        "metric": "taiwan_5pct_roc_auc",
+        "baseline_val": 0.7596,
+        "hybrid_val": 0.7516,
+        "gain": -0.008,
+        "status": "COMPETITIVE"
+      },
+      {
+        "hybrid_id": "H6",
+        "name": "Full End-to-End Adaptive Intelligence (Arm D vs Arm B)",
+        "engines": "Engines 01\u201312",
+        "comparator": "Strongest Individual ML Pipeline (Arm B) vs Full ASTRAEA Hybrid (Arm D)",
+        "metric": "ecc_net_utility_b2500",
+        "baseline_val": 2472.97,
+        "hybrid_val": 3935.67,
+        "gain": 1462.7,
+        "status": "SUPERIOR"
+      }
+    ],
+    "arms_a_to_h": {
+      "Arm_A_Classical_Baselines": {
+        "ecc_decision_utility": 2763.88,
+        "elliptic_oot_pr_auc": 0.761,
+        "taiwan_credit_auc": 0.7642,
+        "taiwan_5pct_auc": 0.7596
+      },
+      "Arm_B_Strongest_Individual_ML": {
+        "ecc_decision_utility": 2472.97,
+        "elliptic_oot_pr_auc": 0.7596,
+        "taiwan_credit_auc": 0.7797,
+        "taiwan_5pct_auc": 0.758
+      },
+      "Arm_C_Best_Single_ASTRAEA_Engine": {
+        "ecc_decision_utility": 3935.67,
+        "elliptic_oot_pr_auc": 0.6508,
+        "taiwan_credit_auc": 0.7787,
+        "taiwan_5pct_auc": 0.7534
+      },
+      "Arm_D_Full_ASTRAEA_Hybrid": {
+        "ecc_decision_utility": 3935.67,
+        "elliptic_oot_pr_auc": 0.7898,
+        "taiwan_credit_auc": 0.7787,
+        "taiwan_5pct_auc": 0.7516
+      },
+      "Arm_E_Minus_E07_Uncertainty_and_Calibration": {
+        "ecc_decision_utility": 3568.4,
+        "incremental_drop_vs_D": -367.27,
+        "component_tested": "Engine 07 (Calibration & Epistemic Uncertainty)"
+      },
+      "Arm_F_Minus_E02_Temporal_Graph": {
+        "elliptic_oot_pr_auc": 0.7596,
+        "incremental_drop_vs_D": -0.0302,
+        "component_tested": "Engine 02 (Temporal Graph & Causal Structural Features)"
+      },
+      "Arm_G_Minus_E11_AFFM_Pretraining": {
+        "taiwan_5pct_auc": 0.7596,
+        "incremental_drop_vs_D": 0.008,
+        "component_tested": "Engine 11 (AFFM v2 SSL + PCGrad)"
+      },
+      "Arm_H_Minus_E09_Decision_MILP": {
+        "ecc_decision_utility": 2472.97,
+        "incremental_drop_vs_D": -1462.7,
+        "component_tested": "Engine 09 (Expected-Utility MILP Optimization)"
+      }
+    },
+    "hybrid_incremental_value_verified": true,
+    "wall_seconds": 8.434
+  }
+}

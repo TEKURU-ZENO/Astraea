@@ -1,0 +1,95 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {
+    "brier": 0.135286,
+    "calibration_intercept": 0.0029,
+    "calibration_slope": 0.9562,
+    "ece": 0.014834,
+    "mce": 0.079856
+  },
+  "confirmatory_eligible": true,
+  "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+  "dataset_id": "taiwan_credit_default",
+  "engine_id": "engine_07_bayesian",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e07_taiwan_bayesian_v2",
+  "fairness": {},
+  "is_synthetic": false,
+  "leakage_passed": true,
+  "model_config_hash": "984b9a65ec028b79c08cee22efc414d1f0369c59400aeac965dac3454c732cdd",
+  "model_family": "uncertainty_baseline",
+  "model_id": "mc_dropout",
+  "notes": "ASBP-2 Lane E07 Bayesian/Conformal/Selective evaluation (mc_dropout).",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e07_taiwan_bayesian_v2__mc_dropout__s42",
+    "has_uncertainty": true,
+    "n_samples": 7500,
+    "path": "research/benchmarks/artifacts/predictions/e07_taiwan_bayesian_v2__mc_dropout__s42.npz",
+    "sha256": "57fff6da4a581122caa51fba415b4deceb6d26c665c873452ef2cd3e4ecf09f1"
+  },
+  "primary_metric_ci_95": [
+    -0.14324302571562103,
+    -0.12900022498198185
+  ],
+  "primary_metric_name": "neg_brier",
+  "primary_metric_value": -0.13528580629361153,
+  "protocol_type": "borrower_disjoint_holdout",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:31:08.034255Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:31:07.982172Z",
+    "config_hash": "ec65848f931030f4f97a86be30c5407ba0f40806ea9cab9f9449c6405bcc7a1e",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 0.0,
+    "infer_wall_seconds": 0.0,
+    "peak_memory_mb": 0.0,
+    "train_wall_seconds": 0.0
+  },
+  "run_id": "asbp2_43d986845063",
+  "secondary_metrics": {
+    "conformal_avg_set_size": 1.2225333333333332,
+    "conformal_coverage_90": 0.9018666666666667,
+    "full_coverage_risk": 0.18106666666666665,
+    "nll": 0.429838139089678,
+    "ood_epistemic_auroc": 0.895384,
+    "risk_reduction_at_80pct": 0.2765095729013254,
+    "roc_auc": 0.7767764328564533,
+    "selective_aurc": 0.09386058636793257,
+    "selective_risk_at_80pct": 0.131
+  },
+  "split_artifact_hash": "5dd10ca060f6c7ce2c8924822a97841cc20ea5866aaa0d956f3daf66f2efdfd5",
+  "split_id": "taiwan_e07_bayesian_v2",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}

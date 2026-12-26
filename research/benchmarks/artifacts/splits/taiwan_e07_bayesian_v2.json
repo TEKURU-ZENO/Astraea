@@ -1,0 +1,15 @@
+{
+  "dataset_id": "taiwan_credit_default",
+  "description": "Borrower-disjoint Taiwan Credit 30k split for Bayesian uncertainty, conformal & selective risk.",
+  "embargo_delta": 0.0,
+  "entity_disjoint_rationale": "Unique borrowers per split.",
+  "entity_disjoint_required": true,
+  "leakage_passed": true,
+  "metadata": {},
+  "n_test": 7500,
+  "n_train": 18000,
+  "n_val": 4500,
+  "protocol_type": "borrower_disjoint_holdout",
+  "split_hash": "5dd10ca060f6c7ce2c8924822a97841cc20ea5866aaa0d956f3daf66f2efdfd5",
+  "split_id": "taiwan_e07_bayesian_v2"
+}

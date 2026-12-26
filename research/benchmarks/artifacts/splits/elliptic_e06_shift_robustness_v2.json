@@ -1,0 +1,15 @@
+{
+  "dataset_id": "elliptic_bitcoin",
+  "description": "Elliptic t=1..34 train vs t=35..49 OOT (pre-shift 35-42, post-shift 43-49) robustness benchmark.",
+  "embargo_delta": 0.0,
+  "entity_disjoint_rationale": "Disjoint transaction timesteps.",
+  "entity_disjoint_required": true,
+  "leakage_passed": true,
+  "metadata": {},
+  "n_test": 16670,
+  "n_train": 29894,
+  "n_val": 2989,
+  "protocol_type": "chronological_oot_shift_t43_49",
+  "split_hash": "44b78b2edbf82ba42af2ce994cb80b3763930bf9390b0b8d29a7ef7f4460e6ca",
+  "split_id": "elliptic_e06_shift_robustness_v2"
+}

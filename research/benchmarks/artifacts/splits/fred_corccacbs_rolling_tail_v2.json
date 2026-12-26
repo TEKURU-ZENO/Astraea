@@ -1,0 +1,15 @@
+{
+  "dataset_id": "fred_macro",
+  "description": "119-quarter rolling OOS VaR/ES backtest on real FRED commercial-bank charge-off rate CORCCACBS.",
+  "embargo_delta": 0.0,
+  "entity_disjoint_rationale": "National commercial banking aggregate time series.",
+  "entity_disjoint_required": false,
+  "leakage_passed": true,
+  "metadata": {},
+  "n_test": 119,
+  "n_train": 24,
+  "n_val": 12,
+  "protocol_type": "rolling_oos_tail_backtest_w24",
+  "split_hash": "586a8adbc83f68a2af42b5a7f5845f2a3c9c6b29a5dedc5f54206d796cdd8141",
+  "split_id": "fred_corccacbs_rolling_tail_v2"
+}

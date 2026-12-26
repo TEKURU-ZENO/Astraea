@@ -1,0 +1,15 @@
+{
+  "dataset_id": "ecc_fraud",
+  "description": "ULB ECC Fraud OOT decision optimization funnel (1,500 chronologically ordered alerts).",
+  "embargo_delta": 1800.0,
+  "entity_disjoint_rationale": "ULB ECC has no account IDs.",
+  "entity_disjoint_required": false,
+  "leakage_passed": true,
+  "metadata": {},
+  "n_test": 1500,
+  "n_train": 170884,
+  "n_val": 39755,
+  "protocol_type": "chronological_oot_embargo_1800s",
+  "split_hash": "2d974eacf2f58c2912234201b1a86cd5dd03b87c85371ab7edaa8af157bc5fbd",
+  "split_id": "ecc_e09_decision_window_3_tr60_te100"
+}

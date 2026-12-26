@@ -1,0 +1,18 @@
+{
+  "dataset_id": "elliptic_bitcoin",
+  "description": "Strict causal forward-temporal node-inductive Elliptic split (train t<=30, cal t=31..34, OOT test t=35..49; t=43..49 post-shift).",
+  "embargo_delta": 0.0,
+  "entity_disjoint_rationale": "Every Elliptic timestep forms disjoint transaction subgraphs; strict node-inductive generalization.",
+  "entity_disjoint_required": true,
+  "leakage_passed": true,
+  "metadata": {
+    "n_post_shift_t43_49": 6687,
+    "n_pre_shift_t35_42": 9983
+  },
+  "n_test": 16670,
+  "n_train": 26905,
+  "n_val": 2989,
+  "protocol_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+  "split_hash": "6767e4291547680984fb4aecff6657f9b597bfb5b100b5b4cd70470718ccea6f",
+  "split_id": "elliptic_strict_oot_t1_30_val31_34_test35_49"
+}

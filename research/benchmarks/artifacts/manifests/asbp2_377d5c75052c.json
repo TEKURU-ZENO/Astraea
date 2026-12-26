@@ -1,0 +1,83 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {},
+  "confirmatory_eligible": true,
+  "dataset_content_hash": null,
+  "dataset_id": "ihdp_acic_semi_synthetic",
+  "engine_id": "engine_05_causal",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e05_ihdp_credit_pehe_v2",
+  "fairness": {},
+  "is_synthetic": true,
+  "leakage_passed": true,
+  "model_config_hash": "f595620c7577ef81a07bfe2bf55d3eaade22a856602957cac1e497a8ce884d08",
+  "model_family": "causal_baseline",
+  "model_id": "psm",
+  "notes": "Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True).",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e05_ihdp_credit_pehe_v2__psm__s42",
+    "has_uncertainty": false,
+    "n_samples": 28000,
+    "path": "research/benchmarks/artifacts/predictions/e05_ihdp_credit_pehe_v2__psm__s42.npz",
+    "sha256": "407ab6e80df27d1683728fed7b5e407f33147919f33f5e4e3bd5ea5055c77db9"
+  },
+  "primary_metric_ci_95": [
+    -0.46917781480190407,
+    -0.4616527462631914
+  ],
+  "primary_metric_name": "neg_pehe",
+  "primary_metric_value": -0.46520710408742283,
+  "protocol_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:29:35.179572Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:29:35.089208Z",
+    "config_hash": "8256a374fdf01b9a68511cffb4e67686919b84b2c27a1d57fa8cddbd2e840942",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": null,
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 0.0,
+    "infer_wall_seconds": 0.0,
+    "peak_memory_mb": 0.0,
+    "train_wall_seconds": 0.0
+  },
+  "run_id": "asbp2_377d5c75052c",
+  "secondary_metrics": {
+    "ci_95_coverage": 0.625,
+    "mean_ate_abs_error": 0.0541,
+    "mean_pehe": 0.4652
+  },
+  "split_artifact_hash": "72ba03eea6d8549c1598402eaeb42b0d5961086f5f8dc0db2dc7fac47dc92cd7",
+  "split_id": "ihdp_credit_semisynthetic_v2",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}

@@ -1,25 +1,25 @@
 {
   "programme": "ASTRAEA",
   "version": "0.1.0",
-  "exported_at_utc": "2026-12-25T18:28:24.840693+00:00",
-  "total_runs": 17,
-  "real_dataset_runs": 13,
-  "synthetic_dataset_runs": 4,
+  "exported_at_utc": "2026-12-26T04:32:43.275271+00:00",
+  "total_runs": 89,
+  "real_dataset_runs": 79,
+  "synthetic_dataset_runs": 10,
   "all_leakage_checks_passed": true,
   "audit_events_count": 30,
   "audit_chain_intact": true,
   "runs_by_engine": {
-    "engine_01_fraud": 2,
-    "engine_02_crime_network": 3,
-    "engine_03_credit_risk": 1,
-    "engine_04_econometrics": 1,
-    "engine_05_causal": 1,
-    "engine_06_adversarial": 1,
-    "engine_07_bayesian": 1,
-    "engine_08_systemic_risk": 1,
-    "engine_09_decision": 2,
+    "engine_01_fraud": 12,
+    "engine_02_crime_network": 16,
+    "engine_03_credit_risk": 9,
+    "engine_04_econometrics": 12,
+    "engine_05_causal": 7,
+    "engine_06_adversarial": 8,
+    "engine_07_bayesian": 6,
+    "engine_08_systemic_risk": 5,
+    "engine_09_decision": 8,
     "engine_10_governance": 1,
-    "engine_11_affm": 1,
+    "engine_11_affm": 3,
     "engine_12_simulation": 2
   },
   "runs": [
@@ -46,6 +46,11 @@
       },
       "p_value_vs_baseline": 1.0,
       "leakage_check_passed": true,
+      "git_commit": "3eee17ce0017f15a0068ff468ee06989baf15e74",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot",
         "embargo_delta": 3600.0,
@@ -81,6 +86,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "3eee17ce0017f15a0068ff468ee06989baf15e74",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot_inductive_nodes",
         "embargo_delta": 0.0,
@@ -119,6 +129,11 @@
       },
       "p_value_vs_baseline": 0.7574750830564784,
       "leakage_check_passed": true,
+      "git_commit": "3eee17ce0017f15a0068ff468ee06989baf15e74",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot",
         "embargo_delta": 1800.0,
@@ -157,6 +172,11 @@
       },
       "p_value_vs_baseline": 0.840531561461794,
       "leakage_check_passed": true,
+      "git_commit": "3eee17ce0017f15a0068ff468ee06989baf15e74",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot_timesteps_1_34_vs_35_49",
         "embargo_delta": 0.0,
@@ -195,6 +215,11 @@
       },
       "p_value_vs_baseline": 0.2724252491694352,
       "leakage_check_passed": true,
+      "git_commit": "3eee17ce0017f15a0068ff468ee06989baf15e74",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot_timesteps_1_34_vs_35_49",
         "embargo_delta": 0.0,
@@ -230,6 +255,11 @@
       },
       "p_value_vs_baseline": 2.4499949402567722e-08,
       "leakage_check_passed": true,
+      "git_commit": "e7fa9d8ac7dafc8ce11296d04bddf10c97fb83f8",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot_quarterly",
         "embargo_delta": 0.0,
@@ -266,6 +296,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "e7fa9d8ac7dafc8ce11296d04bddf10c97fb83f8",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "cross_fitted_5fold_dml_plus_scm_ground_truth",
         "embargo_delta": 0.0,
@@ -306,6 +341,11 @@
       },
       "p_value_vs_baseline": 0.0033222591362126247,
       "leakage_check_passed": true,
+      "git_commit": "e7fa9d8ac7dafc8ce11296d04bddf10c97fb83f8",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "entity_disjoint_borrower_holdout",
         "embargo_delta": 0.0,
@@ -344,6 +384,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "e7fa9d8ac7dafc8ce11296d04bddf10c97fb83f8",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "entity_disjoint_plus_chronological_aci",
         "embargo_delta": 0.0,
@@ -383,6 +428,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "e7fa9d8ac7dafc8ce11296d04bddf10c97fb83f8",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot_timesteps_1_34_vs_35_49",
         "embargo_delta": 0.0,
@@ -421,6 +471,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "b5f4a08e506ef55826c5b87f22fcfbf8b1c79175",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "entity_disjoint_plus_chronological_oot",
         "embargo_delta": 0.0,
@@ -460,6 +515,11 @@
       },
       "p_value_vs_baseline": 0.3606,
       "leakage_check_passed": true,
+      "git_commit": "b5f4a08e506ef55826c5b87f22fcfbf8b1c79175",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "entity_disjoint_portfolio_plus_rolling_oos_fred_backtest",
         "embargo_delta": 0.0,
@@ -499,6 +559,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "2f2272e17a523db902e4f0feb7ef46557ac9ccae",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot",
         "embargo_delta": 1800.0,
@@ -536,6 +601,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "2f2272e17a523db902e4f0feb7ef46557ac9ccae",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "seed_paired_counterfactual_twin",
         "embargo_delta": 0.0,
@@ -570,6 +640,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "2f2272e17a523db902e4f0feb7ef46557ac9ccae",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "chronological_oot",
         "embargo_delta": 1800.0,
@@ -607,6 +682,11 @@
       },
       "p_value_vs_baseline": null,
       "leakage_check_passed": true,
+      "git_commit": "2f2272e17a523db902e4f0feb7ef46557ac9ccae",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "seed_paired_counterfactual_twin",
         "embargo_delta": 0.0,
@@ -641,6 +721,11 @@
       },
       "p_value_vs_baseline": 0.00664,
       "leakage_check_passed": true,
+      "git_commit": "2f2272e17a523db902e4f0feb7ef46557ac9ccae",
+      "git_tree_sha": null,
+      "git_dirty": true,
+      "lockfile_hash": null,
+      "dataset_content_hash": null,
       "split_protocol": {
         "split_type": "entity_disjoint_plus_chronological_oot",
         "embargo_delta": 1800.0,
@@ -658,6 +743,3260 @@
         "shapley_efficiency_gap": 0.00672
       },
       "notes": "Phase 11 Flagship Model A/B/C/D ablation + Holm-Bonferroni + XAI + Fairness audit."
+    },
+    {
+      "run_id": "asbp2_75a5e0d3ebf9",
+      "recorded_at_utc": "2026-12-26T04:22:04.329841+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "logistic_l2",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.733689032722764,
+        "ci_95": [
+          0.6342664718606604,
+          0.832765764454232
+        ]
+      },
+      "calibration": {
+        "ece": 0.0002671170291037166,
+        "brier": 0.0004614244054967797
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 5320.1,
+        "pr_auc": 0.733689032722764,
+        "precision_at_100": 0.65,
+        "realized_net_utility_b2500": 4035.1,
+        "recall_at_100": 0.7303370786516854,
+        "recall_at_50": 0.550561797752809,
+        "recall_at_500": 0.8539325842696629,
+        "roc_auc": 0.969110233116348
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_843094c3ddbb",
+      "recorded_at_utc": "2026-12-26T04:22:06.449782+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "random_forest",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.7825725193865385,
+        "ci_95": [
+          0.6941790093735601,
+          0.8677015898112228
+        ]
+      },
+      "calibration": {
+        "ece": 0.00020911237317908284,
+        "brier": 0.0004239210595739402
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 5367.75,
+        "pr_auc": 0.7825725193865385,
+        "precision_at_100": 0.7,
+        "realized_net_utility_b2500": 4592.75,
+        "recall_at_100": 0.7865168539325843,
+        "recall_at_50": 0.5617977528089888,
+        "recall_at_500": 0.8651685393258427,
+        "roc_auc": 0.954490647531122
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_2f7ef9d3f9d5",
+      "recorded_at_utc": "2026-12-26T04:22:07.941324+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "hist_gbdt",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.500157519294419,
+        "ci_95": [
+          0.3902050389973124,
+          0.6285816133358278
+        ]
+      },
+      "calibration": {
+        "ece": 0.00024645811911078413,
+        "brier": 0.0006980869898990951
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 4117.49,
+        "pr_auc": 0.500157519294419,
+        "precision_at_100": 0.61,
+        "realized_net_utility_b2500": 3397.49,
+        "recall_at_100": 0.6853932584269663,
+        "recall_at_50": 0.4606741573033708,
+        "recall_at_500": 0.6966292134831461,
+        "roc_auc": 0.8722047167367701
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_fd847c337667",
+      "recorded_at_utc": "2026-12-26T04:22:10.020279+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "extra_trees",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.7456950022538387,
+        "ci_95": [
+          0.6384624403499737,
+          0.8413454299914165
+        ]
+      },
+      "calibration": {
+        "ece": 0.00011568701545612196,
+        "brier": 0.0004425316781929694
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 5772.72,
+        "pr_auc": 0.7456950022538387,
+        "precision_at_100": 0.7,
+        "realized_net_utility_b2500": 5077.72,
+        "recall_at_100": 0.7865168539325843,
+        "recall_at_50": 0.5280898876404494,
+        "recall_at_500": 0.8426966292134831,
+        "roc_auc": 0.9734424903995542
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_dce9e11a67ea",
+      "recorded_at_utc": "2026-12-26T04:22:11.842128+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "xgboost_calibrated",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.7402693486394514,
+        "ci_95": [
+          0.6408997501160769,
+          0.8321708137835017
+        ]
+      },
+      "calibration": {
+        "ece": 8.585476754290132e-05,
+        "brier": 0.0004312190424746491
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 5397.5,
+        "pr_auc": 0.7402693486394514,
+        "precision_at_100": 0.66,
+        "realized_net_utility_b2500": 4637.5,
+        "recall_at_100": 0.7415730337078652,
+        "recall_at_50": 0.5393258426966292,
+        "recall_at_500": 0.8314606741573034,
+        "roc_auc": 0.9826222493575107
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_a1fbfb10eaca",
+      "recorded_at_utc": "2026-12-26T04:22:13.946640+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "isolation_forest",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.029933968405187306,
+        "ci_95": [
+          0.018654174289831675,
+          0.04547044695873743
+        ]
+      },
+      "calibration": {
+        "ece": 0.000492398357381481,
+        "brier": 0.0012826238361636764
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 0.0,
+        "pr_auc": 0.029933968405187306,
+        "precision_at_100": 0.0,
+        "realized_net_utility_b2500": -3800.0,
+        "recall_at_100": 0.0,
+        "recall_at_50": 0.0,
+        "recall_at_500": 0.3146067415730337,
+        "roc_auc": 0.9170286705062404
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_852b7b818007",
+      "recorded_at_utc": "2026-12-26T04:22:15.548946+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "one_class_sgd",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.0014477112800704909,
+        "ci_95": [
+          0.001059046578346842,
+          0.001880165065739224
+        ]
+      },
+      "calibration": {
+        "ece": 0.00043154680497422323,
+        "brier": 0.00130278379639748
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 0.0,
+        "pr_auc": 0.0014477112800704909,
+        "precision_at_100": 0.0,
+        "realized_net_utility_b2500": 0.0,
+        "recall_at_100": 0.0,
+        "recall_at_50": 0.0,
+        "recall_at_500": 0.0,
+        "roc_auc": 0.5419303412665581
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_2ac9f4d81dfe",
+      "recorded_at_utc": "2026-12-26T04:22:17.411935+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "vae_anomaly",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.03401490292111178,
+        "ci_95": [
+          0.02126300474388465,
+          0.048765443632745646
+        ]
+      },
+      "calibration": {
+        "ece": 0.0005267659364244654,
+        "brier": 0.0012750839628770454
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 0.0,
+        "pr_auc": 0.03401490292111178,
+        "precision_at_100": 0.05,
+        "realized_net_utility_b2500": -4000.0,
+        "recall_at_100": 0.056179775280898875,
+        "recall_at_50": 0.02247191011235955,
+        "recall_at_500": 0.3707865168539326,
+        "roc_auc": 0.8797194531385639
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_e18690bf393b",
+      "recorded_at_utc": "2026-12-26T04:22:19.252779+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "tcn",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.0019617386301890795,
+        "ci_95": [
+          0.0014699988687009334,
+          0.0025314665395900007
+        ]
+      },
+      "calibration": {
+        "ece": 0.00023891647208425693,
+        "brier": 0.0013020886691678603
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 0.0,
+        "pr_auc": 0.0019617386301890795,
+        "precision_at_100": 0.0,
+        "realized_net_utility_b2500": 0.0,
+        "recall_at_100": 0.0,
+        "recall_at_50": 0.0,
+        "recall_at_500": 0.0,
+        "roc_auc": 0.6588221463745838
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_e51f4d642cfb",
+      "recorded_at_utc": "2026-12-26T04:22:33.843768+00:00",
+      "engine_id": "engine_01_fraud",
+      "model_name": "astraea_calibrated_fraud_ensemble",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_fraud_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "pr_auc",
+        "value": 0.8054581266068654,
+        "ci_95": [
+          0.70838676591094,
+          0.8887706372685248
+        ]
+      },
+      "calibration": {
+        "ece": 0.0001228705931205077,
+        "brier": 0.0004111526959359965
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "fraud_dollars_captured_b2500": 5295.15,
+        "pr_auc": 0.8054581266068654,
+        "precision_at_100": 0.7,
+        "realized_net_utility_b2500": 4570.15,
+        "recall_at_100": 0.7865168539325843,
+        "recall_at_50": 0.5617977528089888,
+        "recall_at_500": 0.8651685393258427,
+        "roc_auc": 0.9822420402161025
+      },
+      "notes": "ASBP-2 Lane E01 real ULB ECC OOT (window_3_tr60_te100, n_pos=89)."
+    },
+    {
+      "run_id": "asbp2_f05c29f6e683",
+      "recorded_at_utc": "2026-12-26T04:25:00.856059+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "logistic_l2",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.21697987297925608,
+        "ci_95": [
+          0.10539126885485452,
+          0.3525290720066879
+        ]
+      },
+      "calibration": {
+        "ece": 0.1341662024645876,
+        "brier": 0.10816414302910689
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.7691257974111414,
+        "illicit_f1": 0.3183803096466852,
+        "macro_f1": 0.5985230641583719,
+        "node_pr_auc_oot": 0.21697987297925608,
+        "node_roc_auc_oot": 0.8498848479280003,
+        "post_shift_retention": 0.12529959445530128,
+        "pr_auc_post_shift_t43_49": 0.042595127979032685,
+        "pr_auc_pre_shift_t35_42": 0.33994625572573456,
+        "precision_at_500": 0.386,
+        "recall_at_500": 0.17820867959372114
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (logistic_l2)."
+    },
+    {
+      "run_id": "asbp2_db0f1c622985",
+      "recorded_at_utc": "2026-12-26T04:25:02.861679+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "random_forest",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.7610283845247834,
+        "ci_95": [
+          0.5501165011785112,
+          0.8725226195224476
+        ]
+      },
+      "calibration": {
+        "ece": 0.026323468525170177,
+        "brier": 0.027023048139694365
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.8584918855065492,
+        "illicit_f1": 0.7690058479532164,
+        "macro_f1": 0.8769281349201009,
+        "node_pr_auc_oot": 0.7610283845247834,
+        "node_roc_auc_oot": 0.9082459214864105,
+        "post_shift_retention": 0.03919483310916614,
+        "pr_auc_post_shift_t43_49": 0.03508427524344118,
+        "pr_auc_pre_shift_t35_42": 0.8951250065467518,
+        "precision_at_500": 0.998,
+        "recall_at_500": 0.46075715604801476
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (random_forest)."
+    },
+    {
+      "run_id": "asbp2_62fa36babe85",
+      "recorded_at_utc": "2026-12-26T04:25:04.595013+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "hist_gbdt",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.7689341315089817,
+        "ci_95": [
+          0.5668394163628895,
+          0.8765560422215546
+        ]
+      },
+      "calibration": {
+        "ece": 0.032934629172143653,
+        "brier": 0.029039546107883864
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.8562212478957504,
+        "illicit_f1": 0.7523900573613767,
+        "macro_f1": 0.8679064982147385,
+        "node_pr_auc_oot": 0.7689341315089817,
+        "node_roc_auc_oot": 0.889787408961975,
+        "post_shift_retention": 0.030430599744647204,
+        "pr_auc_post_shift_t43_49": 0.02737471497199652,
+        "pr_auc_pre_shift_t35_42": 0.8995785558518865,
+        "precision_at_500": 1.0,
+        "recall_at_500": 0.4616805170821791
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (hist_gbdt)."
+    },
+    {
+      "run_id": "asbp2_c0b563f9f434",
+      "recorded_at_utc": "2026-12-26T04:25:06.199082+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "xgboost_tabular",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.759619570642634,
+        "ci_95": [
+          0.5485028311854572,
+          0.8707949218407853
+        ]
+      },
+      "calibration": {
+        "ece": 0.024255012368094485,
+        "brier": 0.02638460332439651
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.8576200921749728,
+        "illicit_f1": 0.7732415150024594,
+        "macro_f1": 0.8792581868301338,
+        "node_pr_auc_oot": 0.759619570642634,
+        "node_roc_auc_oot": 0.8813074690352386,
+        "post_shift_retention": 0.03168588502966886,
+        "pr_auc_post_shift_t43_49": 0.02832406415531582,
+        "pr_auc_pre_shift_t35_42": 0.8939016261908032,
+        "precision_at_500": 0.994,
+        "recall_at_500": 0.45891043397968606
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (xgboost_tabular)."
+    },
+    {
+      "run_id": "asbp2_4ef0b09e7ed8",
+      "recorded_at_utc": "2026-12-26T04:25:08.066148+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "gcn",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.5864771355055463,
+        "ci_95": [
+          0.3549792467132771,
+          0.7163686543412638
+        ]
+      },
+      "calibration": {
+        "ece": 0.027675595542370257,
+        "brier": 0.04072682227218137
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.800272660154741,
+        "illicit_f1": 0.5606728073688426,
+        "macro_f1": 0.7625527898984732,
+        "node_pr_auc_oot": 0.5864771355055463,
+        "node_roc_auc_oot": 0.9056606053734317,
+        "post_shift_retention": 0.06496495493677036,
+        "pr_auc_post_shift_t43_49": 0.04656186391048635,
+        "pr_auc_pre_shift_t35_42": 0.7167227924009871,
+        "precision_at_500": 0.842,
+        "recall_at_500": 0.38873499538319484
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (gcn)."
+    },
+    {
+      "run_id": "asbp2_0a76a3c1f9ff",
+      "recorded_at_utc": "2026-12-26T04:25:09.925505+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "gat",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.5231019766453349,
+        "ci_95": [
+          0.29305926254033643,
+          0.6631726477482487
+        ]
+      },
+      "calibration": {
+        "ece": 0.04568582468796164,
+        "brier": 0.051754744849299865
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.791804064530182,
+        "illicit_f1": 0.5070626584570808,
+        "macro_f1": 0.7312774948977905,
+        "node_pr_auc_oot": 0.5231019766453349,
+        "node_roc_auc_oot": 0.8892059468312995,
+        "post_shift_retention": 0.07019671968602194,
+        "pr_auc_post_shift_t43_49": 0.04632855371419896,
+        "pr_auc_pre_shift_t35_42": 0.6599817473155263,
+        "precision_at_500": 0.792,
+        "recall_at_500": 0.3656509695290859
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (gat)."
+    },
+    {
+      "run_id": "asbp2_4fd28943b3c5",
+      "recorded_at_utc": "2026-12-26T04:25:11.806838+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "evolvegcn_h",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.6053523658896788,
+        "ci_95": [
+          0.39613261587231574,
+          0.7327416766819537
+        ]
+      },
+      "calibration": {
+        "ece": 0.04087309420442094,
+        "brier": 0.04300021126003921
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.7866788687521107,
+        "illicit_f1": 0.5449369662464416,
+        "macro_f1": 0.7543505465279032,
+        "node_pr_auc_oot": 0.6053523658896788,
+        "node_roc_auc_oot": 0.8792304250511574,
+        "post_shift_retention": 0.05901814373627571,
+        "pr_auc_post_shift_t43_49": 0.042654827568711105,
+        "pr_auc_pre_shift_t35_42": 0.7227409211532548,
+        "precision_at_500": 0.9,
+        "recall_at_500": 0.4155124653739612
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (evolvegcn_h)."
+    },
+    {
+      "run_id": "asbp2_85b69b57a7e4",
+      "recorded_at_utc": "2026-12-26T04:25:13.851019+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "evolvegcn_o",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.5766969418322855,
+        "ci_95": [
+          0.35483565173771425,
+          0.7171595986867377
+        ]
+      },
+      "calibration": {
+        "ece": 0.04531424266224705,
+        "brier": 0.0497738406797219
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.7666101761885644,
+        "illicit_f1": 0.5356371490280778,
+        "macro_f1": 0.750493836399615,
+        "node_pr_auc_oot": 0.5766969418322855,
+        "node_roc_auc_oot": 0.8654901944057958,
+        "post_shift_retention": 0.05716089778055639,
+        "pr_auc_post_shift_t43_49": 0.039114309473732616,
+        "pr_auc_pre_shift_t35_42": 0.6842843795752552,
+        "precision_at_500": 0.866,
+        "recall_at_500": 0.39981532779316714
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (evolvegcn_o)."
+    },
+    {
+      "run_id": "asbp2_15509bac8e42",
+      "recorded_at_utc": "2026-12-26T04:25:15.657711+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "tgat",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.6168640263567091,
+        "ci_95": [
+          0.39135245192811163,
+          0.7380130285707901
+        ]
+      },
+      "calibration": {
+        "ece": 0.019077375861321688,
+        "brier": 0.03635264117543792
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.8100678282639705,
+        "illicit_f1": 0.6182136602451839,
+        "macro_f1": 0.7950676750478882,
+        "node_pr_auc_oot": 0.6168640263567091,
+        "node_roc_auc_oot": 0.9093775082237305,
+        "post_shift_retention": 0.06677708265779685,
+        "pr_auc_post_shift_t43_49": 0.04950968661359682,
+        "pr_auc_pre_shift_t35_42": 0.7414173342569063,
+        "precision_at_500": 0.874,
+        "recall_at_500": 0.40350877192982454
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (tgat)."
+    },
+    {
+      "run_id": "asbp2_1b7973e7fc96",
+      "recorded_at_utc": "2026-12-26T04:25:17.952711+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "graphsage",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.315576141091662,
+        "ci_95": [
+          0.17316583699480464,
+          0.47096417401190255
+        ]
+      },
+      "calibration": {
+        "ece": 0.04823656942133625,
+        "brier": 0.0629717503298929
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.7013459318473423,
+        "illicit_f1": 0.43529411764705883,
+        "macro_f1": 0.69760208612838,
+        "node_pr_auc_oot": 0.315576141091662,
+        "node_roc_auc_oot": 0.8495504723998459,
+        "post_shift_retention": 0.12020657496117365,
+        "pr_auc_post_shift_t43_49": 0.04600977712505453,
+        "pr_auc_pre_shift_t35_42": 0.3827559111464206,
+        "precision_at_500": 0.388,
+        "recall_at_500": 0.1791320406278855
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (graphsage)."
+    },
+    {
+      "run_id": "asbp2_b4f89953cb2c",
+      "recorded_at_utc": "2026-12-26T04:25:20.291279+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "tgn",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.4872743277521144,
+        "ci_95": [
+          0.2630910905792999,
+          0.6744731884940041
+        ]
+      },
+      "calibration": {
+        "ece": 0.04379429596942197,
+        "brier": 0.05415121814559569
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.7657314814930002,
+        "illicit_f1": 0.5320154705629566,
+        "macro_f1": 0.7484505818297,
+        "node_pr_auc_oot": 0.4872743277521144,
+        "node_roc_auc_oot": 0.8946871404367148,
+        "post_shift_retention": 0.09265886749468429,
+        "pr_auc_post_shift_t43_49": 0.05291737472294581,
+        "pr_auc_pre_shift_t35_42": 0.5710988721719658,
+        "precision_at_500": 0.696,
+        "recall_at_500": 0.32132963988919666
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (tgn)."
+    },
+    {
+      "run_id": "asbp2_005881d7b168",
+      "recorded_at_utc": "2026-12-26T04:25:24.711700+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "astraea_tgat_dro_adapted",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.6508089540325407,
+        "ci_95": [
+          0.4075258197991521,
+          0.7699041877747934
+        ]
+      },
+      "calibration": {
+        "ece": 0.018922853411442817,
+        "brier": 0.033613527924174734
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.8235219336899176,
+        "illicit_f1": 0.6535362578334826,
+        "macro_f1": 0.8143267992697278,
+        "node_pr_auc_oot": 0.6508089540325407,
+        "node_roc_auc_oot": 0.9115148873084272,
+        "post_shift_retention": 0.04950208126755304,
+        "pr_auc_post_shift_t43_49": 0.03997466296889712,
+        "pr_auc_pre_shift_t35_42": 0.807534995404308,
+        "precision_at_500": 0.874,
+        "recall_at_500": 0.40350877192982454
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (astraea_tgat_dro_adapted)."
+    },
+    {
+      "run_id": "asbp2_b3cd6c662874",
+      "recorded_at_utc": "2026-12-26T04:25:30.111473+00:00",
+      "engine_id": "engine_02_crime_network",
+      "model_name": "astraea_adaptive_hybrid_dro",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_strict_oot_t1_30_val31_34_test35_49",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "node_pr_auc",
+        "value": 0.7897783829748573,
+        "ci_95": [
+          0.5675058004249162,
+          0.8936909343644177
+        ]
+      },
+      "calibration": {
+        "ece": 0.0213604530844711,
+        "brier": 0.02515662602541097
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "strict_chronological_oot_t1_30_val31_34_test35_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "balanced_accuracy": 0.8606066056064785,
+        "illicit_f1": 0.7467289719626168,
+        "macro_f1": 0.8646785885454109,
+        "node_pr_auc_oot": 0.7897783829748573,
+        "node_roc_auc_oot": 0.9341413201485884,
+        "post_shift_retention": 0.04675528279017402,
+        "pr_auc_post_shift_t43_49": 0.04289439762148941,
+        "pr_auc_pre_shift_t35_42": 0.917423552200266,
+        "precision_at_500": 0.994,
+        "recall_at_500": 0.45891043397968606
+      },
+      "notes": "ASBP-2 Flagship Elliptic comparator (astraea_adaptive_hybrid_dro)."
+    },
+    {
+      "run_id": "asbp2_6d5d74ec40e2",
+      "recorded_at_utc": "2026-12-26T04:26:28.190723+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "logistic_woe_scorecard",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7641923060862839,
+        "ci_95": [
+          0.7464495982996593,
+          0.7777403847913581
+        ]
+      },
+      "calibration": {
+        "ece": 0.010936190383308217,
+        "brier": 0.13693298884497254
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.9025,
+        "gini": 0.5283846121725677,
+        "ks_stat": 0.41158705402438067,
+        "log_loss": 0.43659580436506307,
+        "pr_auc": 0.5087727292528844,
+        "roc_auc": 0.7641923060862839
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_be692fb74bf3",
+      "recorded_at_utc": "2026-12-26T04:26:29.760031+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "probit_credit",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7534143886197615,
+        "ci_95": [
+          0.7386698141509368,
+          0.7647565526927426
+        ]
+      },
+      "calibration": {
+        "ece": 0.012309817647204523,
+        "brier": 0.14217802715529743
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.8303,
+        "gini": 0.506828777239523,
+        "ks_stat": 0.4089989807826405,
+        "log_loss": 0.44877760660333404,
+        "pr_auc": 0.47806743883552827,
+        "roc_auc": 0.7534143886197615
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_cdf4c0de7ae6",
+      "recorded_at_utc": "2026-12-26T04:26:30.992412+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "random_forest",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7715868384388215,
+        "ci_95": [
+          0.7527588508660951,
+          0.7855816924247474
+        ]
+      },
+      "calibration": {
+        "ece": 0.007904293919446727,
+        "brier": 0.1357655478835988
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.9336,
+        "gini": 0.543173676877643,
+        "ks_stat": 0.4045223361814,
+        "log_loss": 0.43515054295658506,
+        "pr_auc": 0.5098941390461896,
+        "roc_auc": 0.7715868384388215
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_93bb57290498",
+      "recorded_at_utc": "2026-12-26T04:26:32.306766+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "hist_gbdt",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7744234629926982,
+        "ci_95": [
+          0.7569194651842,
+          0.7891649522792942
+        ]
+      },
+      "calibration": {
+        "ece": 0.008890092282133125,
+        "brier": 0.13471565973513347
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.9568,
+        "gini": 0.5488469259853963,
+        "ks_stat": 0.41610964137342243,
+        "log_loss": 0.4312132514117179,
+        "pr_auc": 0.5170841447029678,
+        "roc_auc": 0.7744234629926982
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_964a7667a173",
+      "recorded_at_utc": "2026-12-26T04:26:33.532287+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "extra_trees",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7741093987873418,
+        "ci_95": [
+          0.7577668472399003,
+          0.7863239101614645
+        ]
+      },
+      "calibration": {
+        "ece": 0.007581170512542422,
+        "brier": 0.13487765718065156
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.9188,
+        "gini": 0.5482187975746835,
+        "ks_stat": 0.41059420926722784,
+        "log_loss": 0.431345976344468,
+        "pr_auc": 0.519631859383268,
+        "roc_auc": 0.7741093987873418
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_ec89ffe97fc7",
+      "recorded_at_utc": "2026-12-26T04:26:34.694452+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "xgboost_calibrated",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7796730760113867,
+        "ci_95": [
+          0.762515549397203,
+          0.7936557389858737
+        ]
+      },
+      "calibration": {
+        "ece": 0.010734214916652293,
+        "brier": 0.13427101730620208
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.9216,
+        "gini": 0.5593461520227734,
+        "ks_stat": 0.4175376340698859,
+        "log_loss": 0.4282848221698023,
+        "pr_auc": 0.5214838252993108,
+        "roc_auc": 0.7796730760113867
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_64b46bcb80b0",
+      "recorded_at_utc": "2026-12-26T04:26:36.115878+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "nam",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7723077418972011,
+        "ci_95": [
+          0.7553377478340553,
+          0.7851395859383993
+        ]
+      },
+      "calibration": {
+        "ece": 0.011000627839689447,
+        "brier": 0.1358616137260882
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.929,
+        "gini": 0.5446154837944022,
+        "ks_stat": 0.42170680761636575,
+        "log_loss": 0.43271252605752536,
+        "pr_auc": 0.5205596176002765,
+        "roc_auc": 0.7723077418972011
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_65dc147e17ea",
+      "recorded_at_utc": "2026-12-26T04:26:40.149517+00:00",
+      "engine_id": "engine_03_credit_risk",
+      "model_name": "astraea_calibrated_credit_ensemble",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_borrower_disjoint_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.778689597714207,
+        "ci_95": [
+          0.7622602008724849,
+          0.7932000597688722
+        ]
+      },
+      "calibration": {
+        "ece": 0.01390612691596767,
+        "brier": 0.13434061391493615
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "cox_c_index": 0.9574248987998012,
+        "deepsurv_c_index": 0.970492152545984,
+        "fairness_di_gender": 0.9618,
+        "gini": 0.557379195428414,
+        "ks_stat": 0.4222433644910281,
+        "log_loss": 0.43320179599257014,
+        "pr_auc": 0.5209933544487215,
+        "roc_auc": 0.778689597714207
+      },
+      "notes": "ASBP-2 Lane E03 borrower-disjoint credit risk evaluation."
+    },
+    {
+      "run_id": "asbp2_6cc19c19c0a5",
+      "recorded_at_utc": "2026-12-26T04:28:48.325741+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "historical_mean",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -1.4808774429553573,
+        "ci_95": [
+          -1.709793434093136,
+          -1.2511706981358406
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.5904,
+        "crps_h1": 0.936,
+        "crps_h4": 1.0074,
+        "log_pred_density_h1": -2.1899,
+        "mae_h1": 1.3278,
+        "mase_h1": 9.648,
+        "rmse_h1": 1.4809,
+        "rmse_h4": 1.5493
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (historical_mean)."
+    },
+    {
+      "run_id": "asbp2_91a19e74be76",
+      "recorded_at_utc": "2026-12-26T04:28:48.643356+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "random_walk",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.23165460371356048,
+        "ci_95": [
+          -0.3105177958539874,
+          -0.14278552083689877
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.8916,
+        "crps_h1": 0.1208,
+        "crps_h4": 0.408,
+        "log_pred_density_h1": -0.0286,
+        "mae_h1": 0.1524,
+        "mase_h1": 1.1074,
+        "rmse_h1": 0.2317,
+        "rmse_h4": 0.7363
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (random_walk)."
+    },
+    {
+      "run_id": "asbp2_1df2f945ea4d",
+      "recorded_at_utc": "2026-12-26T04:28:48.974014+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "ar_p",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.20208143818011046,
+        "ci_95": [
+          -0.2835385585087275,
+          -0.11114557794553556
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.8795,
+        "crps_h1": 0.1022,
+        "crps_h4": 0.3692,
+        "log_pred_density_h1": 0.1219,
+        "mae_h1": 0.1194,
+        "mase_h1": 0.8674,
+        "rmse_h1": 0.2021,
+        "rmse_h4": 0.7093
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (ar_p)."
+    },
+    {
+      "run_id": "asbp2_0efe97a39bb6",
+      "recorded_at_utc": "2026-12-26T04:28:49.285163+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "arima",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.19216965564703667,
+        "ci_95": [
+          -0.26643313798535506,
+          -0.10903396974978645
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.8916,
+        "crps_h1": 0.0971,
+        "crps_h4": 0.3687,
+        "log_pred_density_h1": 0.1975,
+        "mae_h1": 0.1145,
+        "mase_h1": 0.8321,
+        "rmse_h1": 0.1922,
+        "rmse_h4": 0.6783
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (arima)."
+    },
+    {
+      "run_id": "asbp2_e3d420a8c6ce",
+      "recorded_at_utc": "2026-12-26T04:28:49.490129+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "var_ols",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.3036823279566646,
+        "ci_95": [
+          -0.44457089732403526,
+          -0.1283272947447648
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.9398,
+        "crps_h1": 0.1324,
+        "crps_h4": 0.426,
+        "log_pred_density_h1": -0.3602,
+        "mae_h1": 0.1591,
+        "mase_h1": 1.1561,
+        "rmse_h1": 0.3037,
+        "rmse_h4": 0.9202
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (var_ols)."
+    },
+    {
+      "run_id": "asbp2_7578cc6a5555",
+      "recorded_at_utc": "2026-12-26T04:28:49.760317+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "minnesota_bvar",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.20009914998129985,
+        "ci_95": [
+          -0.29130676031224395,
+          -0.10933229246004035
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.9036,
+        "crps_h1": 0.0976,
+        "crps_h4": 0.3303,
+        "log_pred_density_h1": 0.1564,
+        "mae_h1": 0.1276,
+        "mase_h1": 0.9272,
+        "rmse_h1": 0.2001,
+        "rmse_h4": 0.6206
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (minnesota_bvar)."
+    },
+    {
+      "run_id": "asbp2_18542fe898ed",
+      "recorded_at_utc": "2026-12-26T04:28:49.985696+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "dynamic_factor_model",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.19969791923844935,
+        "ci_95": [
+          -0.28447970912730947,
+          -0.1118287717868982
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.8916,
+        "crps_h1": 0.0999,
+        "crps_h4": 0.342,
+        "log_pred_density_h1": 0.1291,
+        "mae_h1": 0.128,
+        "mase_h1": 0.93,
+        "rmse_h1": 0.1997,
+        "rmse_h4": 0.6072
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (dynamic_factor_model)."
+    },
+    {
+      "run_id": "asbp2_85a5322ae201",
+      "recorded_at_utc": "2026-12-26T04:28:50.177986+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "ridge_macro",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.2064052407356359,
+        "ci_95": [
+          -0.2978949636398874,
+          -0.10719016333430875
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.9157,
+        "crps_h1": 0.0993,
+        "crps_h4": 0.3472,
+        "log_pred_density_h1": 0.0554,
+        "mae_h1": 0.127,
+        "mase_h1": 0.9226,
+        "rmse_h1": 0.2064,
+        "rmse_h4": 0.6398
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (ridge_macro)."
+    },
+    {
+      "run_id": "asbp2_e9e47f71b68f",
+      "recorded_at_utc": "2026-12-26T04:28:50.397662+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "rf_macro",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.211089491975537,
+        "ci_95": [
+          -0.2996510737820512,
+          -0.11189306038459985
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.8193,
+        "crps_h1": 0.1027,
+        "crps_h4": 0.3808,
+        "log_pred_density_h1": -0.3333,
+        "mae_h1": 0.1239,
+        "mase_h1": 0.9001,
+        "rmse_h1": 0.2111,
+        "rmse_h4": 0.6268
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (rf_macro)."
+    },
+    {
+      "run_id": "asbp2_7209f6446cec",
+      "recorded_at_utc": "2026-12-26T04:28:50.631279+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "xgb_macro",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.22237305448466907,
+        "ci_95": [
+          -0.3175261132734571,
+          -0.1195457600433104
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.8193,
+        "crps_h1": 0.1078,
+        "crps_h4": 0.3497,
+        "log_pred_density_h1": -0.7555,
+        "mae_h1": 0.1309,
+        "mase_h1": 0.9513,
+        "rmse_h1": 0.2224,
+        "rmse_h4": 0.6357
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (xgb_macro)."
+    },
+    {
+      "run_id": "asbp2_f79511ba035f",
+      "recorded_at_utc": "2026-12-26T04:28:50.918434+00:00",
+      "engine_id": "engine_04_econometrics",
+      "model_name": "astraea_hierarchical_bvar_dfm",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_rolling_origin_h1_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_rmse_h1",
+        "value": -0.18961022594888619,
+        "ci_95": [
+          -0.27208424264595593,
+          -0.10532719520622073
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_origin_expanding_h1",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "coverage_90_h1": 0.9036,
+        "crps_h1": 0.0942,
+        "crps_h4": 0.2889,
+        "log_pred_density_h1": 0.2492,
+        "mae_h1": 0.1095,
+        "mase_h1": 0.7959,
+        "rmse_h1": 0.1896,
+        "rmse_h4": 0.5301
+      },
+      "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (astraea_hierarchical_bvar_dfm)."
+    },
+    {
+      "run_id": "asbp2_afde37248700",
+      "recorded_at_utc": "2026-12-26T04:29:34.848296+00:00",
+      "engine_id": "engine_05_causal",
+      "model_name": "ols_adjusted",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ihdp_acic_semi_synthetic",
+      "dataset_version": "ihdp_credit_semisynthetic_v2",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "neg_pehe",
+        "value": -0.2891368791397849,
+        "ci_95": [
+          -0.2922545617137928,
+          -0.2857432578958002
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": null,
+      "split_protocol": {
+        "split_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "ci_95_coverage": 1.0,
+        "mean_ate_abs_error": 0.0259,
+        "mean_pehe": 0.2861
+      },
+      "notes": "Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True)."
+    },
+    {
+      "run_id": "asbp2_377d5c75052c",
+      "recorded_at_utc": "2026-12-26T04:29:35.180894+00:00",
+      "engine_id": "engine_05_causal",
+      "model_name": "psm",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ihdp_acic_semi_synthetic",
+      "dataset_version": "ihdp_credit_semisynthetic_v2",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "neg_pehe",
+        "value": -0.46520710408742283,
+        "ci_95": [
+          -0.46917781480190407,
+          -0.4616527462631914
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": null,
+      "split_protocol": {
+        "split_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "ci_95_coverage": 0.625,
+        "mean_ate_abs_error": 0.0541,
+        "mean_pehe": 0.4652
+      },
+      "notes": "Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True)."
+    },
+    {
+      "run_id": "asbp2_15cfb1a95de9",
+      "recorded_at_utc": "2026-12-26T04:29:35.552154+00:00",
+      "engine_id": "engine_05_causal",
+      "model_name": "ipw",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ihdp_acic_semi_synthetic",
+      "dataset_version": "ihdp_credit_semisynthetic_v2",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "neg_pehe",
+        "value": -0.46222274891658044,
+        "ci_95": [
+          -0.465979221926173,
+          -0.45844824749145596
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": null,
+      "split_protocol": {
+        "split_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "ci_95_coverage": 1.0,
+        "mean_ate_abs_error": 0.0237,
+        "mean_pehe": 0.4622
+      },
+      "notes": "Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True)."
+    },
+    {
+      "run_id": "asbp2_72f02432c105",
+      "recorded_at_utc": "2026-12-26T04:29:35.993127+00:00",
+      "engine_id": "engine_05_causal",
+      "model_name": "aipw_dr",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ihdp_acic_semi_synthetic",
+      "dataset_version": "ihdp_credit_semisynthetic_v2",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "neg_pehe",
+        "value": -0.4078605486447067,
+        "ci_95": [
+          -0.4181984433551172,
+          -0.39802854702406026
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": null,
+      "split_protocol": {
+        "split_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "ci_95_coverage": 1.0,
+        "mean_ate_abs_error": 0.032,
+        "mean_pehe": 0.4065
+      },
+      "notes": "Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True)."
+    },
+    {
+      "run_id": "asbp2_e36e10a6c9a5",
+      "recorded_at_utc": "2026-12-26T04:29:36.325449+00:00",
+      "engine_id": "engine_05_causal",
+      "model_name": "dml_crossfit",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ihdp_acic_semi_synthetic",
+      "dataset_version": "ihdp_credit_semisynthetic_v2",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "neg_pehe",
+        "value": -0.4617802292446089,
+        "ci_95": [
+          -0.46562948983953595,
+          -0.4580045635526632
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": null,
+      "split_protocol": {
+        "split_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "ci_95_coverage": 1.0,
+        "mean_ate_abs_error": 0.0169,
+        "mean_pehe": 0.4618
+      },
+      "notes": "Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True)."
+    },
+    {
+      "run_id": "asbp2_5ba391a4e14b",
+      "recorded_at_utc": "2026-12-26T04:29:36.911727+00:00",
+      "engine_id": "engine_05_causal",
+      "model_name": "astraea_orthogonal_causal_forest",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "ihdp_acic_semi_synthetic",
+      "dataset_version": "ihdp_credit_semisynthetic_v2",
+      "is_synthetic": true,
+      "primary_metric": {
+        "name": "neg_pehe",
+        "value": -0.26176433078161837,
+        "ci_95": [
+          -0.27901544533036016,
+          -0.24562571120294152
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": null,
+      "split_protocol": {
+        "split_type": "cross_fitted_5fold_semisynthetic_ground_truth_8reps",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "ci_95_coverage": 1.0,
+        "mean_ate_abs_error": 0.0222,
+        "mean_pehe": 0.2538
+      },
+      "notes": "Semi-synthetic IHDP/ACIC-style ground-truth PEHE & ATE evaluation pooled across replications (explicitly is_synthetic=True)."
+    },
+    {
+      "run_id": "asbp2_fc572f1f26dd",
+      "recorded_at_utc": "2026-12-26T04:29:49.266993+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "erm",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_e06_shift_robustness_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "evasion_eps020_pr_auc",
+        "value": 0.03919697410371938,
+        "ci_95": [
+          0.02348720969113749,
+          0.05582172010490057
+        ]
+      },
+      "calibration": {
+        "ece": 0.07803934711329395,
+        "brier": 0.07889326152187155
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "chronological_oot_shift_t43_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "clean_oot_pr_auc": 0.5767865727750111,
+        "corrupted_pr_auc": 0.44084150901294233,
+        "evasion_eps020_pr_auc": 0.03919697410371938,
+        "pre_shift_pr_auc": 0.7136576094887985,
+        "worst_period_post_shift_pr_auc": 0.03427978104293751
+      },
+      "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (erm)."
+    },
+    {
+      "run_id": "asbp2_602d35baddf9",
+      "recorded_at_utc": "2026-12-26T04:29:52.168698+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "class_weighted_erm",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_e06_shift_robustness_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "evasion_eps020_pr_auc",
+        "value": 0.03721778111481585,
+        "ci_95": [
+          0.022819611246717275,
+          0.05293284670295088
+        ]
+      },
+      "calibration": {
+        "ece": 0.09660168617576066,
+        "brier": 0.0947352844480698
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "chronological_oot_shift_t43_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "clean_oot_pr_auc": 0.4562582533653127,
+        "corrupted_pr_auc": 0.36233630186721955,
+        "evasion_eps020_pr_auc": 0.03721778111481585,
+        "pre_shift_pr_auc": 0.5531658352003843,
+        "worst_period_post_shift_pr_auc": 0.041530674142106316
+      },
+      "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (class_weighted_erm)."
+    },
+    {
+      "run_id": "asbp2_7bb1a10de83e",
+      "recorded_at_utc": "2026-12-26T04:29:55.049131+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "focal_loss",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_e06_shift_robustness_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "evasion_eps020_pr_auc",
+        "value": 0.03628009192829566,
+        "ci_95": [
+          0.022055885155772424,
+          0.051654294369365465
+        ]
+      },
+      "calibration": {
+        "ece": 0.1130954872110627,
+        "brier": 0.0863842653923487
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "chronological_oot_shift_t43_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "clean_oot_pr_auc": 0.3997504004165555,
+        "corrupted_pr_auc": 0.34359920620929746,
+        "evasion_eps020_pr_auc": 0.03628009192829566,
+        "pre_shift_pr_auc": 0.4898372879804484,
+        "worst_period_post_shift_pr_auc": 0.04140805205613551
+      },
+      "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (focal_loss)."
+    },
+    {
+      "run_id": "asbp2_3ab5f8549e55",
+      "recorded_at_utc": "2026-12-26T04:29:57.788142+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "adversarial_pgd",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_e06_shift_robustness_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "evasion_eps020_pr_auc",
+        "value": 0.4261421566325298,
+        "ci_95": [
+          0.22953799369736907,
+          0.5564648590574163
+        ]
+      },
+      "calibration": {
+        "ece": 0.1043016454294306,
+        "brier": 0.07655720709547041
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "chronological_oot_shift_t43_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "clean_oot_pr_auc": 0.7111936956256629,
+        "corrupted_pr_auc": 0.688661040987555,
+        "evasion_eps020_pr_auc": 0.4261421566325298,
+        "pre_shift_pr_auc": 0.8372075290117873,
+        "worst_period_post_shift_pr_auc": 0.030838222583069032
+      },
+      "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (adversarial_pgd)."
+    },
+    {
+      "run_id": "asbp2_caa38933f73f",
+      "recorded_at_utc": "2026-12-26T04:30:01.308764+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "group_dro",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_e06_shift_robustness_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "evasion_eps020_pr_auc",
+        "value": 0.039023210221509744,
+        "ci_95": [
+          0.023879644955324172,
+          0.0554095867727921
+        ]
+      },
+      "calibration": {
+        "ece": 0.09911883473480104,
+        "brier": 0.09642422948927663
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "chronological_oot_shift_t43_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "clean_oot_pr_auc": 0.4426596230037633,
+        "corrupted_pr_auc": 0.3517150751986041,
+        "evasion_eps020_pr_auc": 0.039023210221509744,
+        "pre_shift_pr_auc": 0.5403679784493177,
+        "worst_period_post_shift_pr_auc": 0.039270419660386524
+      },
+      "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (group_dro)."
+    },
+    {
+      "run_id": "asbp2_cad23851b6b6",
+      "recorded_at_utc": "2026-12-26T04:30:04.189689+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "cvar_dro",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_e06_shift_robustness_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "evasion_eps020_pr_auc",
+        "value": 0.03594925396581987,
+        "ci_95": [
+          0.02196108536491551,
+          0.05122848970035406
+        ]
+      },
+      "calibration": {
+        "ece": 0.08068622947431964,
+        "brier": 0.09142005432729426
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "chronological_oot_shift_t43_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "clean_oot_pr_auc": 0.5146392686723473,
+        "corrupted_pr_auc": 0.3747067884503096,
+        "evasion_eps020_pr_auc": 0.03594925396581987,
+        "pre_shift_pr_auc": 0.6132066905492533,
+        "worst_period_post_shift_pr_auc": 0.040882149465301665
+      },
+      "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (cvar_dro)."
+    },
+    {
+      "run_id": "asbp2_3236d1a5d3bb",
+      "recorded_at_utc": "2026-12-26T04:30:12.982421+00:00",
+      "engine_id": "engine_06_adversarial",
+      "model_name": "astraea_cvar_group_dro_adapted",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "elliptic_bitcoin",
+      "dataset_version": "elliptic_e06_shift_robustness_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "evasion_eps020_pr_auc",
+        "value": 0.13944651628757965,
+        "ci_95": [
+          0.06568680754121266,
+          0.22096567478149978
+        ]
+      },
+      "calibration": {
+        "ece": 0.08799635160269677,
+        "brier": 0.08444675830365157
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "41964716272071866c25d667604d844be95a98a7cbe822b78d481b2a77f673eb",
+      "split_protocol": {
+        "split_type": "chronological_oot_shift_t43_49",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "clean_oot_pr_auc": 0.7149081395603137,
+        "corrupted_pr_auc": 0.602371139212397,
+        "evasion_eps020_pr_auc": 0.13944651628757965,
+        "pre_shift_pr_auc": 0.8361501065598197,
+        "worst_period_post_shift_pr_auc": 0.03178582806379732
+      },
+      "notes": "ASBP-2 Lane E06 Elliptic shift, corruption, and PGD evasion (astraea_cvar_group_dro_adapted)."
+    },
+    {
+      "run_id": "asbp2_5772a602c418",
+      "recorded_at_utc": "2026-12-26T04:31:07.748533+00:00",
+      "engine_id": "engine_07_bayesian",
+      "model_name": "calibrated_logistic",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_e07_bayesian_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_brier",
+        "value": -0.142675895895186,
+        "ci_95": [
+          -0.15085419847567252,
+          -0.13589901093480822
+        ]
+      },
+      "calibration": {
+        "ece": 0.01250705295932553,
+        "brier": 0.142675895895186
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "conformal_avg_set_size": 1.2511999999999999,
+        "conformal_coverage_90": 0.8994666666666666,
+        "full_coverage_risk": 0.19653333333333334,
+        "nll": 0.4562393629930976,
+        "ood_epistemic_auroc": 0.895384,
+        "risk_reduction_at_80pct": 0.26475576662143835,
+        "roc_auc": 0.7542293229640167,
+        "selective_aurc": 0.11081753071091788,
+        "selective_risk_at_80pct": 0.1445
+      },
+      "notes": "ASBP-2 Lane E07 Bayesian/Conformal/Selective evaluation (calibrated_logistic)."
+    },
+    {
+      "run_id": "asbp2_43d986845063",
+      "recorded_at_utc": "2026-12-26T04:31:08.035602+00:00",
+      "engine_id": "engine_07_bayesian",
+      "model_name": "mc_dropout",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_e07_bayesian_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_brier",
+        "value": -0.13528580629361153,
+        "ci_95": [
+          -0.14324302571562103,
+          -0.12900022498198185
+        ]
+      },
+      "calibration": {
+        "ece": 0.014834409159181335,
+        "brier": 0.13528580629361153
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "conformal_avg_set_size": 1.2225333333333332,
+        "conformal_coverage_90": 0.9018666666666667,
+        "full_coverage_risk": 0.18106666666666665,
+        "nll": 0.429838139089678,
+        "ood_epistemic_auroc": 0.895384,
+        "risk_reduction_at_80pct": 0.2765095729013254,
+        "roc_auc": 0.7767764328564533,
+        "selective_aurc": 0.09386058636793257,
+        "selective_risk_at_80pct": 0.131
+      },
+      "notes": "ASBP-2 Lane E07 Bayesian/Conformal/Selective evaluation (mc_dropout)."
+    },
+    {
+      "run_id": "asbp2_cb2299797c9f",
+      "recorded_at_utc": "2026-12-26T04:31:08.345282+00:00",
+      "engine_id": "engine_07_bayesian",
+      "model_name": "bnn_vi",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_e07_bayesian_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_brier",
+        "value": -0.13544033571042086,
+        "ci_95": [
+          -0.14324693606582703,
+          -0.12962339198554118
+        ]
+      },
+      "calibration": {
+        "ece": 0.01422462613648191,
+        "brier": 0.13544033571042086
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "conformal_avg_set_size": 1.2209333333333334,
+        "conformal_coverage_90": 0.898,
+        "full_coverage_risk": 0.1808,
+        "nll": 0.4301569879571849,
+        "ood_epistemic_auroc": 0.895384,
+        "risk_reduction_at_80pct": 0.2551622418879056,
+        "roc_auc": 0.7780100845901221,
+        "selective_aurc": 0.0936303054962448,
+        "selective_risk_at_80pct": 0.13466666666666666
+      },
+      "notes": "ASBP-2 Lane E07 Bayesian/Conformal/Selective evaluation (bnn_vi)."
+    },
+    {
+      "run_id": "asbp2_851117e455dd",
+      "recorded_at_utc": "2026-12-26T04:31:08.706424+00:00",
+      "engine_id": "engine_07_bayesian",
+      "model_name": "deep_ensemble",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_e07_bayesian_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_brier",
+        "value": -0.13616657603241025,
+        "ci_95": [
+          -0.14411633809903002,
+          -0.1299289745425678
+        ]
+      },
+      "calibration": {
+        "ece": 0.016970376314958378,
+        "brier": 0.13616657603241025
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "conformal_avg_set_size": 1.2221333333333333,
+        "conformal_coverage_90": 0.898,
+        "full_coverage_risk": 0.1816,
+        "nll": 0.43232649124788064,
+        "ood_epistemic_auroc": 0.895384,
+        "risk_reduction_at_80pct": 0.24375917767988256,
+        "roc_auc": 0.7742488491550983,
+        "selective_aurc": 0.09542821393363098,
+        "selective_risk_at_80pct": 0.13733333333333334
+      },
+      "notes": "ASBP-2 Lane E07 Bayesian/Conformal/Selective evaluation (deep_ensemble)."
+    },
+    {
+      "run_id": "asbp2_9b4951eb3bec",
+      "recorded_at_utc": "2026-12-26T04:31:09.155517+00:00",
+      "engine_id": "engine_07_bayesian",
+      "model_name": "astraea_bayesian_conformal_layer",
+      "experiment_arm": "MODEL_C",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_e07_bayesian_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_brier",
+        "value": -0.13534689386758653,
+        "ci_95": [
+          -0.14306742705739448,
+          -0.12917991884803226
+        ]
+      },
+      "calibration": {
+        "ece": 0.012599422950271534,
+        "brier": 0.13534689386758653
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "conformal_avg_set_size": 1.2225333333333332,
+        "conformal_coverage_90": 0.9006666666666666,
+        "full_coverage_risk": 0.182,
+        "nll": 0.4299243561022624,
+        "ood_epistemic_auroc": 0.895384,
+        "risk_reduction_at_80pct": 0.2637362637362637,
+        "roc_auc": 0.7771542308509005,
+        "selective_aurc": 0.09372042386235896,
+        "selective_risk_at_80pct": 0.134
+      },
+      "notes": "ASBP-2 Lane E07 Bayesian/Conformal/Selective evaluation (astraea_bayesian_conformal_layer)."
+    },
+    {
+      "run_id": "asbp2_1864ffe51943",
+      "recorded_at_utc": "2026-12-26T04:31:22.428265+00:00",
+      "engine_id": "engine_08_systemic_risk",
+      "model_name": "historical_simulation",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_corccacbs_rolling_tail_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_pinball_95",
+        "value": -0.22508214285714304,
+        "ci_95": [
+          -0.3780514915966389,
+          -0.12849414390756314
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_oos_tail_backtest_w24",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "christoffersen_p": 0.0,
+        "es_calibration_ratio": 1.0766,
+        "exceedance_rate": 0.1933,
+        "kupiec_p": 0.0,
+        "kupiec_pass": 0.0,
+        "pinball_loss_95": 0.22508
+      },
+      "notes": "ASBP-2 Lane E08 rolling OOS VaR/ES tail backtest (historical_simulation)."
+    },
+    {
+      "run_id": "asbp2_d9cee0a76695",
+      "recorded_at_utc": "2026-12-26T04:31:22.733067+00:00",
+      "engine_id": "engine_08_systemic_risk",
+      "model_name": "gaussian_normal",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_corccacbs_rolling_tail_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_pinball_95",
+        "value": -0.23189304710633116,
+        "ci_95": [
+          -0.4188068622933158,
+          -0.12014921705212171
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_oos_tail_backtest_w24",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "christoffersen_p": 0.0,
+        "es_calibration_ratio": 1.0758,
+        "exceedance_rate": 0.1345,
+        "kupiec_p": 0.0004,
+        "kupiec_pass": 0.0,
+        "pinball_loss_95": 0.23189
+      },
+      "notes": "ASBP-2 Lane E08 rolling OOS VaR/ES tail backtest (gaussian_normal)."
+    },
+    {
+      "run_id": "asbp2_606a88db27cc",
+      "recorded_at_utc": "2026-12-26T04:31:23.023388+00:00",
+      "engine_id": "engine_08_systemic_risk",
+      "model_name": "filtered_historical_sim",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_corccacbs_rolling_tail_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_pinball_95",
+        "value": -0.07527218356066798,
+        "ci_95": [
+          -0.11015274542056328,
+          -0.04926713874541139
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_oos_tail_backtest_w24",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "christoffersen_p": 0.0024,
+        "es_calibration_ratio": 1.0118,
+        "exceedance_rate": 0.1597,
+        "kupiec_p": 0.0,
+        "kupiec_pass": 0.0,
+        "pinball_loss_95": 0.07527
+      },
+      "notes": "ASBP-2 Lane E08 rolling OOS VaR/ES tail backtest (filtered_historical_sim)."
+    },
+    {
+      "run_id": "asbp2_b4a898c1107d",
+      "recorded_at_utc": "2026-12-26T04:31:23.328857+00:00",
+      "engine_id": "engine_08_systemic_risk",
+      "model_name": "astraea_filtered_garch_evt",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "fred_macro",
+      "dataset_version": "fred_corccacbs_rolling_tail_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "neg_pinball_95",
+        "value": -0.06381205153264496,
+        "ci_95": [
+          -0.09250094557449579,
+          -0.04033690770786057
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+      "split_protocol": {
+        "split_type": "rolling_oos_tail_backtest_w24",
+        "embargo_delta": 0.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "christoffersen_p": 0.0866,
+        "es_calibration_ratio": 1.0521,
+        "exceedance_rate": 0.0672,
+        "kupiec_p": 0.4116,
+        "kupiec_pass": 1.0,
+        "pinball_loss_95": 0.06381
+      },
+      "notes": "ASBP-2 Lane E08 rolling OOS VaR/ES tail backtest (astraea_filtered_garch_evt)."
+    },
+    {
+      "run_id": "asbp2_1fc0f0f17e9c",
+      "recorded_at_utc": "2026-12-26T04:31:38.858964+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "fixed_threshold",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_e09_decision_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility",
+        "value": 2691.1440000000002,
+        "ci_95": [
+          316.40394999999995,
+          5572.3172374999995
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "budget_violations": 0.0,
+        "fraud_dollars_captured": 4621.14,
+        "investigation_spend": 1825.0,
+        "n_selected": 73.0,
+        "realized_net_utility": 2691.14
+      },
+      "notes": "ASBP-2 Lane E09 real ECC decision policy (fixed_threshold, B=$2500)."
+    },
+    {
+      "run_id": "asbp2_6c7c1ed1531a",
+      "recorded_at_utc": "2026-12-26T04:31:39.170059+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "top_k_score",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_e09_decision_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility",
+        "value": 2488.6195,
+        "ci_95": [
+          -686.9441750000002,
+          6112.232437499996
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "budget_violations": 0.0,
+        "fraud_dollars_captured": 5468.62,
+        "investigation_spend": 2500.0,
+        "n_selected": 100.0,
+        "realized_net_utility": 2488.62
+      },
+      "notes": "ASBP-2 Lane E09 real ECC decision policy (top_k_score, B=$2500)."
+    },
+    {
+      "run_id": "asbp2_4e7bae1ef90e",
+      "recorded_at_utc": "2026-12-26T04:31:39.548898+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "knapsack_ev_no_friction",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_e09_decision_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility",
+        "value": 1847.7855,
+        "ci_95": [
+          -1073.8414125000004,
+          5221.760037499998
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "budget_violations": 0.0,
+        "fraud_dollars_captured": 5427.79,
+        "investigation_spend": 2500.0,
+        "n_selected": 100.0,
+        "realized_net_utility": 1847.79
+      },
+      "notes": "ASBP-2 Lane E09 real ECC decision policy (knapsack_ev_no_friction, B=$2500)."
+    },
+    {
+      "run_id": "asbp2_c8676d740e3d",
+      "recorded_at_utc": "2026-12-26T04:31:39.889559+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "linucb",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_e09_decision_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility",
+        "value": -737.6455000000001,
+        "ci_95": [
+          -1246.6593875,
+          -329.3455
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "budget_violations": 0.0,
+        "fraud_dollars_captured": 2.35,
+        "investigation_spend": 500.0,
+        "n_selected": 20.0,
+        "realized_net_utility": -737.65
+      },
+      "notes": "ASBP-2 Lane E09 real ECC decision policy (linucb, B=$2500)."
+    },
+    {
+      "run_id": "asbp2_f118f801b54a",
+      "recorded_at_utc": "2026-12-26T04:31:40.234413+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "primal_dual_rl",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_e09_decision_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility",
+        "value": 3059.3755,
+        "ci_95": [
+          207.23217499999993,
+          6404.899487499998
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "budget_violations": 0.0,
+        "fraud_dollars_captured": 5449.38,
+        "investigation_spend": 1850.0,
+        "n_selected": 74.0,
+        "realized_net_utility": 3059.38
+      },
+      "notes": "ASBP-2 Lane E09 real ECC decision policy (primal_dual_rl, B=$2500)."
+    },
+    {
+      "run_id": "asbp2_e0feaa9feadc",
+      "recorded_at_utc": "2026-12-26T04:31:40.539062+00:00",
+      "engine_id": "engine_09_decision",
+      "model_name": "astraea_uncertainty_aware_milp",
+      "experiment_arm": "MODEL_D",
+      "dataset_id": "ecc_fraud",
+      "dataset_version": "ecc_e09_decision_window_3_tr60_te100",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "realized_net_utility",
+        "value": 3935.6705,
+        "ci_95": [
+          1541.6173375,
+          7026.947212499999
+        ]
+      },
+      "calibration": {
+        "ece": null,
+        "brier": null
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "d376938998183205d2b2fb13ba22956eee571750792f8eda764fb994610358c7",
+      "split_protocol": {
+        "split_type": "chronological_oot_embargo_1800s",
+        "embargo_delta": 1800.0,
+        "entity_disjoint": false,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "budget_violations": 0.0,
+        "fraud_dollars_captured": 4550.67,
+        "investigation_spend": 600.0,
+        "n_selected": 24.0,
+        "realized_net_utility": 3935.67
+      },
+      "notes": "ASBP-2 Lane E09 real ECC decision policy (astraea_uncertainty_aware_milp, B=$2500)."
+    },
+    {
+      "run_id": "asbp2_f1d2bbbaa378",
+      "recorded_at_utc": "2026-12-26T04:31:48.904671+00:00",
+      "engine_id": "engine_11_affm",
+      "model_name": "scratch_mlp_5pct",
+      "experiment_arm": "MODEL_A",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_e11_affm_transfer_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7595836414933549,
+        "ci_95": [
+          0.740981487302574,
+          0.7741411555748446
+        ]
+      },
+      "calibration": {
+        "ece": 0.022850486003359156,
+        "brier": 0.1413046332186263
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "roc_auc_5pct": 0.7595836414933549
+      },
+      "notes": "Scratch MLP trained on 5% Taiwan Credit labels."
+    },
+    {
+      "run_id": "asbp2_60d7fe84c20a",
+      "recorded_at_utc": "2026-12-26T04:31:53.844225+00:00",
+      "engine_id": "engine_11_affm",
+      "model_name": "astraea_affm_v2_pcgrad_5pct",
+      "experiment_arm": "MODEL_B",
+      "dataset_id": "taiwan_credit_default",
+      "dataset_version": "taiwan_e11_affm_transfer_v2",
+      "is_synthetic": false,
+      "primary_metric": {
+        "name": "roc_auc",
+        "value": 0.7515720739676146,
+        "ci_95": [
+          0.7344369987765148,
+          0.7657910150441317
+        ]
+      },
+      "calibration": {
+        "ece": 0.037268902612229184,
+        "brier": 0.14448218114704423
+      },
+      "p_value_vs_baseline": null,
+      "leakage_check_passed": true,
+      "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+      "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+      "git_dirty": false,
+      "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+      "dataset_content_hash": "74d3af504b8893280aa342ac409deec66b436790fdaa730d0773f38a7ff68f0c",
+      "split_protocol": {
+        "split_type": "borrower_disjoint_holdout",
+        "embargo_delta": 0.0,
+        "entity_disjoint": true,
+        "out_of_time_verified": true
+      },
+      "metrics": {
+        "negative_transfer_frequency": 0.8571,
+        "pretrain_wall_seconds": 3.2048,
+        "roc_auc_5pct": 0.7515720739676146
+      },
+      "notes": "ASTRAEA AFFM v2 SSL+PCGrad evaluated at 5% Taiwan Credit labels."
     }
   ]
 }

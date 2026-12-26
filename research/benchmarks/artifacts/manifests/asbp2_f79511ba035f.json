@@ -1,0 +1,88 @@
+{
+  "adjusted_p_value": null,
+  "baseline_id": null,
+  "calibration": {},
+  "confirmatory_eligible": true,
+  "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+  "dataset_id": "fred_macro",
+  "engine_id": "engine_04_econometrics",
+  "evidence_level": "UNGRADED",
+  "experiment_id": "e04_fred_rolling_h1_v2",
+  "fairness": {},
+  "is_synthetic": false,
+  "leakage_passed": true,
+  "model_config_hash": "5fa635437919f0b0ca2557f69f564e8a7b04a9b6bb03de85540b5d95c2ba2969",
+  "model_family": "astraea",
+  "model_id": "astraea_hierarchical_bvar_dfm",
+  "notes": "ASBP-2 Lane E04 FRED rolling-origin forecast (astraea_hierarchical_bvar_dfm).",
+  "power_info": {},
+  "prediction_artifact": {
+    "artifact_id": "e04_fred_rolling_h1_v2__astraea_hierarchical_bvar_dfm__s42",
+    "has_uncertainty": true,
+    "n_samples": 83,
+    "path": "research/benchmarks/artifacts/predictions/e04_fred_rolling_h1_v2__astraea_hierarchical_bvar_dfm__s42.npz",
+    "sha256": "0900dd1c90b937bb6a9c643530d898a8b8a8d55f933d45cf9f8ca354d1d47f6c"
+  },
+  "primary_metric_ci_95": [
+    -0.27208424264595593,
+    -0.10532719520622073
+  ],
+  "primary_metric_name": "neg_rmse_h1",
+  "primary_metric_value": -0.18961022594888619,
+  "protocol_type": "rolling_origin_expanding_h1",
+  "raw_p_value": null,
+  "recorded_at_utc": "2026-12-26T04:28:50.917334Z",
+  "reproducibility": {
+    "captured_at_utc": "2026-12-26T04:28:50.896479Z",
+    "config_hash": "e24de945302b471c951c0fd210674af3f093f5be888d5e3883465f4007252f8a",
+    "container_digest": "46cd5aee1f616c3758ea272d0ff2b7705ab5d1d0efb6b0d1a1cc78ed03af0b3d",
+    "dataset_content_hash": "b47226d6581d798a342b299ae0c331bef49989ce95d421efbf50c35b9b877636",
+    "git_commit": "1fef2e4f0fb4e8d83d74fb99fafd715748ecadc6",
+    "git_dirty": false,
+    "git_tree_sha": "f22bd673ace0715d704b8fb84361af5e839720c1",
+    "hardware_info": {
+      "cpu_count": 16,
+      "cuda_available": true,
+      "cuda_device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+      "machine": "AMD64",
+      "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD"
+    },
+    "lockfile_hash": "c9c0ba3b30b8db5330f10b70aa7579612b090fe78036f50b65702c2f7ff81678",
+    "package_versions": {
+      "networkx": "3.6.1",
+      "numpy": "2.4.2",
+      "pandas": "2.3.3",
+      "pydantic": "2.12.5",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "statsmodels": "0.14.6",
+      "torch": "2.14.1+cu130",
+      "torch_geometric": "2.7.0",
+      "xgboost": "3.2.0"
+    },
+    "platform_info": "Windows-11-10.0.26300-SP0",
+    "python_version": "3.14.3",
+    "seed": 42
+  },
+  "resources": {
+    "infer_throughput_rows_per_sec": 0.0,
+    "infer_wall_seconds": 0.0,
+    "peak_memory_mb": 0.0,
+    "train_wall_seconds": 0.0
+  },
+  "run_id": "asbp2_f79511ba035f",
+  "secondary_metrics": {
+    "coverage_90_h1": 0.9036,
+    "crps_h1": 0.0942,
+    "crps_h4": 0.2889,
+    "log_pred_density_h1": 0.2492,
+    "mae_h1": 0.1095,
+    "mase_h1": 0.7959,
+    "rmse_h1": 0.1896,
+    "rmse_h4": 0.5301
+  },
+  "split_artifact_hash": "54685235ac3b7e39e4578fe70ba3cb8a2ce13f195b893cff63bc544c3a9a1024",
+  "split_id": "fred_rolling_origin_h1_v2",
+  "statistical_test_artifact_path": null,
+  "validation_status": "CONFIRMATORY_CLEAN"
+}
